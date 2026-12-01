@@ -2204,10 +2204,14 @@ end function Check_SCF_Conv
     allocate(weight(fbdm,fbdm))
     ! calculate the state-dependent factor W_i for each momentum state
     do i = 1, fbdm
-      ! SRTP requires calculating the geometric overlap between the
-      ! "trajectory shape" of this specific microstate and the external
-      ! "macroscopic spin polarization field"; therefore, it does not
-      ! introduce new coupling between different p^2 states.
+      ! The SRTP weight measures how the momentum distribution of each
+      ! p^2 eigenstate aligns with the spin-polarization tensor T.
+      ! For fixed T, W commutes with p^2 in the full momentum representation.
+      ! Thus W does not couple distinct p^2 eigenspaces, but need not be
+      ! diagonal within a degenerate eigenspace (which is rare in molecules ^-^).
+      ! In the finite AO p^2 eigenbasis, retain only the diagonal weights,
+      ! estimated by contracting each state's momentum second moments
+      ! with T and normalizing by its expectation value of p^2.
       ui(:) = AO2p2(:, i)
       tPxx = 0.0_dp
       tPyy = 0.0_dp

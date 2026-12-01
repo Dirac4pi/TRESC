@@ -386,7 +386,7 @@ def _pyscf_blocks(model, loaded):
   return mol,np.column_stack([columns[mo.identifier] for mo in model.orbitals])
 
 
-def _pyscf_metric_inputs(model, threads):
+def _pyscf_metric_inputs(model, threads, *, apc_inputs=False):
   """Use PySCF's Molden loader so AO reorder/Cartesian normalization are handled together."""
   try:
     import pyscf
@@ -425,6 +425,8 @@ def _pyscf_metric_inputs(model, threads):
     if dict(native_counts)!=_source_basis_counts(model):
       raise ValueError('PySCF/source atom-shell dimensions differ; mixed/convention-dependent basis is unsupported.')
     overlap = np.asarray(mol.intor_symmetric('int1e_ovlp'),dtype=float)
+    if apc_inputs:
+      return mol,overlap,coefficients
     atom_of_ao = np.full(model.basis_count,-1,dtype=int)
     for atom,(_,_,first,last) in enumerate(mol.aoslice_by_atom()):
       atom_of_ao[int(first):int(last)] = atom
@@ -439,6 +441,98 @@ def _pyscf_metric_inputs(model, threads):
     }
   finally:
     lib.num_threads(previous)
+
+
+def compute_apc(model, args):
+  """APC-0 on imported canonical orbitals; no SCF iterations."""
+  import numpy as np
+  from pyscf import lib, scf
+
+  mol, S, C = _pyscf_metric_inputs(model, args.metric_threads, apc_inputs=True)
+  rows = {spin: [m for m in model.orbitals if m.spin == spin]
+          for spin in ('Alpha', 'Beta')}
+  coeff = {spin: C[:, [j for j,m in enumerate(model.orbitals) if m.spin == spin]]
+           for spin in rows}
+  occ, energy = {}, {}
+  unrestricted = bool(rows['Beta'])
+  for spin, mos in rows.items():
+    if not mos:
+      continue
+    x = coeff[spin]
+    err = np.max(np.abs(x.T @ S @ x - np.eye(x.shape[1])))
+    if not np.isfinite(err) or err > 1e-5:
+      raise ValueError(f'APC: {spin} MO orthonormality error {err:.3g} exceeds 1e-5.')
+    raw = np.asarray([m.occupation for m in mos])
+    rounded = np.rint(raw)
+    if np.any(np.abs(raw-rounded) > min(args.occ_tol,1e-4)) or np.any((rounded<0)|(rounded>(1 if unrestricted else 2))):
+      raise ValueError(f'APC: unsupported {spin} occupations; use canonical SCF orbitals, not fractional natural orbitals.')
+    occ[spin] = rounded.astype(int)
+    energy[spin] = np.asarray([m.energy for m in mos]) / (27.211386245988 if args.energy_unit=='eV' else 1.)
+    if not np.all(np.isfinite(energy[spin])):
+      raise ValueError('APC: nonfinite orbital energies.')
+  A = coeff['Alpha']
+  if not rows['Alpha']:
+    raise ValueError('APC requires Alpha orbitals.')
+  D = (A * occ['Alpha']) @ A.T
+  f = energy['Alpha']
+  classes = occ['Alpha'].copy()
+  if unrestricted:
+    B = coeff['Beta']
+    if A.shape != B.shape or B.shape[1] != mol.nao_nr():
+      raise ValueError('APC UKS/UHF requires complete Alpha and Beta canonical MO blocks.')
+    for spin in rows:
+      o = occ[spin]
+      if np.any(np.diff(o)>0):
+        raise ValueError('APC UKS/UHF requires occupied-first ordering in both spin blocks for index-based classification.')
+    T = B.T @ S @ A
+    if np.max(np.abs(np.sum(T*T,axis=0)-1)) > 1e-5:
+      raise ValueError('APC: Beta canonical spectrum does not span the Alpha orbitals.')
+    f = .5*(f+(T*T).T @ energy['Beta'])
+    classes += occ['Beta']
+    D += (B * occ['Beta']) @ B.T
+  i, a = np.flatnonzero(classes==2), np.flatnonzero(classes==0)
+  if not i.size or not a.size:
+    raise ValueError('APC requires at least one doubly occupied and one virtual orbital.')
+  prev = lib.num_threads()
+  try:
+    lib.num_threads(args.metric_threads)
+    K = scf.hf.get_jk(mol,D,with_j=False,with_k=True)[1]
+  finally:
+    lib.num_threads(prev)
+  V = A[:,a]
+  kaa = np.einsum('ij,ij->j',V,K @ V)
+  if not np.all(np.isfinite(kaa)) or np.any(kaa < -1e-10):
+    raise ValueError('APC: invalid exchange diagonal.')
+  k = np.maximum(kaa,0.)[None,:]*.5
+  delta = f[a][None,:]-f[i][:,None]
+  r = np.hypot(delta,k)
+  if np.any((k==0)&(delta<=0)):
+    raise ValueError('APC formula undefined for zero exchange with nonpositive gap.')
+  with np.errstate(over='raise',invalid='raise',divide='raise'):
+    c = np.empty_like(delta)
+    kb = np.broadcast_to(k,delta.shape)
+    pos = delta>=0
+    c[pos] = -kb[pos]/(delta[pos]+r[pos])
+    c[~pos] = (delta[~pos]-r[~pos])/kb[~pos]
+    c2 = c*c
+    q = np.zeros(len(classes))
+    q[i],q[a] = c2.sum(axis=1),c2.sum(axis=0)
+    # Stable binary entropy for q near zero or very large.
+    t = q.copy()
+    t[q>1] = 1/q[q>1]
+    ent = np.log1p(t)
+    nz = t>0
+    ent[nz] -= t[nz]/(1+t[nz])*np.log(t[nz])
+  kd = dict(zip(a,kaa))
+  out = {}
+  for j,m in enumerate(rows['Alpha']):
+    out[m.identifier] = {'score': None if classes[j]==1 else float(ent[j]),
+                         'single_occupation_priority': bool(classes[j]==1),
+                         'apc_class':int(classes[j]),'fdiag_hartree':float(f[j]),
+                         'kdiag_hartree':float(kd[j]) if j in kd else None}
+  return {'mode':'unrestricted-alpha' if unrestricted else 'restricted',
+          'method':'APC-0','negative_gap_pairs':int(np.count_nonzero(delta<0)),
+          'orbitals':out}
 
 
 def _external_metric_inputs(model, filename):
@@ -1007,6 +1101,7 @@ def add_analysis_arguments(parser):
     (('--ao-overlap',), dict(type=Path, help='Optional .npy/.txt/.dat overlap matrix in ORIGINAL Molden AO order/normalization; use with auto.')),
     (('--metric-threads',), dict(type=int, default=1, help='PySCF native integral thread limit; default 1, restored after loading.')),
     (('--metric-norm-tol',), dict(type=float, default=.02, help='Compatibility-only option; ignored. Nonunit MO self overlaps are allowed.')),
+    (('--apc',), dict(action='store_true', help='Compute APC-0 using PySCF; asserts Molden contains canonical SCF orbitals and all occupied MOs. No SCF is run.')),
     (('--no-prompt',), dict(action='store_true', help='Print reports and exit without reading stdin.')),
     (('--json',), dict(type=Path, help='Write the complete analysis/selection record to a NEW JSON file.')),
   ]
@@ -1062,7 +1157,9 @@ def _table(model, channel, selected, args, *, atoms=None, policy=None, metal=Fal
             requirements=()):
   unit = 'Eh' if args.energy_unit == 'hartree' else 'eV'
   extra = ' Metal-d%' if metal else ' Frag%  Target%' if atoms is not None else ''
-  print(f'MO_ID  Spin   Occup    Energy({unit})       Ref         {_metric_header(args.show_pm)}{extra}  Main whole-MO atom/l terms')
+  apc = getattr(args,'_apc_result',None)
+  apc_header = '     APC-0' if apc is not None else ''
+  print(f'MO_ID  Spin   Occup    Energy({unit})       Ref         {_metric_header(args.show_pm)}{apc_header}{extra}  Main whole-MO atom/l terms')
   details = []
   for mo in selected:
     label = channel['labels'][mo.identifier]
@@ -1072,8 +1169,13 @@ def _table(model, channel, selected, args, *, atoms=None, policy=None, metal=Fal
       suffix = f' {_group_sum(mo,model,atoms)*100:6.2f} {_group_sum(mo,model,atoms,policy)*100:8.2f}'
     else:
       suffix = ''
+    apc_col = ''
+    if apc is not None:
+      item = apc['orbitals'].get(mo.identifier)
+      text = 'NA' if item is None else 'SOMO' if item['single_occupation_priority'] else f"{item['score']:.6f}"
+      apc_col = f' {text:>9}'
     print(f'{mo.identifier:<6} {mo.spin:<6} {mo.occupation:7.3f} {mo.energy:15.7f} {label:<11} '
-          f'{_metric_columns(mo,args.show_pm)}{suffix}  {_components(mo,model,args.component_min,args.top_components)}')
+          f'{_metric_columns(mo,args.show_pm)}{apc_col}{suffix}  {_components(mo,model,args.component_min,args.top_components)}')
     if atoms is not None:
       detail = _target_details(mo,model,atoms,policy,requirements)
       details.append(detail)
@@ -1203,8 +1305,12 @@ def run_analysis(filename, args):
   channel_map, warnings = channels(model,args.occ_tol)
   metric_info = compute_orbital_metrics(model,channel_map,args)
   warnings = model.warnings + warnings + metric_info['warnings']
+  args._apc_result = compute_apc(model,args) if args.apc else None
   policy = channel_policy(model,args.target_profile,args.target_l)
   _header(model,channel_map,policy,args,warnings)
+  if args._apc_result is not None:
+    apc = args._apc_result
+    print(f"APC-0: {apc['mode']}; negative-gap pairs: {apc['negative_gap_pairs']}; no SCF. SOMO = priority only; NA = not scored.")
   print(f'\n[FRONTIER SUMMARY: HOMO-{args.frontier} THROUGH LUMO+{args.frontier}]')
   print('Unfiltered by fragment/target composition; endpoints are inclusive.')
   for spin, channel in channel_map.items():
@@ -1280,6 +1386,10 @@ def run_analysis(filename, args):
     'queries':queries,'near_level_reminders':near,
     'orbital_metric_method':metric_info,'warnings':warnings,
   }
+  if args._apc_result is not None:
+    record['apc'] = args._apc_result
+    for entry in record['orbitals']:
+      entry['apc'] = args._apc_result['orbitals'].get(entry['MO_ID'])
   if output is not None:
     with output.open('x',encoding='utf-8') as stream:
       json.dump(record,stream,indent=2,ensure_ascii=False,allow_nan=False)
