@@ -1,16 +1,24 @@
 * text=auto
 
-*.f90 linguist-language=Fortran
-*.f linguist-language=Fortran
-*.py linguist-language=Python
+*.f90  text eol=lf diff=fortran linguist-language=Fortran
+*.F90  text eol=lf diff=fortran linguist-language=Fortran
+*.f    text eol=lf diff=fortran linguist-language=Fortran
+*.F    text eol=lf diff=fortran linguist-language=Fortran
+*.py   text eol=lf diff=python
+*.sh   text eol=lf
+CMakeLists.txt text eol=lf
+*.cmake        text eol=lf
+*.ini          text eol=lf
+*.md           text eol=lf
 
-*.jpg binary
-*.png binary
-*.gif binary
-*.pdf binary
-*.mod binary
-*.pyc binary
+basis/**    text eol=lf linguist-vendored
+examples/** linguist-documentation
+docs/**     linguist-documentation
 
-*.py eol=lf
-*.f90 eol=lf
-*.f eol=lf
+*.jpg   binary
+*.jpeg  binary
+*.png   binary
+*.gif   binary
+*.pdf   binary
+*.ao2mo binary
+

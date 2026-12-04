@@ -326,7 +326,24 @@ def real_orb_plot_cub(title:str, atoms, val, x, y, z, isovalue:float)->float:
   contourneg.actor.property.specular_power = 35
   '''
 
-  # -- Scheme 4:  Custom Scheme
+  # -- Scheme 4: Blue / Green, Highly saturated
+  '''
+  lutpos.table = [(118, 186, 111, 168)] * 256
+  contourpos.actor.property.interpolation = 'phong'
+  contourpos.actor.property.ambient = 0.28
+  contourpos.actor.property.diffuse = 0.72
+  contourpos.actor.property.specular = 0.07
+  contourpos.actor.property.specular_power = 24
+
+  lutneg.table = [(119, 119, 242, 168)] * 256
+  contourneg.actor.property.interpolation = 'phong'
+  contourneg.actor.property.ambient = 0.28
+  contourneg.actor.property.diffuse = 0.72
+  contourneg.actor.property.specular = 0.07
+  contourneg.actor.property.specular_power = 24
+  '''
+
+  # -- Scheme 5:  Custom Scheme
   '''
   lutpos.table = [(61, 159, 60, 180)] * 256
   contourpos.actor.property.interpolation = 'phong'

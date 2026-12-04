@@ -4,5 +4,8 @@ authors:
 - family-names: Liu
   given-names: Kunyu
 title: "TRESC Package"
-version: 1.0.0
-date-released: 2026-07-16
+version: 1.0.2
+date-released: 2026-12-04
+doi: 10.5281/zenodo.21392587
+repository-code: "https://github.com/Dirac4pi/TRESC"
+license: MIT
