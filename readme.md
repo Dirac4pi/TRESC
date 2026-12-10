@@ -429,8 +429,8 @@ bonding character. Specifically:<br>
 complex molecular orbitals;
 2. For orbitals with comparable angular-momentum character, bonding and
 antibonding orbitals are far more recognizable than nonbonding orbitals, with
-$\sigma$/$\sigma^*$ orbitals showing the sharpest contrast, followed by
-$\pi$/$\pi^*$ orbitals.
+$`\sigma`$/$`\sigma^*`$ orbitals showing the sharpest contrast, followed by
+$`\pi`$/$`\pi^*`$ orbitals.
 
 ## A special Hamiltonian: SRTP
 
