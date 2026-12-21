@@ -357,6 +357,19 @@ cub1c.py molecule.molden.input 15A -slice
   <em>β-HOMO-2 of triplet [Ni-C2H4], corresponds to the HOMO-3 spinor</em>
 </p>
 
+&nbsp;&nbsp;&nbsp;&nbsp;Notably, in systems without heavy elements, scalar and
+spinor orbitals are usually very similar. For degenerate orbitals, however,
+complex spinor combinations can look very different from real orthogonal scalar
+orbitals, although they represent the same degenerate subspace. The degenerate
+HOMO/HOMO−1 subspace of cyclopropane is a case in point.<br>
+<p align="center">
+  <img src="docs/Degenerate_subspace_of_cyclopropane.png"
+  alt="docs/Degenerate_subspace_of_cyclopropane.png" width="500">
+  <br>
+  <em>degenerate HOMO/HOMO−1 subspace of cyclopropane in real scalar
+  representation and complex spinor representation</em>
+</p>
+
 ### 2. Unstructured grid data: mog2c
 
 &nbsp;&nbsp;&nbsp;&nbsp;While structured grid data facilitates efficient
