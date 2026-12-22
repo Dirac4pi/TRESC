@@ -326,7 +326,7 @@ perturbations predominantly occur at the orbital phase boundaries.<br>
   <img src="docs/Ni-C2H4-3_HOMO-3_spin-phase-slice.png"
   alt="docs/Ni-C2H4-3_HOMO-3_spin-phase-slice.png" width="500">
   <br>
-  <em>spin-phase slice of HOMO-3 spinor of triplet [Ni-C2H4], a distinctive
+  <em>Spin-phase slice of HOMO-3 spinor of triplet [Ni-C2H4], a distinctive
   hollow, umbrella-shaped pattern</em>
 </p>
 
@@ -360,14 +360,14 @@ cub1c.py molecule.molden.input 15A -slice
 &nbsp;&nbsp;&nbsp;&nbsp;Notably, in systems without heavy elements, scalar and
 spinor orbitals are usually very similar. For degenerate orbitals, however,
 complex spinor combinations can look very different from real orthogonal scalar
-orbitals, although they represent the same degenerate subspace. The degenerate
-HOMO/HOMO−1 subspace of cyclopropane is a case in point.<br>
+orbitals, even though they span the same subspace. The HOMO/HOMO−1 subspace of
+cyclopropane is a case in point.<br>
 <p align="center">
   <img src="docs/Degenerate_subspace_of_cyclopropane.png"
   alt="docs/Degenerate_subspace_of_cyclopropane.png" width="500">
   <br>
-  <em>degenerate HOMO/HOMO−1 subspace of cyclopropane in real scalar
-  representation and complex spinor representation</em>
+  <em>Degenerate HOMO/HOMO−1 subspace of cyclopropane in real scalar and complex
+  spinor representations</em>
 </p>
 
 ### 2. Unstructured grid data: mog2c
