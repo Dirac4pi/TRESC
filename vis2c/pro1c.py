@@ -9,6 +9,7 @@ env:vis2c
 
 import viskit as vk
 import plot3d as p3
+import plot2d as p2
 from os import path
 from mayavi import mlab
 from traits.api import HasTraits, Float, observe
@@ -43,6 +44,7 @@ def pro1c(molden:str, index:str, isovalue:float=0.05)->None:
     raise RuntimeError(f'index should be 24A, 25b, etc.')
   if float(isovalue) <= 0:
     raise RuntimeError(f'isovalue should be a positive float')
+  title = molden.partition('.molden')[0]
   # generate cube file (with real cube and momentum cube)
   print('calling TRESC:')
   vk.call_executable(['tshell.sh', '-pro1c', molden, index])
@@ -72,6 +74,7 @@ def pro1c(molden:str, index:str, isovalue:float=0.05)->None:
                                   rx, ry, rz, isovalue)
   pisovl = p3.real_orb_ampplot_cub('momentum space', atoms, pval, \
                                   px, py, pz, isovalue)
+  p2.plot_ems(title, index)
   # UI regulation isovalue
   class IsoValueController(HasTraits):
     risov = Float(risovl, desc="risov", auto_set=False, enter_set=True)

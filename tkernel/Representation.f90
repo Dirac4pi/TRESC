@@ -344,7 +344,7 @@ module Representation
     minz = minval(mol(:)%pos(3)) - edge
     nz = int((maxz-minz) / grid) + 1
     write(*,'(A,I4,A,I4,A,I4)') '  grid ', nx, '*', ny, '*', nz
-    if (nx*ny*nz > 1E7) then
+    if (nx*ny*nz > 1E8) then
       call terminate("nx*ny*nz too large, increase `rgrid` or decrease `edge`")
     else if (nx*ny*nz < 1E3) then
       write(*,*) "Warning: nx*ny*nz too small, may lead to inaccurate plotting."
@@ -496,7 +496,7 @@ module Representation
       do jj = 1, ny
         if (is2c) then
           do kk = 1, nz, 6
-            end = min(kk+5, 2*nz)
+            end = min(kk+5, nz)
             write(99,'(6ES15.6)') real(datsa(kk:end,jj,ii))
             write(100,'(6ES15.6)') aimag(datsa(kk:end,jj,ii))
             write(101,'(6ES15.6)') real(datsb(kk:end,jj,ii))
@@ -617,7 +617,7 @@ module Representation
     ! symmetry, abs(psi(p)) = abs(psi(-p)), therefore, the square box is centred
     ! on (0,0,0).
     if (autosigma) then
-      sigma = 1.5
+      sigma = 1.0
       temp = (/0.25, 0.5, 0.75/)
       do ii = 1, 100
         maxx = sigma*dsqrt(2.0_dp*maxexpo)
@@ -699,12 +699,12 @@ module Representation
     minz = minx
     nz = nx
     write(*,'(A,I4,A,I4,A,I4)') '  grid ', nx, '*', ny, '*', nz
-    if (nx*ny*nz > 1E7) then
+    if (nx*ny*nz > 1E8) then
       call terminate("nx*ny*nz too large: increase `mgrid` or decrease `sigma`")
     else if (nx*ny*nz < 5E3) then
       write(*,*) "Warning: nx*ny*nz too small, may lead to inaccurate plotting."
     end if
-    allocate(datsa(nz,ny,nx), datsb(nz,ny,nx))
+    allocate(datsa(nz,ny,nx), datsb(nz,ny,nx), source=c0)
     allocate(Hermitex(nx,cbdm,16),Hermitey(ny,cbdm,16),Hermitez(nz,cbdm,16))
     if (is2c) then
       open(99,file=trim(title)//"-mar.cub",status="replace",action="write")
@@ -870,7 +870,7 @@ module Representation
       do jj = 1, ny
         if (is2c) then
           do kk = 1, nz, 6
-            end = min(kk+5, 2*nz)
+            end = min(kk+5, nz)
             write(99,'(6ES15.6)') real(datsa(kk:end,jj,ii))
             write(100,'(6ES15.6)') aimag(datsa(kk:end,jj,ii))
             write(101,'(6ES15.6)') real(datsb(kk:end,jj,ii))
@@ -879,7 +879,8 @@ module Representation
         else
           do kk = 1, nz, 6
             end = min(kk+5, nz)
-            write(99,'(6ES15.6)') real(datsa(kk:end,jj,ii))
+            ! Fourier transform yields a complex-valued function
+            write(99,'(6ES15.6)') abs(datsa(kk:end,jj,ii))
           end do
         end if
       end do
@@ -1301,6 +1302,100 @@ module Representation
       end do
     end do
   end subroutine Grid_momentum
+
+!------------------------------------------------------------
+! Spherically averaged momentum density of one orbital.
+! arr(1:cbdm) and arr(cbdm+1:2*cbdm) are the alpha/beta blocks.
+! p is the momentum magnitude in atomic units.
+! spin: 0 = spin sum (default), 1 = alpha, 2 = beta.
+! nl: number of Lebedev points; 230, 434, or 590 (default).
+! radial, if requested, is 4*pi*p**2*rho_avg.
+subroutine Basis2EMS(arr, p, rho_avg, radial, nl, spin)
+  use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
+  implicit none
+  complex(dp), intent(in)         :: arr(:)
+  real(dp), intent(in)            :: p(:)
+  real(dp), intent(out)           :: rho_avg(:)
+  real(dp), intent(out), optional :: radial(:)
+  integer, intent(in), optional   :: nl, spin
+  integer                         :: nang, ngrid, ispin, ip
+  integer(8)                      :: n
+  real(dp)                        :: wsum
+  real(dp), allocatable           :: dirs(:,:), mmts(:,:), w(:), density(:)
+  complex(dp), allocatable        :: amp(:)
+  complex(dp)                     :: amp0(1)
+  real(dp)                        :: origin(1,3), rho0
+  logical                         :: have_origin
+  
+  if (cbdm <= 0) call terminate('Basis2EMS: basis not initialized')
+  if (size(arr) /= 2*cbdm) call terminate('Basis2EMS: arr must have size 2*cbdm')
+  if (size(p) == 0) call terminate('Basis2EMS: empty momentum grid')
+  if (size(rho_avg) /= size(p)) call terminate('Basis2EMS: rho_avg size mismatch')
+  if (present(radial)) then
+    if (size(radial) /= size(p)) call terminate('Basis2EMS: radial size mismatch')
+  end if
+  if (.not. all(ieee_is_finite(p))) call terminate('Basis2EMS: nonfinite momentum')
+  if (any(p < 0.0_dp)) call terminate('Basis2EMS: negative momentum magnitude')
+  ispin = 0
+  if (present(spin)) ispin = spin
+  if (ispin < 0 .or. ispin > 2) call terminate('Basis2EMS: spin must be 0, 1, or 2')
+  nang = 590
+  if (present(nl)) nang = nl
+  select case (nang)
+  case (230, 434, 590)
+    continue
+  case default
+    call terminate('Basis2EMS: nl must be 230, 434, or 590')
+  end select
+  allocate(dirs(nang,3), mmts(nang,3), w(nang), density(nang), amp(nang))
+  ngrid = nang
+  select case (nang)
+  case (230)
+    call LD0230(dirs(:,1), dirs(:,2), dirs(:,3), w, ngrid)
+  case (434)
+    call LD0434(dirs(:,1), dirs(:,2), dirs(:,3), w, ngrid)
+  case (590)
+    call LD0590(dirs(:,1), dirs(:,2), dirs(:,3), w, ngrid)
+  end select
+  if (ngrid /= nang) call terminate('Basis2EMS: unexpected Lebedev grid size')
+  n = int(nang, kind(n))
+  wsum = sum(w)
+  if (.not. ieee_is_finite(wsum)) call terminate('Basis2EMS: nonfinite weight sum')
+  if (wsum <= 0.0_dp) call terminate('Basis2EMS: invalid weight sum')
+  w = w / wsum
+  origin = 0.0_dp
+  have_origin = .false.
+  do ip = 1, size(p)
+    if (p(ip) == 0.0_dp) then
+      if (.not. have_origin) then
+        rho0 = 0.0_dp
+        if (ispin == 0 .or. ispin == 1) then
+          call Grid_momentum(arr, 1_8, origin, 1, amp0)
+          rho0 = rho0 + abs(amp0(1))**2
+        end if
+        if (ispin == 0 .or. ispin == 2) then
+          call Grid_momentum(arr, 1_8, origin, 2, amp0)
+          rho0 = rho0 + abs(amp0(1))**2
+        end if
+        have_origin = .true.
+      end if
+      rho_avg(ip) = rho0
+    else
+      mmts = p(ip) * dirs
+      density = 0.0_dp
+      if (ispin == 0 .or. ispin == 1) then
+        call Grid_momentum(arr, n, mmts, 1, amp)
+        density = density + abs(amp)**2
+      end if
+      if (ispin == 0 .or. ispin == 2) then
+        call Grid_momentum(arr, n, mmts, 2, amp)
+        density = density + abs(amp)**2
+      end if
+      rho_avg(ip) = sum(w * density)
+    end if
+    if (present(radial)) radial(ip) = 4.0_dp*pi*p(ip)**2*rho_avg(ip)
+  end do
+end subroutine Basis2EMS
 
 !------------------------------------------------------------
 !> reference frame transformation in real space of mol
