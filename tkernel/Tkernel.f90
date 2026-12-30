@@ -206,6 +206,7 @@ subroutine Grid2c(cube, kill_)
     call Basis2real_cube(.true., arr2, cmd3)
     write(*,*) ' generating momentum-space cube files...'
     call Basis2momentum_cube(.true., arr2, cmd3)
+    call WriteOrbitalEMS(size(arr2), arr2, cmd3, '2c', 0)
   else if (cube == 'm' .or. cube == 'M') then
     write(*,*) ' generating real-space mog files...'
     call Basis2real_Becke_mog(.true., arr2, cmd3)
@@ -242,6 +243,7 @@ subroutine Grid1c(cube, kill_)
     call terminate('2nd argument too long')
   end if
   address_MOLDEN = trim(cmd2)
+  jobname = trim(cmd2(:index(cmd2,'.molden')-1))
   cbdm = 5000
   allocate(cbdata(3*cbdm))
   call Load_geombasis_MOLDEN(.false.)
@@ -284,6 +286,7 @@ subroutine Grid1c(cube, kill_)
     call Basis2real_cube(.false., arr2, cmd3, spin)
     write(*,*) ' generating momentum-space cube file...'
     call Basis2momentum_cube(.false., arr2, cmd3, spin)
+    call WriteOrbitalEMS(size(arr2), arr2, cmd3, '1c', spin)
   else if (cube == 'm' .or. cube == 'M') then
     write(*,*) ' generating real-space mog file...'
     call Basis2real_Becke_mog(.false., arr2, cmd3)
@@ -293,6 +296,58 @@ subroutine Grid1c(cube, kill_)
   deallocate(arr, arr2)
   if (kill_) call terminate('normal')
 end subroutine Grid1c
+
+!-----------------------------------------------------------------------
+!> Write the spherically averaged momentum profile of one orbital.
+subroutine WriteOrbitalEMS(ncoef, arr, orbital, mode, spin)
+  use Fundamentals
+  use Representation, only: Basis2EMS
+  implicit none
+  integer, intent(in)           :: ncoef, spin
+  complex(dp), intent(in)       :: arr(ncoef)
+  character(len=*), intent(in)  :: orbital, mode
+  integer, parameter            :: np = 301
+  integer, parameter            :: nl = 590
+  real(dp), parameter           :: dp_mom = 0.02_dp
+  integer                       :: ip, ems_unit, ems_ios
+  real(dp)                      :: p(np), rho_avg(np), radial(np)
+  character(len=:), allocatable :: filename
+
+  filename = trim(jobname)//'-'//trim(adjustl(orbital))//'-ems.dat'
+  do ip = 1, np
+    p(ip) = real(ip - 1, dp) * dp_mom
+  end do
+  write(*,'(A)') ' generating EMS profile for *CANONICAL* orbital'
+  call Basis2EMS(arr, p, rho_avg, radial=radial, nl=nl, spin=spin)
+  open(newunit=ems_unit, file=filename, status='replace', action='write', &
+       form='formatted', iostat=ems_ios)
+  if (ems_ios /= 0) call terminate('WriteOrbitalEMS: cannot open '//filename)
+  write(ems_unit,'(A)',iostat=ems_ios) &
+    '# Spherically averaged orbital momentum profile', &
+    '# orbital = '//trim(adjustl(orbital)), &
+    '# mode = '//trim(mode), &
+    '# spin: 0 = spin sum, 1 = alpha, 2 = beta', &
+    '# No occupancy factor or post-normalization applied.'
+  if (ems_ios /= 0) call terminate(&
+  'WriteOrbitalEMS: header write failed: '//filename)
+  write(ems_unit,'(A,I0,A,I0)',iostat=ems_ios) &
+  '# spin = ', spin, '; lebedev_points = ', nl
+  if (ems_ios /= 0) call terminate(&
+  'WriteOrbitalEMS: metadata write failed: '//filename)
+  write(ems_unit,'(A)',iostat=ems_ios) &
+    '# p_au  rho_avg_au^-3  radial_au^-1', &
+    '# radial = 4*pi*p**2*rho_avg'
+  if (ems_ios /= 0) call terminate(&
+  'WriteOrbitalEMS: column header write failed: '//filename)
+  do ip = 1, np
+    write(ems_unit,'(F10.4,2(1X,ES24.16E3))',iostat=ems_ios) &
+      p(ip), rho_avg(ip), radial(ip)
+    if (ems_ios /= 0) call terminate(&
+    'WriteOrbitalEMS: data write failed: '//filename)
+  end do
+  close(ems_unit, iostat=ems_ios)
+  if (ems_ios /= 0) call terminate('WriteOrbitalEMS: close failed: '//filename)
+end subroutine WriteOrbitalEMS
 
 !-----------------------------------------------------------------------
 !> Molecular Orbital ANAlysis

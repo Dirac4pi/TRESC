@@ -590,6 +590,38 @@ $$F_{\mu\nu}^{XC(\beta)} = \int d\mathbf{r} \left[ \frac{\partial \varepsilon}
 {\partial \sigma_{\alpha\beta}} \nabla\rho_\alpha \right) \cdot \nabla(\chi_\mu
 \chi_\nu) \right]$$
 
+---
+
+## 5. Extension to Open-Shell Meta-GGA Functionals
+
+For meta-GGA functionals, the energy density additionally depends on the
+positive-definite non-relativistic kinetic energy density $\tau_\sigma$ and
+(optionally) the density Laplacian $\nabla^2\rho_\sigma$ ($\sigma \in \{\alpha,
+\beta\}$), following the Libxc convention:
+
+$$\tau_\sigma(\mathbf{r}) = \frac{1}{2}\sum_{i \in \mathrm{occ}}
+|\nabla\psi_{i,\sigma}(\mathbf{r})|^2 = \frac{1}{2}\sum_{\mu\nu}
+P_{\mu\nu}^{\sigma\sigma}\, (\nabla\chi_\mu \cdot \nabla\chi_\nu)$$
+
+$$\nabla^2\rho_\sigma(\mathbf{r}) = \sum_{\mu\nu} P_{\mu\nu}^{\sigma\sigma}\, 
+\nabla^2(\chi_\mu\chi_\nu)$$
+
+Evaluating $\tau_\sigma$ directly from the Hermitian spin-diagonal density
+matrix block $P^{\sigma\sigma}$ ensures exact consistency with $\rho_\sigma$,
+$\nabla\rho_\sigma$, and $\nabla^2\rho_\sigma$ throughout SCF damping, DIIS
+mixing, and spin-constrained occupations. Differentiating $E^{XC} = \int
+d\mathbf{r}\, \varepsilon(\rho_\alpha,\rho_\beta,\sigma_{\alpha\alpha},
+\sigma_{\alpha\beta},\sigma_{\beta\beta},\nabla^2\rho_\alpha,\nabla^2\rho_\beta,
+\tau_\alpha,\tau_\beta)$ with respect to $P_{\mu\nu}^{\sigma\sigma}$ adds:
+
+$$\Delta F_{\mu\nu}^{XC(\sigma),\,\mathrm{mGGA}} = \int d\mathbf{r} \left[
+\frac{\partial \varepsilon}{\partial (\nabla^2\rho_\sigma)}
+\nabla^2(\chi_\mu\chi_\nu) + \frac{1}{2}\frac{\partial \varepsilon}{\partial
+\tau_\sigma} (\nabla\chi_\mu \cdot \nabla\chi_\nu) \right]$$
+
+where the Laplacian term is evaluated only when the functional carries the Libxc
+`XC_FLAGS_NEEDS_LAPLACIAN` flag.
+
 # Section 9: Initial Guess Wavefunction Projection Between Basis Sets
 
 ## 1. Wavefunction Projection Formula
@@ -1046,3 +1078,38 @@ $$ I_n^{(i)} = \frac{1}{2} \left[ (n-1) I_{n-2}^{(i+1)} -
 \text{expTaycoe}^{(i+1)} \right] $$
 *(where $\text{expTaycoe}^{(i+1)}$ represents the corresponding Taylor coefficient
 of the exponential boundary term $GNC^{n-1} e^{-T \cdot GNC^2}$.)*
+
+
+# Section 15: Two-Component Pulay Fock-DIIS in the Orthonormal Basis
+
+To guarantee that the SCF density matrix remains strictly Hermitian, positive
+semi-definite, and idempotent ($P_f^\dagger = P_f$, $P_f^2 = P_f$) at every
+iteration—which enforces $\rho_\sigma(\mathbf{r}) \ge 0$ and the von Weizsäcker
+bound $\tau_\sigma(\mathbf{r}) \ge \tau_\sigma^W(\mathbf{r})$ required by
+meta-GGA functionals—TRESC performs Pulay DIIS extrapolation on the
+orthonormal-basis Fock matrix $F^{(k)}$ rather than directly on the density
+matrix.
+
+At iteration $k$, let $P_f^{(k)} = X_f P_{\mathrm{sph}}^{(k)} X_f^\dagger$ be
+the orthonormal-basis density matrix (`exf2s`) used to build the unmixed
+Hermitian Fock matrix $F^{(k)}$. The anti-Hermitian commutator error vector is:
+$$E^{(k)} = F^{(k)} P_f^{(k)} - P_f^{(k)} F^{(k)}, \qquad (E^{(k)})^\dagger = -E^{(k)}$$
+
+Seeking real weights $c_1, \dots, c_m \in \mathbb{R}$ ($\sum_{j=1}^m c_j = 1$)
+that minimize $\|\sum_{j=1}^m c_j E^{(j)}\|_F^2$ yields a strictly **real
+symmetric** Pulay B-matrix:
+$$B_{ij} = \operatorname{Re}\sum_{p,q} \left(E_{pq}^{(i)}\right)^* E_{pq}^{(j)} = B_{ji} \in \mathbb{R}$$
+
+Scaling $\tilde{B}_{ij} = B_{ij} / s$ with $s = \max_i B_{ii}$ improves
+numerical conditioning when solving the augmented linear system:
+$$\begin{pmatrix} \tilde{B} & -\mathbf{1} \\ -\mathbf{1}^T & 0 \end{pmatrix} \begin{pmatrix} \mathbf{c} \\ \tilde{\lambda} \end{pmatrix} = \begin{pmatrix} \mathbf{0} \\ -1 \end{pmatrix}$$
+
+Because all weights $c_j$ are real, the extrapolated Fock matrix
+$F_{\mathrm{DIIS}} = \sum_{j=1}^m c_j F^{(j)}$ is strictly Hermitian. When
+`cutdiis > 0` and $|\Delta E|$ exceeds the threshold, convex Fock damping
+$F_{\mathrm{eff}} = (1 - \alpha) F_{\mathrm{DIIS}} + \alpha F_{\mathrm{prev}}$
+is applied and smoothly decays to pure Fock-DIIS ($\alpha \to 0$). If the
+subspace becomes ill-conditioned ($\max_j |c_j| > 10$ or singular pivot), the
+oldest history vectors are iteratively pruned (falling back to Fock damping if
+needed). Diagonalizing $F_{\mathrm{eff}}$ always produces an orthonormal spinor
+basis and a strictly positive semi-definite density matrix.

@@ -12,18 +12,18 @@
 
 </div>
 
-&nbsp;&nbsp;&nbsp;&nbsp;The Thomas Relativistic Electronic Structure Calculation
-(TRESC) package computes the electronic structure of non-periodic polyatomic
-systems within the Born-Oppenheimer approximation. It supports single-point
-two-component (2c) Hartree-Fock and Kohn-Sham self-consistent field (HF/KS-SCF)
-calculations using a second-order Douglas-Kroll-Hess (DKH2) Hamiltonian, with an
-optional experimental extension for the Second Relativized Thomas Precession
-(SRTP) effect.<br>
-&nbsp;&nbsp;&nbsp;&nbsp;TRESC performs reliably for both small main-group
-molecules and transition-metal complexes (see `/examples`). In addition, it
-provides dedicated wavefunction analysis tools (spin-pure decomposition and
-time-reversal symmetry breaking analysis) and the Python-based `Vis2c` suite
-for convenient visualization of scalar and spinor orbitals, etc.<br>
+The Thomas Relativistic Electronic Structure Calculation (TRESC) package
+computes the electronic structure of non-periodic polyatomic systems within the
+Born-Oppenheimer approximation. It supports single-point two-component (2c)
+Hartree-Fock and Kohn-Sham self-consistent field (HF/KS-SCF) calculations using
+a second-order Douglas-Kroll-Hess (DKH2) Hamiltonian, with an optional experimental
+extension for the Second Relativized Thomas Precession (SRTP) effect.
+
+TRESC performs reliably for both small main-group molecules and transition-metal
+complexes (see `/examples`). In addition, it provides dedicated wavefunction
+analysis tools (spin-pure decomposition and time-reversal symmetry breaking
+analysis) and the Python-based `Vis2c` suite for convenient visualization of
+scalar and spinor orbitals, etc.
 
 # Build and Quick Start
 
@@ -68,13 +68,13 @@ cmake -S . \
 cd build && ninja
 ```
 
-append to `~/.bashrc` after a successful build:<br>
+append to `~/.bashrc` after a successful build:
 
 ```bash
 export LIBXC_ROOT="/path/to/libxc"
 ```
 
-Change directory to TRESC root and build it by:<br>
+Change directory to TRESC root and build it by:
 
 ```bash
 chmod +x release.sh && ./release.sh
@@ -91,7 +91,7 @@ qcelemental mayavi traits traitsui pyqt mendeleev rdkit pyscf
 
 grant all `.py` in `/vis2c` executable permissions and replace the shebangs with
 the path to the Python interpreter of env `vis2c`, it will enable you to use
-scripts in any scenario. Append to `~/.bashrc` when everything is done:<br>
+scripts in any scenario. Append to `~/.bashrc` when everything is done:
 
 ```bash
 export TRESC="/path/to/TRESC"
@@ -112,7 +112,7 @@ export MULTIWFN_EXE="/path/to/multiwfn/executable"
 export BLENDER_BIN="/path/to/blender/binary"
 ```
 
-Simply submit `vis2c/SKILL.md` to `.agents/skills/vis2c/SKILL.md` to make this
+Simply copy `vis2c/SKILL.md` to `.agents/skills/vis2c/SKILL.md` to make this
 skill available.
 
 ## 4. Quick Start
@@ -211,9 +211,8 @@ pro2c.py CO3_Canonical.molden.d 30
 
 ### Decomposition to spin-pure states
 
-&nbsp;&nbsp;&nbsp;&nbsp;A given spinor state $`|\psi \rangle`$ can always be
-decomposed into series of spin-pure states $`|S,M\rangle`$ by rotation group
-integration(RGI):
+A given spinor state $`|\psi \rangle`$ can always be decomposed into series of
+spin-pure states $`|S,M\rangle`$ by rotation group integration(RGI):
 
 $$
 \langle \varPsi |S,M\rangle =\frac{2S+1}{8\pi ^2}
@@ -221,18 +220,18 @@ $$
 R\left( \varOmega \right) |\varPsi \rangle
 $$
 
-&nbsp;&nbsp;&nbsp;&nbsp;where $`D_{MM}^{S}`$ is the Wigner D-matrix and $`R`$ is
-the SU(2) rotation matrix. TRESC calculates the contributions of several
-spin-pure states to the converged spinor state, with all permissible spin-pure
-states predicted by the Wigner-Eckart theorem.
+where $`D_{MM}^{S}`$ is the Wigner D-matrix and $`R`$ is the SU(2) rotation
+matrix. TRESC calculates the contributions of several spin-pure states to the
+converged spinor state, with all permissible spin-pure states predicted by the
+Wigner-Eckart theorem.
 
 ### Time-Reversal Symmetry (TRS) breaking analysis
 
-&nbsp;&nbsp;&nbsp;&nbsp;TRESC obtains Kramers-unrestricted canonical orbitals
-after 2c-SCF, which generally break TRS. To quantify this breaking, TRESC
-performs a Singular Value Decomposition (SVD) on the Kramers overlap matrix
-$\mathbf{K}$ and evaluates the TRS breaking parameter $\kappa$ (representing
-the effective number of electrons involved in the symmetry breaking):
+TRESC obtains Kramers-unrestricted canonical orbitals after 2c-SCF, which
+generally break TRS. To quantify this breaking, TRESC performs a Singular Value
+Decomposition (SVD) on the Kramers overlap matrix $\mathbf{K}$ and evaluates the
+TRS breaking parameter $\kappa$ (representing the effective number of electrons
+involved in the symmetry breaking):
 
 $$
 \begin{aligned}
@@ -242,41 +241,43 @@ K_{ij} &= \langle \hat{\mathcal{T}}\phi_i \vert{} \phi_j \rangle \\
 \end{aligned}
 $$
 
-&nbsp;&nbsp;&nbsp;&nbsp;where $N$ is the number of electrons,
+where $N$ is the number of electrons,
 $\hat{\mathcal{T}} = -i\sigma_y\hat{\mathcal{K}}_0$ is the time-reversal operator
 , and $\lambda_k \in [0, 1]$ are the singular values of $\mathbf{K}$. TRESC
 projects the time-reversed spinors onto the occupied space to generate Kramers
 pairs (analogous to the biorthogonalization of UHF/UKS orbitals), and onto the
 virtual space to determine the minimal subspace that restores TRS. Note that any
 real molecular system preserves TRS in the absence of an external magnetic field.
-<br>
 
-&nbsp;&nbsp;&nbsp;&nbsp;Furthermore, TRESC exports the SVD-transformed occupied
-orbitals to `jobname_Kramers.molden.d`, providing a practical basis for
-interpreting two-component wavefunctions. Take the sextet [FeO]+ as an example—a
-simplified model often used to understand the mechanisms of complex enzymatic
-reactions. [FeO]+ is a prototypical system that helped give rise to the concept
-of two-state reactivity (TSR), in which spin-orbit coupling (SOC) plays a crucial
-role. The TRESC-calculated SOC splitting of the core Fe 2p subshells
-(2p<sub>1/2</sub>: spinors #5 and #6; 2p<sub>3/2</sub>: spinors #7–#10) is 12.997
-eV, which agrees closely with experimental Fe 2p X-ray photoelectron spectroscopy
-(XPS) values (ca. 13.0–13.1 eV). The sextet [FeO]+ also exhibits SOMO-HOMO
-inversion with a distinctive Kramers orbital pattern, as shown below.<br>
+Furthermore, TRESC exports the SVD-transformed occupied orbitals to
+`jobname_Kramers.molden.d`, providing a practical basis for interpreting
+two-component wavefunctions. Take the sextet [FeO]+ as an example—a simplified
+model often used to understand the mechanisms of complex enzymatic reactions.
+[FeO]+ is a prototypical system that helped give rise to the concept of two-state
+reactivity (TSR), in which spin-orbit coupling (SOC) plays a crucial role. The
+TRESC-calculated SOC splitting of the core Fe 2p subshells (2p<sub>1/2</sub>:
+spinors #5 and #6; 2p<sub>3/2</sub>: spinors #7–#10) is 13.01 eV (at the
+r2SCANh/dkh-def2-svp level), which agrees with experimental Fe 2p X-ray
+photoelectron spectroscopy (XPS) values (ca. 13.0–13.1 eV). Moreover, sextet
+[FeO]+ exhibits a partial spin-polarized level inversion in its valence
+shell—with four of the five singly occupied $\alpha$ spinors lying below the
+highest-lying paired $\beta$ orbitals—while the Kramers SVD separates the
+occupied space into Kramers pairs and five unpaired SOMO spinors, as shown below.
 
 <p align="center">
-<img src="docs/Spin_phase_of_sextet_FeO+_HOMO_Kramers.png"
-alt="docs/Spin_phase_of_sextet_FeO+_HOMO_Kramers.png" width="500">
+<img src="docs/images/Spin_phase_of_sextet_FeO+_HOMO_Kramers.png"
+alt="docs/images/Spin_phase_of_sextet_FeO+_HOMO_Kramers.png" width="500">
 <br>
-<em>The HOMO Kramers pair of the sextet [FeO]+, frontier orbitals, the spin
-phases are complementary, and the spatial shapes are identical</em>
+<em>The highest-lying Kramers pair of the sextet [FeO]+; the spin phases are
+complementary, and the spatial shapes are identical</em>
 </p>
 
 <p align="center">
-<img src="docs/Spin_phase_of_sextet_FeO+_SOMOs.png"
-alt="docs/Spin_phase_of_sextet_FeO+_SOMOs.png" width="500">
+<img src="docs/images/Spin_phase_of_sextet_FeO+_SOMOs.png"
+alt="docs/images/Spin_phase_of_sextet_FeO+_SOMOs.png" width="500">
 <br>
-<em>The five SOMO spinors of the sextet [FeO]+, below the HOMO, nearly pure
-alpha-spin orbitals</em>
+<em>The five SOMO spinors of the sextet [FeO]+, nearly pure alpha-spin
+orbitals</em>
 </p>
 
 > TRESC supports performing the two aforementioned analysis on external
@@ -285,17 +286,17 @@ Molden-format files: `tshell -moana xxx.molden`, see `/examples/MOANA4MOLDENs`
 
 ## Visualization of real scalar / complex spinor MOs
 
-&nbsp;&nbsp;&nbsp;&nbsp;Vis2c is a Python package designed to visualize scalar
-and spinor molecular orbitals, offering three visualization methods based on
-different projection spaces and grid partitioning strategies. Grid parameters of
-all these methods can be changed in `$TRESC/gridsettings.ini`.<br>
+Vis2c is a Python package designed to visualize scalar and spinor molecular
+orbitals, offering three visualization methods based on different projection
+spaces and grid partitioning strategies. Grid parameters of all these methods
+can be changed in `$TRESC/gridsettings.ini`.
 
 ### 1. Structured grid data: cub1c/cub2c
 
-&nbsp;&nbsp;&nbsp;&nbsp;When TRESC finishes its HF/KS-SCF calculation, canonical
-orbitals will be dumped to `jobname_Canonical.molden.d`. With it, users can
-execute `cub2c.py` to generate Gaussian cube format files (containing complex
-spinor grid data) and then visualize the selected orbital automatically.<br>
+When TRESC finishes its HF/KS-SCF calculation, canonical orbitals will be dumped
+to `jobname_Canonical.molden.d`. With it, users can execute `cub2c.py` to
+generate Gaussian cube format files (containing complex spinor grid data) and
+then visualize the selected orbital automatically.
 
 ```bash
 cub2c.py molecule.molden.d 15
@@ -303,47 +304,48 @@ cub2c.py molecule.molden.d 15 -slice
 ```
 
 <p align="center">
-  <img src="docs/Ni-C2H4-3_HOMO-3.png"
-  alt="docs/Ni-C2H4-3_HOMO-3.png" width="500">
+  <img src="docs/images/Ni-C2H4-3_HOMO-3.png"
+  alt="docs/images/Ni-C2H4-3_HOMO-3.png" width="500">
   <br>
-  <em>HOMO-3 spinor of triplet [Ni-C2H4],
+  <em>HOMO-3 spinor of triplet [Ni-C2H4];
   &lt;s^2&gt;=0.67, &lt;s_z&gt;=-0.41</em>
 </p>
 
-&nbsp;&nbsp;&nbsp;&nbsp;The visualization displays both the spin and orbital
-phases; the variation in the spin phase reflects the strength of the spin-orbit
-coupling within the selected orbital. As demonstrated by the frontier spinor
-orbitals of the species in `examples/`, orbitals with more nodal surfaces near
-heavy atoms tend to exhibit stronger SOC and are more susceptible to spin
-flipping.<br>
+The visualization displays both the spin and orbital phases; the variation in
+the spin phase reflects the strength of the spin-orbit coupling within the
+selected orbital. As demonstrated by the frontier spinor orbitals of the species
+in `examples/`, orbitals with more nodal surfaces near heavy atoms tend to
+exhibit stronger SOC and are more susceptible to spin flipping.
 
-&nbsp;&nbsp;&nbsp;&nbsp;Furthermore, executing `cub2c.py` with the `-slice` flag
-generates cross-sectional slices of both the orbital amplitude and the spin
-phase. These visualizations reveal that the amplitude slices are typically
-solid, whereas the spin-phase slices appear hollow, indicating that spin
-perturbations predominantly occur at the orbital phase boundaries.<br>
+Furthermore, executing `cub2c.py` with the `-slice` flag generates cross-sectional
+slices of both the orbital amplitude and the spin phase. These visualizations
+reveal that the amplitude slices are typically solid, whereas the spin-phase
+slices appear hollow, indicating that spin perturbations predominantly occur at
+the orbital phase boundaries.
+
 <p align="center">
-  <img src="docs/Ni-C2H4-3_HOMO-3_spin-phase-slice.png"
-  alt="docs/Ni-C2H4-3_HOMO-3_spin-phase-slice.png" width="500">
+  <img src="docs/images/Ni-C2H4-3_HOMO-3_spin-phase-slice.png"
+  alt="docs/images/Ni-C2H4-3_HOMO-3_spin-phase-slice.png" width="500">
   <br>
-  <em>spin-phase slice of HOMO-3 spinor of triplet [Ni-C2H4], a distinctive
+  <em>Spin-phase slice of HOMO-3 spinor of triplet [Ni-C2H4]; a distinctive
   hollow, umbrella-shaped pattern</em>
 </p>
 
-&nbsp;&nbsp;&nbsp;&nbsp;For real scalar molecular orbitals, `cub1c.py` supports
-both visualization and numerical inspection. Without an orbital index, it
-reports near-frontier energies, occupations, and atomic/angular-shell
-contributions, with optional fragment-based screening to guide orbital
-selection.<br>
-&nbsp;&nbsp;&nbsp;&nbsp;When an orbital index is supplied, `cub1c.py` calls
-TRESC to generate `<index>-real.cub` from the input `.molden` or
-`.molden.input` file and displays its isosurface. The orbital index includes a
-spin label, e.g., `15A` or `15B` (case-insensitive). The isovalue can be
-adjusted interactively, and the optional `-slice` flag adds cross-sectional
-views. The input Molden file can be generated by other quantum chemistry programs
-(such as ORCA, PySCF, and Multiwfn), and the orbitals need not be canonical.<br>
+For real scalar molecular orbitals, `cub1c.py` supports both visualization and
+numerical inspection. Without an orbital index, it reports near-frontier
+energies, occupations, and atomic/angular-shell contributions, with optional
+fragment-based screening to guide orbital selection.
+
+When an orbital index is supplied, `cub1c.py` calls TRESC to generate
+`<index>-real.cub` from the input `.molden` or `.molden.input` file and displays
+its isosurface. The orbital index includes a spin label, e.g., `15A` or `15B`
+(case-insensitive). The isovalue can be adjusted interactively, and the optional
+`-slice` flag adds cross-sectional views. The input Molden file can be generated
+by other quantum chemistry programs (such as ORCA, PySCF, and Multiwfn), and the
+orbitals need not be canonical.
 
 ```bash
+cub1c.py orbital.cub
 cub1c.py molecule.molden.input
 cub1c.py molecule.molden.input --show-pm
 cub1c.py molecule.molden.input 15A
@@ -351,17 +353,30 @@ cub1c.py molecule.molden.input 15A -slice
 ```
 
 <p align="center">
-  <img src="docs/Ni-C2H4-3_beta-HOMO-2.png"
-  alt="docs/Ni-C2H4-3_beta-HOMO-2.png" width="500">
+  <img src="docs/images/Ni-C2H4-3_beta-HOMO-2.png"
+  alt="docs/images/Ni-C2H4-3_beta-HOMO-2.png" width="500">
   <br>
-  <em>β-HOMO-2 of triplet [Ni-C2H4], corresponds to the HOMO-3 spinor</em>
+  <em>β-HOMO-2 of triplet [Ni-C2H4]; corresponds to the HOMO-3 spinor</em>
+</p>
+
+Notably, in systems without heavy elements, scalar and spinor orbitals are
+usually very similar. For degenerate orbitals, however, complex spinor
+combinations can look very different from real orthogonal scalar orbitals, even
+though they span the same subspace. The HOMO/HOMO−1 subspace of cyclopropane is
+a case in point.
+
+<p align="center">
+  <img src="docs/images/Degenerate_subspace_of_cyclopropane.png"
+  alt="docs/images/Degenerate_subspace_of_cyclopropane.png" width="500">
+  <br>
+  <em>Degenerate HOMO/HOMO−1 subspace of cyclopropane in real scalar and complex
+  spinor representations</em>
 </p>
 
 ### 2. Unstructured grid data: mog2c
 
-&nbsp;&nbsp;&nbsp;&nbsp;While structured grid data facilitates efficient
-post-processing and visualization, unstructured grids become necessary in the
-following three scenarios:<br>
+While structured grid data facilitates efficient post-processing and
+visualization, unstructured grids become necessary in the following three scenarios:
 
 1. Visualizing a specific orbital localized within the inner shell of a
 particular atom in a large molecule;
@@ -370,10 +385,9 @@ nuclei;
 3. Visualizing the kinematic Lorentz contraction of molecular orbitals for a
 rapidly moving system in the laboratory frame.
 
-&nbsp;&nbsp;&nbsp;&nbsp;Vis2c supports visualization on unstructured grids,
-specifically Becke's fuzzy grids. Using a `.molden.d` generated by TRESC, users
-can run `mog2c.py` to automatically generate the Becke grid data and visualize
-the selected orbital.<br>
+Vis2c supports visualization on unstructured grids, specifically Becke's fuzzy
+grids. Using a `.molden.d` generated by TRESC, users can run `mog2c.py` to
+automatically generate the Becke grid data and visualize the selected orbital.
 
 ```bash
 mog2c.py molecule.molden.d 15
@@ -381,12 +395,14 @@ mog2c.py molecule.molden.d 15
 
 ### 3. Momentum-space representation: pro1c/pro2c
 
-&nbsp;&nbsp;&nbsp;&nbsp;Momentum space is the dual of real space, where the
-momentum-amplitude spectrum encodes the phase coherence of the real-space
-wavefunction. Consequently, `pro1c.py/pro2c.py` avoid complex phase plotting and
-instead use intuitive isosurface representations to convey orbital information.
-The momentum density of a bound-state orbital is nearly centrosymmetric about
-the origin (indicated by the central black dot below).<br>
+Momentum space is the dual of real space, where the momentum-amplitude spectrum
+encodes the phase coherence of the real-space wavefunction. Consequently,
+`pro1c.py` and `pro2c.py` avoid plotting complex phases directly and instead use
+dual-space representations to convey orbital information, while automatically
+generating the corresponding electron momentum spectrum (EMS). Note that the
+momentum density of a bound-state orbital is strictly centrosymmetric about the
+origin for real 1c orbitals (and nearly so for complex 2c spinors), as indicated
+by the central black dot below.
 
 ```bash
 pro1c.py molecule.molden.input 15A
@@ -394,36 +410,33 @@ pro2c.py molecule.molden.d 15
 ```
 
 <p align="center">
-  <img src="docs/Ni-C2H4-3_HOMO-3_pro2c.png"
-  alt="docs/Ni-C2H4-3_HOMO-3_pro2c.png" width="500">
+  <img src="docs/images/Ni-C2H4-3_HOMO-3_pro2c.png"
+  alt="docs/images/Ni-C2H4-3_HOMO-3_pro2c.png" width="500">
   <br>
-  <em>HOMO-3 spinor of triplet [Ni-C2H4], d-orbital in momentum space also has a
+  <em>HOMO-3 spinor of triplet [Ni-C2H4]; d-orbital in momentum space also has a
   quatrefoil shape</em>
 </p>
 
-&nbsp;&nbsp;&nbsp;&nbsp;Mapping to momentum space makes the classical,
-particle-like picture of electronic motion more transparent. In a classical
-analogue, two nuclei lie along the bond axis while an electron circulates
-around that axis in a perpendicular plane, forming a mutually bound, axially
-symmetric steady state in which the electron's momentum is preferentially
-transverse to the bond. This mirrors the case of a diatomic $\sigma$ bond: a
-bonding orbital has no internuclear node along the bond axis in real space,
-whereas its momentum density is enhanced perpendicular to the bond axis;
-conversely, an antibonding orbital possesses a nodal plane perpendicular to the
-bond axis in real space, while its momentum density is enhanced parallel to the
-bond axis. Thus, momentum-space orbitals offer a more intuitive correspondence
-with classical modes of electronic motion.
+Mapping to momentum space makes the classical, particle-like picture of
+electronic motion more transparent. In a classical analogue, two nuclei lie
+along the bond axis while an electron circulates around that axis in a
+perpendicular plane, forming a mutually bound, axially symmetric steady state in
+which the electron's momentum is preferentially transverse to the bond. This
+mirrors a diatomic $\sigma$ bond: a bonding orbital exhibits enhanced momentum
+density perpendicular to the bond axis, whereas an antibonding orbital has its
+momentum density enhanced parallel to the bond axis. Thus, momentum-space
+orbitals offer a more intuitive correspondence with classical modes of
+electronic motion.
 
 <p align="center">
-  <img src="docs/Sigma_bonding_and_antibonding_orbitals_of_Cl2.png"
-  alt="docs/Sigma_bonding_and_antibonding_orbitals_of_Cl2.png" width="500">
+  <img src="docs/images/Sigma_bonding_and_antibonding_orbitals_of_Cl2.png"
+  alt="docs/images/Sigma_bonding_and_antibonding_orbitals_of_Cl2.png" width="500">
   <br>
   <em>Sigma bonding and antibonding orbitals of Cl2</em>
 </p>
 
-&nbsp;&nbsp;&nbsp;&nbsp;In practice, the shape of a molecular orbital in
-momentum space is primarily governed by its angular-momentum composition and
-bonding character. Specifically:<br>
+In practice, the shape of a molecular orbital in momentum space is primarily
+governed by its angular-momentum composition and bonding character.
 
 1. Higher-angular-momentum components are more visually distinctive within
 complex molecular orbitals;
@@ -438,26 +451,27 @@ $`\pi`$/$`\pi^*`$ orbitals.
 SRTP effect, see
 `docs/Correction_to_the_DKH2_Hamiltonian_Based_on_Anisotropic_Precession.md`.
 
-&nbsp;&nbsp;&nbsp;&nbsp;Second Relativized Thomas Precession (SRTP) combines the
-Lorentz vector feature of the spin 4-vector $`\left(0,\vec{S}\right)`$ with the
-Lorentz scalar feature of the magnitude of its spatial components
-($`s=\hbar/2`$). The term 'Second Relativized' signifies that the magnitude of
-the spin vector remains strictly independent of the chosen reference frame. To
-achieve this, we introduce a newly defined frame transformation rule—Isometric
-Spin Boost (ISB)—which ensures that the observed $`\vec{S}/s`$ in any frame is
-identical to that derived under standard Lorentz transformations, while its
-magnitude $`s`$ is invariantly preserved as $`\hbar/2`$.<br>
-&nbsp;&nbsp;&nbsp;&nbsp;Assuming that frame O' is moving along the x-axis in
-frame O, the Lorentz Boost (LB) and the ISB lead to different observations.<br>
+Second Relativized Thomas Precession (SRTP) combines the Lorentz vector feature
+of the spin 4-vector $`\left(0,\vec{S}\right)`$ with the Lorentz scalar feature
+of the magnitude of its spatial components ($`s=\hbar/2`$). The term
+'Second Relativized' signifies that the magnitude of the spin vector remains
+strictly independent of the chosen reference frame. To achieve this, we
+introduce a newly defined frame transformation rule—Isometric Spin Boost
+(ISB)—which ensures that the observed $`\vec{S}/s`$ in any frame is identical to
+that derived under standard Lorentz transformations, while its magnitude $`s`$
+is invariantly preserved as $`\hbar/2`$.
+
+Assuming that frame O' is moving along the x-axis in frame O, the Lorentz Boost
+(LB) and the ISB lead to different observations.
+
 <p align="center">
-<img src="docs/Observation_of_2_transformations.png"
-alt="docs/Observation_of_2_transformations.png" width="500">
+<img src="docs/images/Observation_of_2_transformations.png"
+alt="docs/images/Observation_of_2_transformations.png" width="500">
 <br>
 <em>Observation of LB and ISB</em>
 </p>
 
-&nbsp;&nbsp;&nbsp;&nbsp;Its mathematical form can be given directly as a
-nonlinear equation:<br>
+Its mathematical form can be given directly as a nonlinear equation:
 
 $$
 \left( \begin{array}{c}
@@ -484,31 +498,31 @@ $$
 \end{array} \right)
 $$
 
-&nbsp;&nbsp;&nbsp;&nbsp;where $`S_i`$ represent spin components, $`\beta_i`$
-represent dimensionless velocity components, $`\gamma`$ represents the Lorentz
-factor, and<br>
+where $`S_i`$ represent spin components, $`\beta_i`$ represent dimensionless
+velocity components, $`\gamma`$ represents the Lorentz factor, and
 
 $$
 \zeta = \left( 1+\gamma^2\left( \vec{\beta}\cdot \frac{\vec{S}}{s}
 \right)^2 \right)^{-1/2}
 $$
 
-&nbsp;&nbsp;&nbsp;&nbsp;Although ISB is essentially kinematic, it dynamically
-alters the form of Thomas precession, as this precession is intrinsically linked
-to the properties of reference frame transformations.<br>
-&nbsp;&nbsp;&nbsp;&nbsp;Following detailed derivations, we discovered that this
-precession (SRTP) occurs in an anisotropically stretched space modulated by
-electron motion—Spin Precession Space (SPS).<br>
+Although ISB is essentially kinematic, it dynamically alters the form of Thomas
+precession, as this precession is intrinsically linked to the properties of
+reference frame transformations.
+
+Following detailed derivations, we discovered that this precession (SRTP) occurs
+in an anisotropically stretched space modulated by electron motion—Spin
+Precession Space (SPS).
+
 <p align="center">
-<img src="docs/Dynamical_evolution_of_spin_precession_in_SPS.png"
-alt="docs/Dynamical_evolution_of_spin_precession_in_SPS.png"
+<img src="docs/images/Dynamical_evolution_of_spin_precession_in_SPS.png"
+alt="docs/images/Dynamical_evolution_of_spin_precession_in_SPS.png"
 width="500">
 <br>
 <em>Dynamical evolution of spin precession in SPS</em>
 </p>
 
-&nbsp;&nbsp;&nbsp;&nbsp;The contribution of SRTP to the electronic energy can be
-expressed as:<br>
+The contribution of SRTP to the electronic energy can be expressed as:
 
 $$
 H_{\mathrm{SRTP}} = \frac{1}{2\beta^2} \vec{S}_\gamma \cdot (\dot{\vec{\beta}}
@@ -516,7 +530,7 @@ H_{\mathrm{SRTP}} = \frac{1}{2\beta^2} \vec{S}_\gamma \cdot (\dot{\vec{\beta}}
 1)\gamma^2(\vec{\beta} \cdot \vec{S})^2 + s^2}
 $$
 
-&nbsp;&nbsp;&nbsp;&nbsp;where<br>
+where
 
 $$
 S_{\gamma ,i}=\frac{1}{\sqrt{(\gamma ^2+1)\gamma ^2(\vec{\beta}\cdot
@@ -524,9 +538,9 @@ S_{\gamma ,i}=\frac{1}{\sqrt{(\gamma ^2+1)\gamma ^2(\vec{\beta}\cdot
 $$
 
 
-&nbsp;&nbsp;&nbsp;&nbsp;Upon quantization and application of the mean-field
-approximation, the contribution of the SRTP correction at
-$`\mathcal{O}(c^{-2})`$ is given by the anticommutator:<br>
+Upon quantization and application of the mean-field approximation, the
+contribution of the SRTP correction at $`\mathcal{O}(c^{-2})`$ is given by the
+anticommutator:
 
 $$
 \hat{H}_{\mathrm{SRTP}}^{(0)} = -\frac{1}{4m^2c^2} \left\lbrace \hat{\vec{S}}
@@ -534,47 +548,48 @@ $$
 \mathbf{T} \cdot \hat{\vec{p}}}{\hat{p}^2} \right\rbrace
 $$
 
-&nbsp;&nbsp;&nbsp;&nbsp;where the macroscopic spin-polarization tensor
-$`\mathbf{T}`$ is defined as:<br>
+where the macroscopic spin-polarization tensor $`\mathbf{T}`$ is defined as:
 
 $$
 \mathbf{T} = \frac{1}{N_e} \sum_{k \in \text{occ}} n_k \left( \vec{s}_k \otimes
 \vec{s}_k \right),   \vec{s}_k = \langle \psi_k | \hat{\vec{S}} | \psi_k \rangle
 $$
 
-&nbsp;&nbsp;&nbsp;&nbsp;This formula yields the modified electron spinor
-wavefunction through the Douglas-Kroll-Hess (DKH) transformation. Furthermore,
-since the SRTP correction scales as $`\mathcal{O}(c^{-2})`$, one must first
-account for other terms up to this order, including first-order DKH terms
-$`\mathcal{E} _1`$. Moreover, the SRTP effects supported by TRESC are currently
-limited to one-electron terms and rely on the mean-field approximation.
-Consequently, the full impact of SRTP effects cannot be completely described for
-multi-reference systems exhibiting exceptionally strong spin-orbit coupling.<br>
-&nbsp;&nbsp;&nbsp;&nbsp;As a new theoretical effect, SRTP predictions await
-experimental verification. The implementation is provided for users to explore
-and test against high-precision spectroscopic data. Interested users can enable
-this effect by adding the `srtp` keyword to the `%Hamiltonian` block when
-performing DKH2 calculations.<br>
-&nbsp;&nbsp;&nbsp;&nbsp;In addition to the $`p^2`$ and $`pVp`$ integrals required
-for the DKH2 Hamiltonian, TRESC retains historical $`pppVp`$ integral kernels
-and provides momentum tensor integrals. Should you have original ideas in the
-field of relativistic quantum mechanics that require numerical verification,
-you can always build upon the existing TRESC codebase.
+This formula yields the modified electron spinor wavefunction through the
+Douglas-Kroll-Hess (DKH) transformation. Furthermore, since the SRTP correction
+scales as $`\mathcal{O}(c^{-2})`$, one must first account for other terms up to
+this order, including first-order DKH terms $`\mathcal{E} _1`$. Moreover, the
+SRTP effects supported by TRESC are currently limited to one-electron terms and
+rely on the mean-field approximation. Consequently, the full impact of SRTP
+effects cannot be completely described for multi-reference systems exhibiting
+exceptionally strong spin-orbit coupling.
+
+As a new theoretical effect, SRTP predictions await experimental verification.
+The implementation is provided for users to explore and test against
+high-precision spectroscopic data. Interested users can enable this effect by
+adding the `srtp` keyword to the `%Hamiltonian` block when performing DKH2
+calculations.
+
+In addition to the $`p^2`$ and $`pVp`$ integrals required for the DKH2 Hamiltonian,
+TRESC retains historical $`pppVp`$ integral kernels and provides momentum tensor
+integrals. Should you have original ideas in the field of relativistic quantum
+mechanics that require numerical verification, you can always build upon the
+existing TRESC codebase.
 
 ## Useful scripts for quantum chemistry
 
-&nbsp;&nbsp;&nbsp;&nbsp;These scripts were not developed specifically for TRESC;
-rather, they were created for general use across various quantum chemistry
-programs and do not require building TRESC.<br>
+These scripts were not developed specifically for TRESC; rather, they were
+created for general use across various quantum chemistry programs and do not
+require building TRESC.
 
 ### 1. Visualization of real-space functions: real1c/real1camp
 
-&nbsp;&nbsp;&nbsp;&nbsp;`real1c.py` displays an isosurface of one real-space
-function and maps a second function onto it by color, e.g., an electron density
-isosurface colored by electrostatic potential. Both inputs are Gaussian cube
-format files and must have matching grid dimensions and grid coordinates. The
-isovalue can be adjusted interactively, and the optional `-slice` flag
-additionally displays cross-sections of the isosurface-defining function.<br>
+`real1c.py` displays an isosurface of one real-space function and maps a second
+function onto it by color, e.g., an electron density isosurface colored by
+electrostatic potential. Both inputs are Gaussian cube format files and must have
+matching grid dimensions and grid coordinates. The isovalue can be adjusted
+interactively, and the optional `-slice` flag additionally displays
+cross-sections of the isosurface-defining function.
 
 ```bash
 real1c.py density.cub potential.cub
@@ -582,16 +597,16 @@ real1c.py density.cub potential.cub -slice
 ```
 
 <p align="center">
-  <img src="docs/IGMH_of_ethanol_and_water.jpg"
-  alt="docs/IGMH_of_ethanol_and_water.jpg" width="400">
+  <img src="docs/images/IGMH_of_ethanol_and_water.jpg"
+  alt="docs/images/IGMH_of_ethanol_and_water.jpg" width="400">
   <br>
   <em>Visualization of weak interactions between ethanol and water</em>
 </p>
 
-&nbsp;&nbsp;&nbsp;&nbsp;To display only the spatial shape of a function,
-`real1camp.py` draws a single isosurface from one cube file without additional
-color mapping. It supports non-axis-aligned grids and interactive isovalue
-adjustment; the initial contour level can be set with `--isovalue`.<br>
+To display only the spatial shape of a function, `real1camp.py` draws a single
+isosurface from one cube file without additional color mapping. It supports
+non-axis-aligned grids and interactive isovalue adjustment; the initial contour
+level can be set with `--isovalue`.
 
 ```bash
 real1camp.py density.cub --isovalue 0.01
@@ -599,12 +614,12 @@ real1camp.py density.cub --isovalue 0.01
 
 ### 2. Visualization of bond properties: bond
 
-&nbsp;&nbsp;&nbsp;&nbsp;`bond.py` maps bond properties, such as bond lengths,
-energies, or orders, onto a molecular structure using grayscale coloring. It
-reads an XYZ geometry and a precomputed square property matrix with the same
-atom ordering. Bonds are identified from interatomic distances and covalent
-radii; the corresponding lower-triangular matrix entries determine their
-colors. The script visualizes supplied values rather than computing them.<br>
+`bond.py` maps bond properties, such as bond lengths, energies, or orders, onto
+a molecular structure using grayscale coloring. It reads an XYZ geometry and a
+precomputed square property matrix with the same atom ordering. Bonds are
+identified from interatomic distances and covalent radii; the corresponding
+lower-triangular matrix entries determine their colors. The script visualizes
+supplied values rather than computing them.
 
 ```bash
 bond.py molecule.xyz bond_order.mat
@@ -612,21 +627,20 @@ bond.py molecule.xyz bond_order.mat
 
 ### 3. Visualization of atomic properties: atomic
 
-&nbsp;&nbsp;&nbsp;&nbsp;`atomic.py` colors atoms by a selected scalar property,
-such as atomic charge, spin population, force magnitude, or an individual
-force component. Each input data row contains an element symbol or atomic
-number, Cartesian coordinates in Å, and one or more property values. The
-property column is selected interactively, counting from 1 after the three
-coordinate columns. Also, the script visualizes supplied values rather than
-computing them.<br>
+`atomic.py` colors atoms by a selected scalar property, such as atomic charge,
+spin population, force magnitude, or an individual force component. Each input
+data row contains an element symbol or atomic number, Cartesian coordinates in
+Å, and one or more property values. The property column is selected interactively,
+counting from 1 after the three coordinate columns. Also, the script visualizes
+supplied values rather than computing them.
 
 ```bash
 atomic.py molecule.xyzq
 ```
 
 <p align="center">
-  <img src="docs/Atomic_dg_for_ethanol_and_water.jpg"
-  alt="docs/Atomic_dg_for_ethanol_and_water.jpg" width="400">
+  <img src="docs/images/Atomic_dg_for_ethanol_and_water.jpg"
+  alt="docs/images/Atomic_dg_for_ethanol_and_water.jpg" width="400">
   <br>
   <em>Contributions of individual atoms to the weak interactions between
   ethanol and water</em>
@@ -634,68 +648,65 @@ atomic.py molecule.xyzq
 
 ### 4. Operations on real-space functions: cuboper
 
-&nbsp;&nbsp;&nbsp;&nbsp;Conventional cube manipulation utilities typically
-require both input files to share identical molecular orientations, atom
-counts, and grid definitions. `cuboper.py` removes this restriction by
-aligning a probe molecule to a reference molecule before combining their
-scalar fields. Alignment can use the whole molecule or a shared substructure
-between different molecules (via manually paired atoms or automatic maximum
-common substructure matching with `mcs`). Both fields are then interpolated
-onto an automatically constructed minimum-volume bounding box (MVBB) grid
-covering their overlapping sampling region. Because the input grids need not
-match, evaluating substituent-induced electron density differences,
-conformational field changes, or field changes across reaction intermediates
-becomes straightforward without reorienting coordinates and recomputing
-single-point grids.<br>
+Conventional cube manipulation utilities typically require both input files to
+share identical molecular orientations, atom counts, and grid definitions.
+`cuboper.py` removes this restriction by aligning a probe molecule to a reference
+molecule before combining their scalar fields. Alignment can use the whole
+molecule or a shared substructure between different molecules (via manually
+paired atoms or automatic maximum common substructure matching with `mcs`). Both
+fields are then interpolated onto an automatically constructed minimum-volume
+bounding box (MVBB) grid covering their overlapping sampling region. Because the
+input grids need not match, evaluating substituent-induced electron density
+differences, conformational field changes, or field changes across reaction
+intermediates becomes straightforward without reorienting coordinates and
+recomputing single-point grids.
 
-&nbsp;&nbsp;&nbsp;&nbsp;Available operations are addition (`--add`),
-difference (`--diff`), average (`--avg`), positive difference (`--posdiff`),
-negative difference (`--negdiff`), and absolute difference (`--absdiff`).
-In the current implementation, the difference is defined as the aligned probe
-minus the reference; `--posdiff` retains its positive part, while `--negdiff`
-returns the magnitude of its negative part. Input fields must have
-compatible physical meanings and units.<br>
+Available operations are addition (`--add`), difference (`--diff`), average
+(`--avg`), positive difference (`--posdiff`), negative difference (`--negdiff`),
+and absolute difference (`--absdiff`). In the current implementation, the
+difference is defined as the aligned probe minus the reference; `--posdiff`
+retains its positive part, while `--negdiff` returns the magnitude of its
+negative part. Input fields must have compatible physical meanings and units.
 
 ```bash
 cuboper.py --diff reference.cub probe.cub -o difference.cub
 real1camp.py difference.cub --isovalue 0.001
 ```
 
-&nbsp;&nbsp;&nbsp;&nbsp;The result is exported as a new, generally
-non-axis-aligned cube file in the reference coordinate frame. Points outside
-the common sampling region are set to zero for visualization rather than
-evaluated as physical field values. The resulting MVBB cube can be visualized
-directly with `real1camp.py` (which natively supports non-axis-aligned grids)
-or used for further analysis.<br>
+The result is exported as a new, generally non-axis-aligned cube file in the
+reference coordinate frame. Points outside the common sampling region are set to
+zero for visualization rather than evaluated as physical field values. The
+resulting MVBB cube can be visualized directly with `real1camp.py` (which
+natively supports non-axis-aligned grids) or used for further analysis.
 
 ### 5. Molecular alignment: alignmol
 
-&nbsp;&nbsp;&nbsp;&nbsp;`alignmol.py` rigidly aligns a probe XYZ structure to
-a reference using either the whole molecule or a common fragment—useful for
-isolating local structural relaxations, comparing conformers, or superimposing
-shared scaffolds across chemically distinct species. Enter paired 1-based atom
-selections, e.g. `1-9,16-23,25`, in corresponding order, or simply enter `mcs`
-for automatic maximum common substructure matching without manual atom-by-atom
-counting. Manual alignment requires at least three non-collinear atom pairs
-with matching elements.<br>
+`alignmol.py` rigidly aligns a probe XYZ structure to a reference using either
+the whole molecule or a common fragment—useful for isolating local structural
+relaxations, comparing conformers, or superimposing shared scaffolds across
+chemically distinct species. Enter paired 1-based atom selections, e.g.
+`1-9,16-23,25`, in corresponding order, or simply enter `mcs` for automatic
+maximum common substructure matching without manual atom-by-atom counting.
+Manual alignment requires at least three non-collinear atom pairs with matching
+elements.
 
 ```bash
 alignmol.py reference.xyz probe.xyz
 ```
 
-&nbsp;&nbsp;&nbsp;&nbsp;Alignment applies only proper rotation and translation,
-without reflection or structural deformation. The script reports the
-fitting-fragment RMSD, writes `probe_aligned.xyz` in the current directory,
-and overlays the reference and aligned probe in a single interactive 3D view.
-The probe is rendered semi-transparently so that structural deviations and
-substituent differences stand out immediately.<br>
+Alignment applies only proper rotation and translation, without reflection or
+structural deformation. The script reports the fitting-fragment RMSD, writes
+`probe_aligned.xyz` in the current directory, and overlays the reference and
+aligned probe in a single interactive 3D view. The probe is rendered
+semi-transparently so that structural deviations and substituent differences
+stand out immediately.
 
 # Options and Algorithms
 
 ## Input Options
 
-&nbsp;&nbsp;&nbsp;&nbsp;TRESC allows to adjust computation by providing keywords
-in each module, now list the keywords currently supported.<br>
+TRESC allows to adjust computation by providing keywords in each module, now
+list the keywords currently supported.
 
 ### %ATOMS (modeling)
 
@@ -705,6 +716,12 @@ in each module, now list the keywords currently supported.<br>
 * `spin`: spin multiplicity of molecule
 
 ### %HAMILTONIAN (electronic integrations)
+
+> Tip: In two-component HF/KS-SCF, the description of SOC is highly sensitive to
+electronic degeneracy. Near conical intersections or intersystem crossings in
+light-element (weak-SOC) systems, spontaneous symmetry breaking can artificially
+quench orbital angular momentum, leading to qualitatively unreliable SOC
+splittings and spinor mixing.
 
 * `pVp1e`: one-electron pVp integrals (DKH2 spinor)
 * `pVp2e`: two-electron pVp integrals (DKH1 spinor)
@@ -737,8 +754,12 @@ screening
 ### %FUNCTIONAL (exchange-correlation functionals)
 
 > Identity of functionals can be found at
-[Libxc](https://libxc.gitlab.io/functionals/libxc-7.0.0/)<br>
-All functionals are available except range-separated and non-local correlation
+[Libxc](https://libxc.gitlab.io/functionals/libxc-7.0.0/), all functionals are
+available except range-separated and non-local correlation
+
+> For small-gap transition metal complexes, two-component calculations with
+high-HF-exchange meta-GGA functionals may suffer from SCF stagnation due to
+inherent mathematical reasons.
 
 * `xid`: identity of exchange functional
 * `cid`: identity of correlation functional
@@ -818,6 +839,7 @@ If you use TRESC in your research, please cite:
   year         = 2026,
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.21392587},
-  url          = {[https://doi.org/10.5281/zenodo.21392587](https://doi.org/10.5281/zenodo.21392587)}
+  url          = {https://doi.org/10.5281/zenodo.21392587}
 }
+```
 

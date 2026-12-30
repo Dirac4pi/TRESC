@@ -7,6 +7,10 @@ env:vis2c
 
 import numpy as np
 import matplotlib.pyplot as plt
+from pathlib import Path
+from matplotlib.backends.backend_agg import FigureCanvasAgg
+from matplotlib.figure import Figure
+from numpy import loadtxt
 
 #-------------------------------------------------------------------------------
 def fill(digit:int, num:int=2, element:str='0') -> str:
@@ -150,6 +154,33 @@ def scf_plot(filename:str) -> None:
     plt.grid()
   fig.tight_layout()
   plt.show()
+
+#-------------------------------------------------------------------------------
+def plot_ems(title: str, index: str) -> None:
+  '''
+  visualisation of Electronic Momentum Spectrum
+  '''
+  dat_file = Path(f'{title}-{index}-ems.dat')
+  png_file = dat_file.with_suffix('.png')
+  try:
+    p, rho_avg, _ = loadtxt(dat_file, comments='#', unpack=True, ndmin=2)
+  except (OSError, ValueError) as exc:
+    print(f'Warning: could not read EMS data from {dat_file}: {exc}')
+    return
+  fig = Figure(figsize=(6.4, 4.2), constrained_layout=True)
+  FigureCanvasAgg(fig)
+  ax = fig.add_subplot(111)
+  ax.plot(p, rho_avg, color='tab:blue', linewidth=1.8)
+  ax.set(
+    title=f'EMS: {title} orbital {index}',
+    xlabel=r'Momentum magnitude $p$ (a.u.)',
+    ylabel=r'Spherical average $\rho_{\mathrm{avg}}(p)$ (a.u.$^{-3}$)',
+  )
+  ax.set_xlim(left=0)
+  ax.set_ylim(bottom=0)
+  ax.grid(alpha=0.25)
+  fig.savefig(png_file, dpi=300)
+  print(f'EMS plot saved to {png_file}')
 
 #===============================================================================
 if __name__ == '__main__':

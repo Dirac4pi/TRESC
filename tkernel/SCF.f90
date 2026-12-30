@@ -101,13 +101,18 @@ module SCF
   real(dp)                :: EpVpexc        ! 2e pvp-related Exchange energy
   real(dp)                :: emd4           ! dispersion energy calc by DFT-D4
 
-  !DIR$ ATTRIBUTES ALIGN:align_size :: rho_pre, rho_history, Rsd
-  ! damping & DIIS(AX=B)
-  ! privious rho_m of current iteration
+  !DIR$ ATTRIBUTES ALIGN:align_size :: rho_pre, Fock_prev, Fock_eff, Fock_res_curr
+  !DIR$ ATTRIBUTES ALIGN:align_size :: Fock_history, Rsd, DIISmat
+  ! damping & Pulay Fock-DIIS in orthonormal basis
+  ! previous rho_m of current iteration (for maxDP/RMSDP)
   complex(dp),allocatable :: rho_pre(:,:)
-  complex(dp),allocatable :: rho_history(:,:,:)! coeff of subsp iteration
-  complex(dp),allocatable :: Rsd(:,:,:)        ! residuals of rho_m
-  complex(dp),allocatable :: DIISmat(:,:)      ! A
+  complex(dp),allocatable :: Fock_prev(:,:)
+  complex(dp),allocatable :: Fock_eff(:,:)
+  complex(dp),allocatable :: Fock_res_curr(:,:)
+  complex(dp),allocatable :: Fock_history(:,:,:)
+  complex(dp),allocatable :: Rsd(:,:,:)        ! Pulay residuals [F, P_f]
+  real(dp),allocatable    :: DIISmat(:,:)      ! real symmetric Pulay B-matrix
+  integer                 :: diis_count = 0    ! active vectors in DIIS history
   real(dp)                :: damp_coe          ! damp coeff of direct/DIIS SCF
   
 
@@ -121,7 +126,9 @@ module SCF
   contains
 
 !------------------------------------------------------------
-!> add complex values with separate Neumaier compensation of real and imaginary parts
+!> add complex values with separate Neumaier compensation of
+!!
+!! real and imaginary parts
   pure subroutine Neumaier_Add_Complex(sum, correction, term)
     implicit none
     complex(dp),intent(inout) :: sum, correction
@@ -152,7 +159,8 @@ module SCF
     do tid = 1, size(thread_fock, 3)
       do col = 1, size(fock, 2)
         do row = 1, size(fock, 1)
-          call Neumaier_Add_Complex(fock(row, col), correction(row, col), thread_fock(row, col, tid))
+          call Neumaier_Add_Complex(&
+          fock(row, col), correction(row, col), thread_fock(row, col, tid))
         end do
       end do
     end do
@@ -167,9 +175,15 @@ module SCF
     logical,intent(in) :: kill   ! kill the process after SCF
     deallocate(exi_T_j, exi_V_j)
     deallocate(oper4, oper6)
-    deallocate(Rsd, DIISmat)
-    deallocate(rho_history, rho_pre)
+    if (allocated(Rsd)) deallocate(Rsd)
+    if (allocated(DIISmat)) deallocate(DIISmat)
+    if (allocated(Fock_history)) deallocate(Fock_history)
+    if (allocated(Fock_prev)) deallocate(Fock_prev)
+    if (allocated(Fock_eff)) deallocate(Fock_eff)
+    if (allocated(Fock_res_curr)) deallocate(Fock_res_curr)
+    if (allocated(rho_pre)) deallocate(rho_pre)
     if (allocated(rho_fock_input)) deallocate(rho_fock_input)
+    diis_count = 0
     deallocate(iijj_V)
     if (pVp2e) then
       deallocate(iijj_pxVpx, iijj_pyVpy, iijj_pzVpz)
@@ -239,123 +253,242 @@ module SCF
   end subroutine Calc_nucE
 
 !------------------------------------------------------------
-!> mixing of density matrix (damping and DIIS procedure)
-  subroutine Density_mixing()
+!> solve a small real linear system A*x = b via Gaussian elimination with
+!! partial pivoting (used for the Pulay Fock-DIIS augmented system)
+  pure subroutine Solve_Real_Linear(n, A_in, b_in, x, stat)
+    use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
     implicit none
-    integer             :: jj, kk, ll, mm   ! loop variable DIIS
-    if (iter <= nodiis) then
-      !--------------<damping>-----------------
-      if (abs(molE - molE_pre) >= cutdamp) then
+    integer,intent(in)   :: n
+    real(dp),intent(in)  :: A_in(n, n)
+    real(dp),intent(in)  :: b_in(n)
+    real(dp),intent(out) :: x(n)
+    integer,intent(out)  :: stat
+    real(dp)             :: A(n, n), b(n), factor, max_val, tmp
+    real(dp)             :: row_tmp(n)
+    integer              :: ii, jj, kk, piv
+
+    stat = 0
+    x = 0.0_dp
+    A = A_in
+    b = b_in
+    do kk = 1, n
+      piv = kk
+      max_val = abs(A(kk, kk))
+      do ii = kk + 1, n
+        if (abs(A(ii, kk)) > max_val) then
+          max_val = abs(A(ii, kk))
+          piv = ii
+        end if
+      end do
+      if (.not. ieee_is_finite(max_val) .or. max_val < 1.0E-12_dp) then
+        stat = kk
+        return
+      end if
+      if (piv /= kk) then
+        row_tmp = A(kk, :)
+        A(kk, :) = A(piv, :)
+        A(piv, :) = row_tmp
+        tmp = b(kk)
+        b(kk) = b(piv)
+        b(piv) = tmp
+      end if
+      do ii = kk + 1, n
+        factor = A(ii, kk) / A(kk, kk)
+        A(ii, kk) = 0.0_dp
+        do jj = kk + 1, n
+          A(ii, jj) = A(ii, jj) - factor * A(kk, jj)
+        end do
+        b(ii) = b(ii) - factor * b(kk)
+      end do
+    end do
+    do ii = n, 1, -1
+      tmp = b(ii)
+      do jj = ii + 1, n
+        tmp = tmp - A(ii, jj) * x(jj)
+      end do
+      if (abs(A(ii, ii)) < 1.0E-12_dp) then
+        stat = ii
+        return
+      end if
+      x(ii) = tmp / A(ii, ii)
+      if (.not. ieee_is_finite(x(ii))) then
+        stat = ii
+        return
+      end if
+    end do
+  end subroutine Solve_Real_Linear
+
+!------------------------------------------------------------
+!> mixing of Fock matrix in the orthonormal basis (Fock damping and Pulay Fock-DIIS)
+  subroutine Fock_mixing()
+    use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
+    implicit none
+    real(dp),parameter      :: diis_max_coeff = 10.0_dp
+    integer                 :: df, jj, kk, ll, mm, m, i0, stat
+    real(dp)                :: b_scale, acc, pred_res, fallback_damp
+    real(dp),allocatable    :: B_raw(:,:), A_aug(:,:), rhs(:), sol(:)
+    complex(dp),allocatable :: Fock_diis(:,:)
+    logical                 :: diis_ok
+
+    df = 2*fbdm
+    ! Push raw (Fock, [Fock, P_f]) into FIFO DIIS history
+    if (diis_count < subsp) then
+      diis_count = diis_count + 1
+      Fock_history(diis_count, :, :) = Fock
+      Rsd(diis_count, :, :) = Fock_res_curr
+    else
+      do jj = 2, subsp
+        Fock_history(jj-1, :, :) = Fock_history(jj, :, :)
+        Rsd(jj-1, :, :) = Rsd(jj, :, :)
+      end do
+      Fock_history(subsp, :, :) = Fock
+      Rsd(subsp, :, :) = Fock_res_curr
+    end if
+
+    if (iter == 1) then
+      Fock_eff = Fock
+      Fock_prev = Fock_eff
+      write(60,'(A)') '  -- initial Fock (no mixing)'
+      return
+    end if
+
+    if (iter <= nodiis .or. diis_count < 2) then
+      !--------------<Fock damping>-----------------
+      if (iter == 2) then
         damp_coe = damp
-        rho_m = (1.0_dp-damp_coe) * rho_m + damp_coe * rho_pre
-        write(60,'(A,F6.3)') '  -- damped ', damp_coe
-      else if (abs(molE - molE_pre) >= 0.01*cutdamp) then
+      else if (abs(molE - molE_pre) >= cutdamp) then
+        damp_coe = damp
+      else if (cutdamp > 0.0_dp .and. abs(molE - molE_pre) >= 0.01_dp*cutdamp) then
         damp_coe = max(0.5_dp*damp*log10(abs(molE-molE_pre)) + &
         damp*(1.0_dp-0.5_dp*log10(cutdamp)), damp_coe-0.05_dp)
-        rho_m = (1.0_dp-damp_coe) * rho_m + damp_coe * rho_pre
-        write(60,'(A,F6.3)') '  -- damped ', damp_coe
+        damp_coe = max(0.0_dp, min(damp, damp_coe))
       else
         damp_coe = 0.0_dp
-        write(60,'(A)') '  -- undamped '
       end if
-      !--------------<damping>-----------------
+      if (damp_coe > 0.0_dp) then
+        Fock_eff = (1.0_dp - damp_coe) * Fock + damp_coe * Fock_prev
+        Fock_eff = 0.5_dp * (Fock_eff + conjg(transpose(Fock_eff)))
+        write(60,'(A,F6.3)') '  -- Fock damped ', damp_coe
+      else
+        Fock_eff = Fock
+        write(60,'(A)') '  -- Fock undamped'
+      end if
       if (iter <= nodiis - subsp) then
         write(60,'(A)') '  -- no DIIS acceleration'
       else
-        ! update Rsd
-        do jj = 1, 2*sbdm
-          do kk = 1, 2*sbdm
-            Rsd(iter-(nodiis-subsp), jj, kk) = rho_m(jj, kk) - rho_pre(jj, kk)
-          end do
-        end do
-        ! update rho_history
-        do jj = 1, 2*sbdm
-          do kk = 1, 2*sbdm
-            rho_history(iter-(nodiis-subsp), jj, kk) = rho_m(jj, kk)
-          end do
-        end do
         write(60,'(A,I2,A,I2)') &
-        '  -- DIIS subspace filling ',iter-(nodiis-subsp),'/',subsp
+        '  -- Fock-DIIS subspace filling ', diis_count, '/', subsp
       end if
-    else
-      !--------------<DIIS damping>-----------------
-      if (abs(molE - molE_pre) >= cutdiis) then
+      Fock_prev = Fock_eff
+      return
+    end if
+
+    !--------------<DIIS convex Fock damping>-----------------
+    if (cutdiis > 0.0_dp .and. diisdamp > 0.0_dp) then
+      if (iter == 2 .or. abs(molE - molE_pre) >= cutdiis) then
         damp_coe = diisdamp
-        write(60,'(A,F6.3)') '  -- DIIS damped ', damp_coe
-      else if (abs(molE - molE_pre) >= cutdiis/100.0) then
+      else if (abs(molE - molE_pre) >= cutdiis/100.0_dp) then
         damp_coe = max(0.5_dp*diisdamp*log10(abs(molE-molE_pre)) + &
         diisdamp*(1.0_dp-0.5_dp*log10(cutdiis)), damp_coe-0.05_dp)
-        write(60,'(A,F6.3)') '  -- DIIS damped ', damp_coe
+        damp_coe = max(0.0_dp, min(diisdamp, damp_coe))
       else
         damp_coe = 0.0_dp
-        write(60,'(A)') '  -- DIIS undamped'
       end if
-      !--------------<DIIS damping>-----------------
-      ! update Rsd
-      do jj = 2, subsp
-        do kk = 1, 2*sbdm
-          do ll = 1, 2*sbdm
-            Rsd(jj-1, kk, ll) = Rsd(jj, kk, ll)
-          end do
-        end do
-      end do
-      do jj = 1, 2*sbdm
-        do kk = 1, 2*sbdm
-          Rsd(subsp, jj, kk) = rho_m(jj, kk) - rho_pre(jj, kk)
-        end do
-      end do
-      ! update rho_history
-      do jj = 2, subsp
-        do kk = 1, 2*sbdm
-          do ll = 1, 2*sbdm
-            rho_history(jj-1, kk, ll) = rho_history(jj, kk, ll)
-          end do
-        end do
-      end do
-      do jj = 1, 2*sbdm
-        do kk = 1, 2*sbdm
-          rho_history(subsp, jj, kk) = rho_m(jj, kk)
-        end do
-      end do
-      ! construct DIISmat
-      DIISmat = c0
-      do jj = 1, subsp
-        do kk = 1, subsp
-          do ll = 1, 2*sbdm
-            do mm = 1, 2*sbdm
-              DIISmat(jj, kk) = DIISmat(jj, kk) + &
-              conjg(Rsd(jj, ll, mm))*Rsd(kk, ll, mm)
-            end do
-          end do
-        end do
-      end do
-      do jj = 1, subsp
-        DIISmat(subsp+1, jj) = c1
-        DIISmat(jj, subsp+1) = c1
-      end do
-      ! solve residual equation
-      ! dgesv and dspsv will cause Integral_V_2e conflict for unknown reason
-      ! since DIISmat (and its inverse) is real symmetric, plus the column 
-      ! vector is simple, use the inverse of DIISmat to solve directly
-      call inverse(DIISmat, subsp+1)
-      ! generate new rho_m
-      rho_m = c0
-      do jj = 1, subsp
-        do kk = 1, 2*sbdm
-          do ll = 1, 2*sbdm
-            rho_m(kk,ll) = rho_m(kk,ll) + DIISmat(jj,subsp+1) * &
-            (rho_history(jj,kk,ll)+damp_coe*Rsd(jj,kk,ll))
-          end do
-        end do
-      end do
-      write(60,'(A,E10.3,A,E10.3,A)') '  -- predicted residual (', &
-      -real(DIISmat(subsp+1,subsp+1)), ',', -aimag(DIISmat(subsp+1,subsp+1)),')'
-      do jj = 1, subsp
-        write(60,'(A,I2,A,E10.3,A,E10.3,A)') '  -- subsp coeff', jj,'      (', &
-        real(DIISmat(jj,subsp+1)), ',', aimag(DIISmat(jj,subsp+1)), ')'
-      end do
+    else
+      damp_coe = 0.0_dp
     end if
-  end subroutine Density_mixing
+
+    !--------------<Real-symmetric Pulay Fock-DIIS>-----------------
+    allocate(B_raw(diis_count, diis_count))
+    B_raw = 0.0_dp
+    do jj = 1, diis_count
+      do kk = jj, diis_count
+        acc = 0.0_dp
+        do mm = 1, df
+          do ll = 1, df
+            acc = acc + real(conjg(Rsd(jj, ll, mm)) * Rsd(kk, ll, mm), dp)
+          end do
+        end do
+        B_raw(jj, kk) = acc
+        B_raw(kk, jj) = acc
+      end do
+    end do
+
+    diis_ok = .false.
+    allocate(Fock_diis(df, df))
+    do m = diis_count, 2, -1
+      i0 = diis_count - m
+      b_scale = 0.0_dp
+      do jj = 1, m
+        if (B_raw(i0+jj, i0+jj) > b_scale) b_scale = B_raw(i0+jj, i0+jj)
+      end do
+      if (b_scale <= 1.0E-30_dp) then
+        Fock_eff = Fock
+        diis_ok = .true.
+        write(60,'(A)') '  -- Fock-DIIS residual vanished, using raw Fock'
+        exit
+      end if
+      allocate(A_aug(m+1, m+1), rhs(m+1), sol(m+1))
+      A_aug = 0.0_dp
+      do jj = 1, m
+        do kk = 1, m
+          A_aug(jj, kk) = B_raw(i0+jj, i0+kk) / b_scale
+        end do
+        A_aug(jj, m+1) = -1.0_dp
+        A_aug(m+1, jj) = -1.0_dp
+      end do
+      rhs = 0.0_dp
+      rhs(m+1) = -1.0_dp
+      call Solve_Real_Linear(m+1, A_aug, rhs, sol, stat)
+      if (stat == 0) then
+        if (all(ieee_is_finite(sol)) .and. &
+            abs(sum(sol(1:m)) - 1.0_dp) < 1.0E-8_dp .and. &
+            maxval(abs(sol(1:m))) <= diis_max_coeff) then
+          Fock_diis = c0
+          do jj = 1, m
+            Fock_diis = Fock_diis + sol(jj) * Fock_history(i0+jj, :, :)
+          end do
+          Fock_diis = 0.5_dp * (Fock_diis + conjg(transpose(Fock_diis)))
+          if (damp_coe > 0.0_dp) then
+            Fock_eff = (1.0_dp - damp_coe) * Fock_diis + damp_coe * Fock_prev
+            Fock_eff = 0.5_dp * (Fock_eff + conjg(transpose(Fock_eff)))
+            write(60,'(A,F6.3)') '  -- Fock-DIIS damped ', damp_coe
+          else
+            Fock_eff = Fock_diis
+            write(60,'(A)') '  -- Fock-DIIS undamped'
+          end if
+          pred_res = b_scale * sol(m+1)
+          write(60,'(A,I2,A,I2,A)') '  -- Fock-DIIS subspace ', m, '/', diis_count, ' used'
+          write(60,'(A,E10.3)') '  -- predicted residual ', pred_res
+          do jj = 1, m
+            write(60,'(A,I2,A,E10.3)') '  -- subsp coeff', jj, '      ', sol(jj)
+          end do
+          diis_ok = .true.
+          deallocate(A_aug, rhs, sol)
+          exit
+        end if
+      end if
+      deallocate(A_aug, rhs, sol)
+    end do
+
+    if (.not. diis_ok) then
+      if (damp > 0.0_dp) then
+        fallback_damp = damp
+      else
+        fallback_damp = 0.5_dp
+      end if
+      Fock_eff = (1.0_dp - fallback_damp) * Fock + fallback_damp * Fock_prev
+      Fock_eff = 0.5_dp * (Fock_eff + conjg(transpose(Fock_eff)))
+      Fock_history(1, :, :) = Fock
+      Rsd(1, :, :) = Fock_res_curr
+      diis_count = 1
+      write(60,'(A,F6.3)') &
+      '  -- Fock-DIIS ill-conditioned, reset subspace and Fock damped ', fallback_damp
+    end if
+
+    Fock_prev = Fock_eff
+    deallocate(B_raw, Fock_diis)
+  end subroutine Fock_mixing
 
 !------------------------------------------------------------
 !> preserve the spherical-basis density used to construct the current Fock matrix
@@ -371,17 +504,20 @@ module SCF
   subroutine Assign_SCF_Residual()
     implicit none
     integer                  :: dm, df, ii, jj
-    complex(dp),allocatable  :: rho_f(:,:), work_f(:,:), work_r(:,:), residual(:,:)
+    complex(dp),allocatable  :: rho_f(:,:), work_f(:,:)
+    complex(dp),allocatable  :: work_r(:,:), residual(:,:)
 
     dm = 2*sbdm
     df = 2*fbdm
-    if (.not. allocated(rho_fock_input)) call terminate('SCF residual density was not captured')
+    if (.not. allocated(rho_fock_input)) call terminate(&
+    'SCF residual density was not captured')
     allocate(rho_f(df,df), work_f(df,dm), work_r(df,df), residual(df,df))
     call matmul('N', 'N', exf2s, rho_fock_input, work_f)
     call matmul('N', 'C', work_f, exf2s, rho_f)
     call matmul('N', 'N', Fock, rho_f, residual)
     call matmul('N', 'N', rho_f, Fock, work_r)
     residual = residual - work_r
+    Fock_res_curr = residual
     maxR = maxval(abs(residual))
     RMSR = 0.0_dp
     do jj = 1, df
@@ -416,19 +552,32 @@ end function Check_SCF_Conv
   subroutine Before_SCF_print()
     implicit none
     if (electron_count < 1) call terminate('SCF requires at least one electron')
-    if (electron_count > 2*fbdm) call terminate('electron count exceeds the spin-orbital dimension')
+    if (electron_count > 2*fbdm) call terminate(&
+    'electron count exceeds the spin-orbital dimension')
     if (.not.allocated(Fock)) allocate(Fock(2*fbdm,2*fbdm))
     if (.not.allocated(orbE)) allocate(orbE(2*fbdm))
     if (.not.allocated(oper6)) allocate(oper6(2*fbdm,2*fbdm))
     if (.not.allocated(oper3)) allocate(oper3(2*fbdm,2*fbdm))
     if (.not.allocated(oper4)) allocate(oper4(2*fbdm,2*fbdm))
-    ! ----------<DIIS>----------
-    ! rho_m(new) = sigma(i,subsp) DIIScoe(i)*(rho_history(i)+diisdamp*Rsd(i))
-    if (.not.allocated(Rsd)) allocate(Rsd(subsp,2*sbdm,2*sbdm))
+    ! ----------<Fock-DIIS>----------
+    ! Fock_diis = sum_i c_i * Fock_history(i), with real &
+    ! c_i minimizing ||sum_i c_i [F_i, P_i]||_F
+    if (.not.allocated(Rsd)) allocate(Rsd(subsp,2*fbdm,2*fbdm))
     if (.not.allocated(DIISmat)) allocate(DIISmat(subsp+1,subsp+1))
-    if (.not.allocated(rho_history)) allocate(rho_history(subsp,2*sbdm,2*sbdm))
+    if (.not.allocated(Fock_history)) allocate(Fock_history(subsp,2*fbdm,2*fbdm))
+    if (.not.allocated(Fock_prev)) allocate(Fock_prev(2*fbdm,2*fbdm))
+    if (.not.allocated(Fock_eff)) allocate(Fock_eff(2*fbdm,2*fbdm))
+    if (.not.allocated(Fock_res_curr)) allocate(Fock_res_curr(2*fbdm,2*fbdm))
     if (.not.allocated(rho_pre)) allocate(rho_pre(2*sbdm, 2*sbdm))
-    ! ----------<DIIS>----------
+    diis_count = 0
+    damp_coe = damp
+    Rsd = c0
+    DIISmat = 0.0_dp
+    Fock_history = c0
+    Fock_prev = c0
+    Fock_eff = c0
+    Fock_res_curr = c0
+    ! ----------<Fock-DIIS>----------
     write(60,'(A)') '  ----------<SCF>----------'
     write(60,*)
     write(60,*)
@@ -886,6 +1035,7 @@ end function Check_SCF_Conv
       if (iter == 1) then
         write(60,'(A)') '  load density matrix'
         call Assign_DM()
+        rho_pre = rho_m
         write(60,'(A)') '  complete! stored in rho_m'
       end if
       ! construct 2e Fock matrices
@@ -899,13 +1049,16 @@ end function Check_SCF_Conv
         call Assign_SRTPFock()
         write(60,'(A)') '  complete! stored in SRTPFock'
       end if
-      ! construct Fock matrix and solve for orbits
+      ! construct Fock matrix, evaluate commutator residual
+      ! and apply Fock damping/DIIS
       call Assign_Fock()
-      call Assign_Orbit()
+      call Assign_SCF_Residual()
+      write(60,'(A)') '  damping / DIIS'
+      call Fock_mixing()
+      call Assign_Orbit(Fock_eff)
       ! construct new density matrix
       write(60,'(A)') '  construct new density matrix'
       call Assign_DM()
-      call Assign_SCF_Residual()
       write(60,'(A)') '  complete! stored in rho_m'
       call During_SCF_print()
       ! convergence check
@@ -921,16 +1074,15 @@ end function Check_SCF_Conv
             write(60,'(A)') &
             '  trun off level shift and diagnose Fock one more time'
             lshift = 0.0_dp
-            call Assign_Orbit()
+            call Assign_Orbit(Fock)
+          else
+            call Assign_Orbit(Fock)
           end if
           exit
         else
           write(60,'(A)') '  SCF convergence tolerance not met'
         end if
       end if
-      ! damping and DIIS procedure
-      write(60,'(A)') '  damping / DIIS'
-      call Density_mixing()
       rho_pre = rho_m
     end do
     if (.not. converged) call terminate('SCF failed to converge')
@@ -970,6 +1122,7 @@ end function Check_SCF_Conv
       if (iter == 1) then
         write(60,'(A)') '  load density matrix'
         call Assign_DM()
+        rho_pre = rho_m
         write(60,'(A)') '  complete! stored in rho_m'
       end if
       ! construct 2e Fock matrices
@@ -983,13 +1136,16 @@ end function Check_SCF_Conv
         call Assign_SRTPFock()
         write(60,'(A)') '  complete! stored in SRTPFock'
       end if
-      ! construct Fock matrix and solve for orbits
+      ! construct Fock matrix, evaluate commutator residual
+      ! and apply Fock damping/DIIS
       call Assign_Fock()
-      call Assign_Orbit()
+      call Assign_SCF_Residual()
+      write(60,'(A)') '  damping / DIIS'
+      call Fock_mixing()
+      call Assign_Orbit(Fock_eff)
       ! construct new density matrix
       write(60,'(A)') '  construct new density matrix'
       call Assign_DM()
-      call Assign_SCF_Residual()
       write(60,'(A)') '  complete! stored in rho_m'
       call During_SCF_print()
       ! convergence check
@@ -1005,16 +1161,15 @@ end function Check_SCF_Conv
             write(60,'(A)') &
             '  trun off level shift and diagnose Fock one more time'
             lshift = 0.0_dp
-            call Assign_Orbit()
+            call Assign_Orbit(Fock)
+          else
+            call Assign_Orbit(Fock)
           end if
           exit
         else
           write(60,'(A)') '  SCF convergence tolerance not met'
         end if
       end if
-      ! damping and DIIS procedure
-      write(60,'(A)') '  damping / DIIS'
-      call Density_mixing()
       rho_pre = rho_m
     end do
     if (.not. converged) call terminate('SCF failed to converge')
@@ -1058,6 +1213,7 @@ end function Check_SCF_Conv
       if (iter == 1) then
         write(60,'(A)') '  load density matrix'
         call Assign_DM()
+        rho_pre = rho_m
         write(60,'(A)') '  complete! stored in rho_m'
       end if
       ! construct 2e Fock matrices
@@ -1071,13 +1227,16 @@ end function Check_SCF_Conv
         call Assign_SRTPFock()
         write(60,'(A)') '  complete! stored in SRTPFock'
       end if
-      ! construct Fock matrix and solve for orbits
+      ! construct Fock matrix, evaluate commutator residual
+      ! and apply Fock damping/DIIS
       call Assign_Fock()
-      call Assign_Orbit()
+      call Assign_SCF_Residual()
+      write(60,'(A)') '  damping / DIIS'
+      call Fock_mixing()
+      call Assign_Orbit(Fock_eff)
       ! construct new density matrix
       write(60,'(A)') '  construct new density matrix'
       call Assign_DM()
-      call Assign_SCF_Residual()
       write(60,'(A)') '  complete! stored in rho_m'
       call During_SCF_print()
       ! convergence check
@@ -1089,17 +1248,16 @@ end function Check_SCF_Conv
         converged = Check_SCF_Conv()
         if (converged) then
           write(60,'(A)') '  SCF convergence tolerance met, SCF done!'
+          call Assign_Orbit(Fock)
           exit
         else
           write(60,'(A)') '  SCF convergence tolerance not met'
         end if
       end if
-      ! damping and DIIS procedure
-      write(60,'(A)') '  damping / DIIS'
-      call Density_mixing()
       rho_pre = rho_m
     end do
-    if (.not. converged) call terminate('AVA SCF failed to converge; ARVRA stage was not started')
+    if (.not. converged) call terminate(&
+    'AVA SCF failed to converge; ARVRA stage was not started')
     write(60,'(A)') '  AVA SCF succeed!'
     !=========================<ARVRA convergence stage>=========================
     pVp2e = .True.
@@ -1114,6 +1272,7 @@ end function Check_SCF_Conv
       if (iter == 1) then
         write(60,'(A)') '  load density matrix from scalar convergence stage'
         call Assign_DM()
+        rho_pre = rho_m
         write(60,'(A)') '  complete! stored in rho_m'
       end if
       ! construct 2e Fock matrices
@@ -1128,13 +1287,16 @@ end function Check_SCF_Conv
         call Assign_SRTPFock()
         write(60,'(A)') '  complete! stored in SRTPFock'
       end if
-      ! construct Fock matrix and solve for orbits
+      ! construct Fock matrix, evaluate commutator residual
+      ! and apply Fock damping/DIIS
       call Assign_Fock()
-      call Assign_Orbit()
+      call Assign_SCF_Residual()
+      write(60,'(A)') '  damping / DIIS'
+      call Fock_mixing()
+      call Assign_Orbit(Fock_eff)
       ! construct new density matrix
       write(60,'(A)') '  construct new density matrix'
       call Assign_DM()
-      call Assign_SCF_Residual()
       write(60,'(A)') '  complete! stored in rho_m'
       call During_SCF_print()
       ! convergence check
@@ -1150,16 +1312,15 @@ end function Check_SCF_Conv
             write(60,'(A)') &
             '  trun off level shift and diagnose Fock one more time'
             lshift = 0.0_dp
-            call Assign_Orbit()
+            call Assign_Orbit(Fock)
+          else
+            call Assign_Orbit(Fock)
           end if
           exit
         else
           write(60,'(A)') '  SCF convergence tolerance not met'
         end if
       end if
-      ! damping and DIIS procedure
-      write(60,'(A)') '  damping / DIIS'
-      call Density_mixing()
       rho_pre = rho_m
     end do
     if (.not. converged) call terminate('ARVRA SCF failed to converge')
@@ -1273,8 +1434,7 @@ end function Check_SCF_Conv
             end do
           end do
         end do
-        ! For SRTP-DKH Hamiltonian and meta-GGAs, initial occupied MO
-        ! coefficients is required
+        ! For SRTP-DKH Hamiltonian, initial occupied MO coefficients are required
         ! Unlike the gauge-invariant density matrix, molecular orbital
         ! coefficients possess arbitrary phases from diagonalization that
         ! can cause catastrophic destructive interference during linear mixing,
@@ -1447,19 +1607,20 @@ end function Check_SCF_Conv
 !> assign oper3 and AO2MO by diagonalization of Fock matrix
 !!
 !! level shift will affect the operation on Fock matrix
-  subroutine Assign_Orbit()
+  subroutine Assign_Orbit(F_in)
     implicit none
-    integer     :: ii, jj, kk          ! loop variables for Assign_Orbit
-    complex(dp) :: rho_f(2*fbdm,2*fbdm)! density matrix in orthogonalized basis
+    complex(dp),intent(in) :: F_in(2*fbdm,2*fbdm)
+    integer                :: ii, jj, kk          ! loop variables for Assign_Orbit
+    complex(dp)            :: rho_f(2*fbdm,2*fbdm)! density matrix in orthogonalized basis
     ! diagonalization of Fock matrix
     write(60,'(A)') '  diagonalization of Fock matrix'
-    call diag(Fock, 2*fbdm, oper3, orbE)
+    call diag(F_in, 2*fbdm, oper3, orbE)
     write(60,'(A,I5,A)') '  complete!',2*fbdm,' eigenvectors found'
     ! de-orthogonalization
     write(60,'(A)') '  generate and dump AO2MO to .ao2mo file'
     call matmul('N', 'N', exs2f, oper3, AO2MO)
     call Dump_matrix('ao2mo', AO2MO, 2*sbdm, 2*fbdm)
-    ! level shift Fock_shift = Fock + lshift*(I-rho_f)
+    ! level shift Fock_shift = F_in + lshift*(I-rho_f)
     if (lshift > safmin) then
       write(60,'(A)') '  construct rho_f and new Fock for level shift'
       call Assign_DM()
@@ -1475,7 +1636,7 @@ end function Check_SCF_Conv
       if (.not.allocated(Fock_shift)) then
         allocate(Fock_shift(2*fbdm,2*fbdm),source=c0)
       end if
-      Fock_shift = Fock + lshift * (Identity(2*fbdm) - rho_f)
+      Fock_shift = F_in + lshift * (Identity(2*fbdm) - rho_f)
       write(60,'(A)') '  complete!'
       write(60,'(A)') '  diagonalization of new Fock matrix'
       call diag(Fock_shift, 2*fbdm, oper3, orbE)
@@ -2634,11 +2795,10 @@ end function Check_SCF_Conv
     real(dp)    :: codB(3,20,20)       ! PRISM parameters
     real(dp)    :: coek(20)            ! coefficient of |AOk>
     real(dp)    :: coel(20)            ! coefficient of |AOl>
-    !DIR$ ATTRIBUTES ALIGN:align_size :: HFcol_mic, HFexc_mic, supp, cAO2MO
+    !DIR$ ATTRIBUTES ALIGN:align_size :: HFcol_mic, HFexc_mic, supp
     complex(dp) :: HFcol_mic(2*cbdm,2*cbdm)  ! micro 2e Fock matrix
     complex(dp) :: HFexc_mic(2*cbdm,2*cbdm)  ! micro 2e Fock matrix
     complex(dp) :: supp(2*sbdm,2*cbdm)
-    complex(dp) :: cAO2MO(2*cbdm,2*fbdm)     ! Cartesian AO to MO coeff
     real(dp)    :: maxrho(cbdm,cbdm)         ! max elements in density matrix
     ! transform rho_m to Cartesian basis
     call scgo(rho_m)
@@ -2730,15 +2890,13 @@ end function Check_SCF_Conv
       allocate(mKSexc(2*cbdm, 2*cbdm))
       if (allocated(mKScor)) deallocate(mKScor)
       allocate(mKScor(2*cbdm, 2*cbdm))
-      call matmul('N', 'N', exc2s, AO2MO, cAO2MO)
-      call Basis2real_Becke_XandC(rho_m, cAO2MO, KSexc, KScor, mKSexc, mKScor)
+      call Basis2real_Becke_XandC(rho_m, KSexc, KScor, mKSexc, mKScor)
       call cfgo(mKSexc)
       call cfgo(mKScor)
     else if (fxc_id /= -1) then
       if (allocated(mKSexccor)) deallocate(mKSexccor)
       allocate(mKSexccor(2*cbdm, 2*cbdm))
-      call matmul('N', 'N', exc2s, AO2MO, cAO2MO)
-      call Basis2real_Becke_XC(rho_m, cAO2MO, KSexccor, mKSexccor)
+      call Basis2real_Becke_XC(rho_m, KSexccor, mKSexccor)
       call cfgo(mKSexccor)
     end if
     call cfgo(mHFcol)
@@ -2784,13 +2942,12 @@ end function Check_SCF_Conv
     real(dp)    :: Gim(v2e_vec_batch,3)
     real(dp)    :: codB(v2e_vec_batch,3)
     real(dp)    :: coe(v2e_vec_batch)
-    !DIR$ ATTRIBUTES ALIGN:align_size :: HFcol_mic, HFexc_mic, supp, cAO2MO
+    !DIR$ ATTRIBUTES ALIGN:align_size :: HFcol_mic, HFexc_mic, supp
     integer     :: contr
     complex(dp) :: HFcol_mic(2*cbdm,2*cbdm)  ! micro 2e Fock matrix
     complex(dp) :: HFexc_mic(2*cbdm,2*cbdm)  ! micro 2e Fock matrix
     complex(dp),allocatable :: HFcol_thread(:,:,:), HFexc_thread(:,:,:)
     complex(dp) :: supp(2*sbdm,2*cbdm)
-    complex(dp) :: cAO2MO(2*cbdm,2*fbdm)     ! Cartesian AO to MO coeff
     real(dp)    :: maxrho(cbdm,cbdm)         ! max elements in density matrix
     type(V2eVecScratch) :: scratch
     ! transform rho_m to Cartesian basis
@@ -2863,8 +3020,10 @@ end function Check_SCF_Conv
                     Gim(contr,:)  = AOpair(ui,uj)%Gimij(:,um,un) * &
                                     AOpair(uk,ul)%Gimij(:,uo,up)
                     if (contr == v2e_vec_batch) then
-                      call Integral_V_2e_OS_PRISM_vec(scratch, contr, coe, codi, codj, codk, codl, &
-                        codA, codB, A, B, G, Gim, faci, facj, fack, facl, intV, intV_correction)
+                      call Integral_V_2e_OS_PRISM_vec(&
+                      scratch, contr, coe, codi, codj, codk, codl, &
+                      codA, codB, A, B, G, Gim, faci, facj, fack, facl, &
+                      intV, intV_correction)
                       contr = 0
                     end if
                   end do
@@ -2872,9 +3031,11 @@ end function Check_SCF_Conv
               end do
             end do
             if (contr > 0) then
-              call Integral_V_2e_OS_PRISM_vec(scratch, contr, coe, codi, codj, codk, codl, &
-                codA(1:contr,:), codB(1:contr,:), A(1:contr), B(1:contr), G(1:contr,:), Gim(1:contr,:), &
-                faci, facj, fack, facl, intV, intV_correction)
+              call Integral_V_2e_OS_PRISM_vec(&
+              scratch, contr, coe, codi, codj, codk, codl, &
+              codA(1:contr,:), codB(1:contr,:), A(1:contr), &
+              B(1:contr), G(1:contr,:), Gim(1:contr,:), &
+              faci, facj, fack, facl, intV, intV_correction)
             end if
             intV = intV + intV_correction
             ! assign two-electron Fock matrices
@@ -2900,15 +3061,13 @@ end function Check_SCF_Conv
       allocate(mKSexc(2*cbdm, 2*cbdm))
       if (allocated(mKScor)) deallocate(mKScor)
       allocate(mKScor(2*cbdm, 2*cbdm))
-      call matmul('N', 'N', exc2s, AO2MO, cAO2MO)
-      call Basis2real_Becke_XandC(rho_m, cAO2MO, KSexc, KScor, mKSexc, mKScor)
+      call Basis2real_Becke_XandC(rho_m, KSexc, KScor, mKSexc, mKScor)
       call cfgo(mKSexc)
       call cfgo(mKScor)
     else if (fxc_id /= -1) then
       if (allocated(mKSexccor)) deallocate(mKSexccor)
       allocate(mKSexccor(2*cbdm, 2*cbdm))
-      call matmul('N', 'N', exc2s, AO2MO, cAO2MO)
-      call Basis2real_Becke_XC(rho_m, cAO2MO, KSexccor, mKSexccor)
+      call Basis2real_Becke_XC(rho_m, KSexccor, mKSexccor)
       call cfgo(mKSexccor)
     end if
     call cfgo(mHFcol)
@@ -2965,7 +3124,6 @@ end function Check_SCF_Conv
     complex(dp),allocatable :: rho_Ap(:,:)     ! D' = D * Ap * Ap
     real(dp)    :: maxrhoAp(cbdm,cbdm)         ! max elements in rho_Ap
     complex(dp) :: suppff(2*fbdm,2*fbdm)
-    complex(dp) :: cAO2MO(2*cbdm,2*fbdm)       ! Cartesian AO to MO coeff
     allocate(rho_Ap(2*sbdm,2*sbdm))
     rho_Ap = rho_m
     ! transform rho_Ap to orthogonal AO basis
@@ -3084,15 +3242,13 @@ end function Check_SCF_Conv
       allocate(mKSexc(2*cbdm, 2*cbdm))
       if (allocated(mKScor)) deallocate(mKScor)
       allocate(mKScor(2*cbdm, 2*cbdm))
-      call matmul('N', 'N', exc2s, AO2MO, cAO2MO)
-      call Basis2real_Becke_XandC(rho_m, cAO2MO, KSexc, KScor, mKSexc, mKScor)
+      call Basis2real_Becke_XandC(rho_m, KSexc, KScor, mKSexc, mKScor)
       call cfgo(mKSexc)
       call cfgo(mKScor)
     else if (fxc_id /= -1) then
       if (allocated(mKSexccor)) deallocate(mKSexccor)
       allocate(mKSexccor(2*cbdm, 2*cbdm))
-      call matmul('N', 'N', exc2s, AO2MO, cAO2MO)
-      call Basis2real_Becke_XC(rho_m, cAO2MO, KSexccor, mKSexccor)
+      call Basis2real_Becke_XC(rho_m, KSexccor, mKSexccor)
       call cfgo(mKSexccor)
     end if
     deallocate(rho_Ap)
@@ -3186,7 +3342,6 @@ end function Check_SCF_Conv
     complex(dp) :: suppff(2*fbdm,2*fbdm)
     complex(dp),allocatable :: rho_Ap(:,:)     ! D' = D * Ap * Ap
     complex(dp),allocatable :: rho_ApRp(:,:)   ! D' = D * ApRp * ApRp
-    complex(dp) :: cAO2MO(2*cbdm,2*fbdm)       ! Cartesian AO to MO coeff
     real(dp)    :: maxrhoAp(cbdm,cbdm)         ! max elements in rho_Ap
     real(dp)    :: maxrhoApRp(cbdm,cbdm)       ! max elements in rho_ApRp
     allocate(rho_Ap(2*sbdm,2*sbdm))
@@ -3590,15 +3745,13 @@ end function Check_SCF_Conv
       allocate(mKSexc(2*cbdm, 2*cbdm))
       if (allocated(mKScor)) deallocate(mKScor)
       allocate(mKScor(2*cbdm, 2*cbdm))
-      call matmul('N', 'N', exc2s, AO2MO, cAO2MO)
-      call Basis2real_Becke_XandC(rho_m, cAO2MO, KSexc, KScor, mKSexc, mKScor)
+      call Basis2real_Becke_XandC(rho_m, KSexc, KScor, mKSexc, mKScor)
       call cfgo(mKSexc)
       call cfgo(mKScor)
     else if (fxc_id /= -1) then
       if (allocated(mKSexccor)) deallocate(mKSexccor)
       allocate(mKSexccor(2*cbdm, 2*cbdm))
-      call matmul('N', 'N', exc2s, AO2MO, cAO2MO)
-      call Basis2real_Becke_XC(rho_m, cAO2MO, KSexccor, mKSexccor)
+      call Basis2real_Becke_XC(rho_m, KSexccor, mKSexccor)
       call cfgo(mKSexccor)
     end if
     deallocate(rho_Ap, rho_ApRp)
