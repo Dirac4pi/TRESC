@@ -256,25 +256,28 @@ model often used to understand the mechanisms of complex enzymatic reactions.
 [FeO]+ is a prototypical system that helped give rise to the concept of two-state
 reactivity (TSR), in which spin-orbit coupling (SOC) plays a crucial role. The
 TRESC-calculated SOC splitting of the core Fe 2p subshells (2p<sub>1/2</sub>:
-spinors #5 and #6; 2p<sub>3/2</sub>: spinors #7–#10) is 12.997 eV, which agrees
-closely with experimental Fe 2p X-ray photoelectron spectroscopy (XPS) values
-(ca. 13.0–13.1 eV). The sextet [FeO]+ also exhibits SOMO-HOMO inversion with a
-distinctive Kramers orbital pattern, as shown below.
+spinors #5 and #6; 2p<sub>3/2</sub>: spinors #7–#10) is 13.01 eV (at the
+r2SCANh/dkh-def2-svp level), which agrees with experimental Fe 2p X-ray
+photoelectron spectroscopy (XPS) values (ca. 13.0–13.1 eV). Moreover, sextet
+[FeO]+ exhibits a partial spin-polarized level inversion in its valence
+shell—with four of the five singly occupied $\alpha$ spinors lying below the
+highest-lying paired $\beta$ orbitals—while the Kramers SVD separates the
+occupied space into Kramers pairs and five unpaired SOMO spinors, as shown below.
 
 <p align="center">
 <img src="docs/images/Spin_phase_of_sextet_FeO+_HOMO_Kramers.png"
 alt="docs/images/Spin_phase_of_sextet_FeO+_HOMO_Kramers.png" width="500">
 <br>
-<em>The HOMO Kramers pair of the sextet [FeO]+, frontier orbitals, the spin
-phases are complementary, and the spatial shapes are identical</em>
+<em>The highest-lying Kramers pair of the sextet [FeO]+; the spin phases are
+complementary, and the spatial shapes are identical</em>
 </p>
 
 <p align="center">
 <img src="docs/images/Spin_phase_of_sextet_FeO+_SOMOs.png"
 alt="docs/images/Spin_phase_of_sextet_FeO+_SOMOs.png" width="500">
 <br>
-<em>The five SOMO spinors of the sextet [FeO]+, below the HOMO, nearly pure
-alpha-spin orbitals</em>
+<em>The five SOMO spinors of the sextet [FeO]+, nearly pure alpha-spin
+orbitals</em>
 </p>
 
 > TRESC supports performing the two aforementioned analysis on external
@@ -751,8 +754,12 @@ screening
 ### %FUNCTIONAL (exchange-correlation functionals)
 
 > Identity of functionals can be found at
-[Libxc](https://libxc.gitlab.io/functionals/libxc-7.0.0/)<br>
-All functionals are available except range-separated and non-local correlation
+[Libxc](https://libxc.gitlab.io/functionals/libxc-7.0.0/), all functionals are
+available except range-separated and non-local correlation
+
+> For small-gap transition metal complexes, two-component calculations with
+high-HF-exchange meta-GGA functionals may suffer from SCF stagnation due to
+inherent mathematical reasons.
 
 * `xid`: identity of exchange functional
 * `cid`: identity of correlation functional

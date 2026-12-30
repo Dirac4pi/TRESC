@@ -901,12 +901,11 @@ module Representation
 !! it's used to generate exchange energies, exchange Fock matrix
 !!
 !! correlation energy, correlation Fock matrix
-  subroutine Basis2real_Becke_XandC(rho_m, cAO2MO, ex, ec, Fockx, Fockc)
+  subroutine Basis2real_Becke_XandC(rho_m, ex, ec, Fockx, Fockc)
     implicit none
     real(dp),intent(out)   :: ex         ! exchange energy
     real(dp),intent(out)   :: ec         ! correlation energy
     complex(dp),intent(in) :: rho_m(2*cbdm, 2*cbdm)! density matrix
-    complex(dp),intent(in) :: cAO2MO(2*cbdm, 2*fbdm)! coefficient matrix
     integer(8)             :: i,j          ! loop variable
     integer(8)             :: nr, nl     ! number of grid points
     !DIR$ ATTRIBUTES ALIGN:align_size :: pos3w1
@@ -951,7 +950,7 @@ module Representation
       case (XC_FAMILY_GGA, XC_FAMILY_HYB_GGA)
         call Fock_XandC_GGA(rho_m, nr, nl, pos3w1, exm, ecm, Fockxmic, Fockcmic)
       case (XC_FAMILY_MGGA, XC_FAMILY_HYB_MGGA)
-        call Fock_XandC_metaGGA(rho_m, cAO2MO, nr, nl, pos3w1, exm, ecm, &
+        call Fock_XandC_metaGGA(rho_m, nr, nl, pos3w1, exm, ecm, &
                                 Fockxmic, Fockcmic)
       end select
       !$omp critical
@@ -969,11 +968,10 @@ module Representation
 !> transform states from basis repre to real space repre (Becke's fuzzy grid)
 !!
 !! it's used to generate exchange-correlation energies and Fock matrix
-  subroutine Basis2real_Becke_XC(rho_m, cAO2MO, exc, Fockxc)
+  subroutine Basis2real_Becke_XC(rho_m, exc, Fockxc)
     implicit none
     real(dp),intent(out)   :: exc        ! exchange-correlation energy
     complex(dp),intent(in) :: rho_m(2*cbdm, 2*cbdm)! density matrix
-    complex(dp),intent(in) :: cAO2MO(2*cbdm, 2*fbdm)! coefficient matrix
     integer(8)             :: i          ! loop variable
     integer(8)             :: nr, nl     ! number of grid points
     !DIR$ ATTRIBUTES ALIGN:align_size :: pos3w1
@@ -1014,7 +1012,7 @@ module Representation
       case (XC_FAMILY_GGA, XC_FAMILY_HYB_GGA)
         call Fock_XC_GGA(rho_m, nr, nl, pos3w1, excm, Fockxcmic)
       case (XC_FAMILY_MGGA, XC_FAMILY_HYB_MGGA)
-        call Fock_XC_metaGGA(rho_m, cAO2MO, nr, nl, pos3w1, excm, Fockxcmic)
+        call Fock_XC_metaGGA(rho_m, nr, nl, pos3w1, excm, Fockxcmic)
       end select
       !$omp critical
       Fockxc = Fockxc + Fockxcmic

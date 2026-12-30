@@ -1,0 +1,4431 @@
+Job execution start: 2026.12.29   9:12
+WD = /home/lky/Code_TRESC/TRESC/tests/FeO+/pVp_202612/TPSSh
+PID = 3632228;  username = lky
+This file is the output file of job FeO+
+Program/version: TRESC/dev
+ 
+Acknowledge: 
+  TRESC is a molecular electronic-structure solver
+  For more: https://github.com/Dirac4pi/TRESC
+  All results default to Atomic Units (A.U.)
+  And Hey, best wishes for a successful run! ^ω^
+ 
+External libs:
+  IFPORT: cross-platform Fortran development
+  Intel MKL: numerical linear algebra operations
+  OpenMP: multithreaded parallel calculation
+  Libxc: exchange and correlation functionals
+ 
+  ----------<KEYWORDS>----------
+  spin multiplicity set to  6
+  charge set to  1
+  one-electron pVp potential will be considered
+  two-electron pVp potential will be considered
+   32 threads will be used
+  damp changed to  0.700E+00
+  convergence tolerance changed to  0.100E-04
+  diisdamp changed to  0.700E+00
+  canonical orbitals will be dumped to .molden.d
+  exchange-correlation functional set to    457
+Other settings are default, exit module Atoms
+Module Atoms:
+  input basis set file path: 
+  /home/lky/Code_TRESC/TRESC/basis/dkh-def2-svp.gbs
+  ----------<BASIS>----------
+  element  O:
+  -- shell l = 0:
+  exp:  0.22662E+04, coe:  0.00607
+  exp:  0.34087E+03, coe:  0.04173
+  exp:  0.77363E+02, coe:  0.18508
+  exp:  0.21480E+02, coe:  0.46688
+  exp:  0.66589E+01, coe:  0.44357
+  -- shell l = 0:
+  exp:  0.80976E+00, coe:  1.00000
+  -- shell l = 0:
+  exp:  0.25531E+00, coe:  1.00000
+  -- shell l = 1:
+  exp:  0.17722E+02, coe:  0.06287
+  exp:  0.38636E+01, coe:  0.33350
+  exp:  0.10481E+01, coe:  0.74124
+  -- shell l = 1:
+  exp:  0.27642E+00, coe:  1.00000
+  -- shell l = 2:
+  exp:  0.12000E+01, coe:  1.00000
+ 
+  element Fe:
+  -- shell l = 0:
+  exp:  0.60924E+05, coe:  0.00460
+  exp:  0.91479E+04, coe:  0.01932
+  exp:  0.20814E+04, coe:  0.07755
+  exp:  0.58756E+03, coe:  0.24802
+  exp:  0.19109E+03, coe:  0.46760
+  exp:  0.65733E+02, coe:  0.33735
+  -- shell l = 0:
+  exp:  0.12726E+03, coe:  1.00000
+  -- shell l = 0:
+  exp:  0.14831E+02, coe:  1.00000
+  -- shell l = 0:
+  exp:  0.60653E+01, coe:  1.00000
+  -- shell l = 0:
+  exp:  0.10450E+02, coe:  1.00000
+  -- shell l = 0:
+  exp:  0.17245E+01, coe:  1.00000
+  -- shell l = 0:
+  exp:  0.71772E+00, coe:  1.00000
+  -- shell l = 0:
+  exp:  0.91450E-01, coe:  1.00000
+  -- shell l = 0:
+  exp:  0.33707E-01, coe:  1.00000
+  -- shell l = 1:
+  exp:  0.77344E+03, coe:  0.01061
+  exp:  0.18215E+03, coe:  0.07132
+  exp:  0.57547E+02, coe:  0.26485
+  exp:  0.20615E+02, coe:  0.50908
+  exp:  0.76349E+01, coe:  0.32932
+  -- shell l = 1:
+  exp:  0.38719E+01, coe:  1.00000
+  -- shell l = 1:
+  exp:  0.14925E+01, coe:  1.00000
+  -- shell l = 1:
+  exp:  0.56061E+00, coe:  1.00000
+  -- shell l = 2:
+  exp:  0.38968E+02, coe:  0.03350
+  exp:  0.10800E+02, coe:  0.17714
+  exp:  0.36136E+01, coe:  0.44045
+  exp:  0.12130E+01, coe:  0.57206
+  -- shell l = 2:
+  exp:  0.36524E+00, coe:  1.00000
+  -- shell l = 1:
+  exp:  0.13492E+00, coe:  1.00000
+  -- shell l = 3:
+  exp:  0.15980E+01, coe:  1.00000
+ 
+ 
+  input geometry file path: 
+  WD/FeO+.xyz
+  ----------<GEOMETRY>----------
+  Fe    12.95391     0.82374    -2.27636
+   O    16.02474     0.82374    -2.27636
+  scalar/spinor cbdm:   61 / 122
+  scalar/spinor sbdm:   55 / 110
+Module Hamiltonian:
+  ----------<PARALLEL>----------
+  threads requested: 32; threads using: 32; node nproc:128
+  KMP_AFFINITY = granularity=fine,compact,1,0
+  ----------<HAMILTONIAN>----------
+  QED effect: radiative correction(c^-3, c^-4, spin-dependent).
+  1e DKH transformation: scalar terms up to c^-2 order, spin-
+  dependent terms up to c^-4 order.
+  Incompleteness of basis introduces error in 1e Fock.
+  normalization of GTOs
+  complete!
+  initialize Gaussian integration
+  complete!
+  one-electron integral calculation
+  complete! stored in:
+  i_j, i_p2_j, i_V_j, i_pVp_j (9 matrices)
+  perform basis transformation
+  complete! by symm_orth.
+  <AOi|p^2|AOj> diagonalization
+  complete!  55 eigenvalues found.
+exit module Hamiltonian
+Module SCF:
+  construct one-electron Fock matrix
+  complete! stored in Fock1
+  calculate nuclear repulsion energy
+  complete! nuclear repulsive energy =   67.7339857 Eh
+  -- calculate Schwarz matrices <ij|V|ij>, <ij|pVp|ij>
+  -- complete! threshold:  0.10E-09; stored in iijj_V, iijj_pVp(3 matrices), ijij_pVp(3 matrices)
+  initialize Libxc
+  -- Libxc version: 7.0.0
+  -- fxc_id =457; func name: TPSSh
+  -- x_HF =  0.100E+00
+  complete!
+  ----------<SCF>----------
+ 
+ 
+ 
+        !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+        !!!!!!!<AVA CONVERGENCE STAGE>!!!!!!!
+        !!SCF settings:                    !!
+        !!-- maxiter   = 128               !!
+        !!-- conv_tol  = 0.100E-04         !!
+        !!-- res_tol   = 0.100E-05 Eh      !!
+        !!-- damp      = 0.700             !!
+        !!-- cutdamp   = 0.100E-01         !!
+        !!-- nodiis    = 008               !!
+        !!-- subsp     = 005               !!
+        !!-- diisdamp  = 0.700             !!
+        !!-- cutdiis   = 0.100E-02         !!
+        !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+        !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+ 
+ 
+ 
+ 
+  AVA SCF iter   1
+  load density matrix
+  -- MOLDEN file is NOT generated by ORCA program
+  -- basis and geometry in MOLDEN were loaded
+  -- M_cbdm / M_sbdm:   51 /  45
+  -- MO coeffs in MOLDEN were loaded
+  -- MO coeffs were projected to job basis
+  complete! stored in rho_m
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.103E+02 Eh
+  -- RMS(FP-PF)              0.191E+00 Eh
+  damping / DIIS
+  -- initial Fock (no mixing)
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- <S**2>                  3.81914
+  -- total alpha electron   18.00033
+  -- total beta electron    14.99967
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.548602 <Sz> = -0.498
+  -- LUMO  34   -0.520219 <Sz> =  0.492
+  -- gap     0.028383
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -2010.577634
+  -- -- Kinetic                            1387.809434
+  -- -- Electron-nuclear attraction       -3380.752796
+  -- -- pVp-related                         -17.823421
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    635.857766
+  -- -- Coulomb                             641.997776
+  -- -- HF Exchange                          -6.140009
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.121486
+  -- -<V>/<T>                                 1.970935
+  SCF energy (A.U.) = -1365.107368
+ 
+ 
+  AVA SCF iter   2
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.548E+00 Eh
+  -- RMS(FP-PF)              0.264E-01 Eh
+  damping / DIIS
+  -- Fock damped  0.700
+  -- no DIIS acceleration
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.655E+00
+  -- RMSDP                   0.165E-01
+  -- <S**2>                  8.74374
+  -- total alpha electron   18.99815
+  -- total beta electron    14.00185
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.415450 <Sz> =  0.500
+  -- LUMO  34   -0.337392 <Sz> = -0.499
+  -- gap     0.078059
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1965.613708
+  -- -- Kinetic                            1369.047117
+  -- -- Electron-nuclear attraction       -3317.087464
+  -- -- pVp-related                         -17.762382
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    624.211298
+  -- -- Coulomb                             630.296342
+  -- -- HF Exchange                          -6.085044
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -59.188856
+  -- -<V>/<T>                                 1.960729
+  SCF energy (A.U.) = -1332.857280; delta E =  0.323E+02
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter   3
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.458E+00 Eh
+  -- RMS(FP-PF)              0.253E-01 Eh
+  damping / DIIS
+  -- Fock damped  0.700
+  -- no DIIS acceleration
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.687E+00
+  -- RMSDP                   0.206E-01
+  -- <S**2>                  0.84548
+  -- total alpha electron   17.00011
+  -- total beta electron    15.99989
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.551833 <Sz> =  0.500
+  -- LUMO  34   -0.529456 <Sz> =  0.500
+  -- gap     0.022377
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -2030.119967
+  -- -- Kinetic                            1395.865141
+  -- -- Electron-nuclear attraction       -3408.332852
+  -- -- pVp-related                         -17.841426
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    633.026048
+  -- -- Coulomb                             639.074818
+  -- -- HF Exchange                          -6.048770
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -57.981311
+  -- -<V>/<T>                                 1.981247
+  SCF energy (A.U.) = -1387.341245; delta E = -0.545E+02
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter   4
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.915E+00 Eh
+  -- RMS(FP-PF)              0.469E-01 Eh
+  damping / DIIS
+  -- Fock damped  0.700
+  -- Fock-DIIS subspace filling  4/ 5
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.700E+00
+  -- RMSDP                   0.266E-01
+  -- <S**2>                  3.80854
+  -- total alpha electron   17.99885
+  -- total beta electron    15.00115
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.248148 <Sz> =  0.499
+  -- LUMO  34   -0.242277 <Sz> =  0.500
+  -- gap     0.005871
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1936.474751
+  -- -- Kinetic                            1356.606795
+  -- -- Electron-nuclear attraction       -3275.540535
+  -- -- pVp-related                         -17.729978
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    616.577485
+  -- -- Coulomb                             622.494009
+  -- -- HF Exchange                          -5.916524
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -59.897779
+  -- -<V>/<T>                                 1.954234
+  SCF energy (A.U.) = -1312.061059; delta E =  0.753E+02
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter   5
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.931E+00 Eh
+  -- RMS(FP-PF)              0.435E-01 Eh
+  damping / DIIS
+  -- Fock damped  0.700
+  -- Fock-DIIS subspace filling  5/ 5
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.745E+00
+  -- RMSDP                   0.278E-01
+  -- <S**2>                  0.78907
+  -- total alpha electron   17.00001
+  -- total beta electron    15.99999
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.619547 <Sz> =  0.500
+  -- LUMO  34   -0.576743 <Sz> =  0.500
+  -- gap     0.042804
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -2041.607131
+  -- -- Kinetic                            1403.429118
+  -- -- Electron-nuclear attraction       -3427.361948
+  -- -- pVp-related                         -17.863518
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    621.733974
+  -- -- Coulomb                             627.661795
+  -- -- HF Exchange                          -5.927822
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -56.733226
+  -- -<V>/<T>                                 1.991285
+  SCF energy (A.U.) = -1408.872397; delta E = -0.968E+02
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter   6
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.890E+00 Eh
+  -- RMS(FP-PF)              0.533E-01 Eh
+  damping / DIIS
+  -- Fock damped  0.700
+  -- Fock-DIIS subspace filling  5/ 5
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.755E+00
+  -- RMSDP                   0.287E-01
+  -- <S**2>                  3.77077
+  -- total alpha electron   17.99846
+  -- total beta electron    15.00154
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.236453 <Sz> =  0.499
+  -- LUMO  34   -0.207459 <Sz> =  0.499
+  -- gap     0.028994
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1934.899508
+  -- -- Kinetic                            1355.891790
+  -- -- Electron-nuclear attraction       -3273.255684
+  -- -- pVp-related                         -17.724563
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    621.043292
+  -- -- Coulomb                             626.962829
+  -- -- HF Exchange                          -5.919537
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -60.558329
+  -- -<V>/<T>                                 1.950773
+  SCF energy (A.U.) = -1306.680559; delta E =  0.102E+03
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter   7
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.978E+00 Eh
+  -- RMS(FP-PF)              0.456E-01 Eh
+  damping / DIIS
+  -- Fock damped  0.700
+  -- Fock-DIIS subspace filling  5/ 5
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.754E+00
+  -- RMSDP                   0.286E-01
+  -- <S**2>                  0.78627
+  -- total alpha electron   17.00000
+  -- total beta electron    16.00000
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.643549 <Sz> =  0.500
+  -- LUMO  34   -0.591650 <Sz> =  0.499
+  -- gap     0.051898
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -2041.675483
+  -- -- Kinetic                            1403.496552
+  -- -- Electron-nuclear attraction       -3427.498808
+  -- -- pVp-related                         -17.862439
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    620.825367
+  -- -- Coulomb                             626.747023
+  -- -- HF Exchange                          -5.921656
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -56.711268
+  -- -<V>/<T>                                 1.991918
+  SCF energy (A.U.) = -1409.827398; delta E = -0.103E+03
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter   8
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.886E+00 Eh
+  -- RMS(FP-PF)              0.532E-01 Eh
+  damping / DIIS
+  -- Fock damped  0.700
+  -- Fock-DIIS subspace filling  5/ 5
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.757E+00
+  -- RMSDP                   0.288E-01
+  -- <S**2>                  3.75997
+  -- total alpha electron   17.99815
+  -- total beta electron    15.00185
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.242280 <Sz> =  0.499
+  -- LUMO  34   -0.202000 <Sz> =  0.498
+  -- gap     0.040280
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1934.871857
+  -- -- Kinetic                            1355.845073
+  -- -- Electron-nuclear attraction       -3273.181883
+  -- -- pVp-related                         -17.723995
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    621.096953
+  -- -- Coulomb                             627.018083
+  -- -- HF Exchange                          -5.921130
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -60.575443
+  -- -<V>/<T>                                 1.950759
+  SCF energy (A.U.) = -1306.616361; delta E =  0.103E+03
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter   9
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.981E+00 Eh
+  -- RMS(FP-PF)              0.458E-01 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  4/ 5 used
+  -- predicted residual  0.473E+01
+  -- subsp coeff 1       0.893E-01
+  -- subsp coeff 2       0.269E+01
+  -- subsp coeff 3       0.363E+00
+  -- subsp coeff 4      -0.215E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.155E+00
+  -- RMSDP                   0.652E-02
+  -- <S**2>                  3.78655
+  -- total alpha electron   17.99796
+  -- total beta electron    15.00204
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.356133 <Sz> = -0.499
+  -- LUMO  34   -0.339797 <Sz> =  0.498
+  -- gap     0.016335
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1946.327655
+  -- -- Kinetic                            1361.370514
+  -- -- Electron-nuclear attraction       -3290.140881
+  -- -- pVp-related                         -17.746299
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    580.203957
+  -- -- Coulomb                             586.228398
+  -- -- HF Exchange                          -6.024441
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -56.712751
+  -- -<V>/<T>                                 1.982499
+  SCF energy (A.U.) = -1355.102463; delta E = -0.485E+02
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter  10
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.743E+00 Eh
+  -- RMS(FP-PF)              0.373E-01 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.282E+01
+  -- subsp coeff 1       0.163E+00
+  -- subsp coeff 2       0.115E-01
+  -- subsp coeff 3       0.173E+00
+  -- subsp coeff 4      -0.815E+00
+  -- subsp coeff 5       0.147E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.828E+00
+  -- RMSDP                   0.136E-01
+  -- <S**2>                  8.72364
+  -- total alpha electron   18.99535
+  -- total beta electron    14.00465
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.424407 <Sz> =  0.498
+  -- LUMO  34   -0.397902 <Sz> = -0.499
+  -- gap     0.026505
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1964.436216
+  -- -- Kinetic                            1368.749842
+  -- -- Electron-nuclear attraction       -3315.614505
+  -- -- pVp-related                         -17.760570
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    593.863815
+  -- -- Coulomb                             599.927017
+  -- -- HF Exchange                          -6.063202
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -57.136291
+  -- -<V>/<T>                                 1.980751
+  SCF energy (A.U.) = -1359.974706; delta E = -0.487E+01
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter  11
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.465E+00 Eh
+  -- RMS(FP-PF)              0.261E-01 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.155E+01
+  -- subsp coeff 1      -0.119E+01
+  -- subsp coeff 2       0.262E+00
+  -- subsp coeff 3       0.741E+00
+  -- subsp coeff 4       0.331E+00
+  -- subsp coeff 5       0.853E+00
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.765E-01
+  -- RMSDP                   0.264E-02
+  -- <S**2>                  8.73614
+  -- total alpha electron   18.99744
+  -- total beta electron    14.00256
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.483433 <Sz> =  0.500
+  -- LUMO  34   -0.398633 <Sz> = -0.500
+  -- gap     0.084801
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1967.344826
+  -- -- Kinetic                            1369.540804
+  -- -- Electron-nuclear attraction       -3319.309267
+  -- -- pVp-related                         -17.765395
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    603.794779
+  -- -- Coulomb                             609.933486
+  -- -- HF Exchange                          -6.138707
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -57.950027
+  -- -<V>/<T>                                 1.975648
+  SCF energy (A.U.) = -1353.766089; delta E =  0.621E+01
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter  12
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.392E+00 Eh
+  -- RMS(FP-PF)              0.217E-01 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.510E+00
+  -- subsp coeff 1       0.197E+00
+  -- subsp coeff 2       0.530E-01
+  -- subsp coeff 3      -0.561E-01
+  -- subsp coeff 4      -0.181E+01
+  -- subsp coeff 5       0.262E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.115E+00
+  -- RMSDP                   0.210E-02
+  -- <S**2>                  8.74005
+  -- total alpha electron   18.99807
+  -- total beta electron    14.00193
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.528630 <Sz> =  0.500
+  -- LUMO  34   -0.424631 <Sz> = -0.499
+  -- gap     0.103999
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1971.515115
+  -- -- Kinetic                            1371.907021
+  -- -- Electron-nuclear attraction       -3325.838441
+  -- -- pVp-related                         -17.772744
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    607.073534
+  -- -- Coulomb                             613.221871
+  -- -- HF Exchange                          -6.148337
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -57.957691
+  -- -<V>/<T>                                 1.974615
+  SCF energy (A.U.) = -1354.665286; delta E = -0.899E+00
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter  13
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.310E+00 Eh
+  -- RMS(FP-PF)              0.186E-01 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.128E+01
+  -- subsp coeff 1       0.185E+00
+  -- subsp coeff 2      -0.213E+00
+  -- subsp coeff 3      -0.159E+01
+  -- subsp coeff 4      -0.828E+00
+  -- subsp coeff 5       0.344E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.129E+00
+  -- RMSDP                   0.505E-02
+  -- <S**2>                  8.74598
+  -- total alpha electron   18.99849
+  -- total beta electron    14.00151
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.550422 <Sz> =  0.500
+  -- LUMO  34   -0.490304 <Sz> = -0.500
+  -- gap     0.060118
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1981.160755
+  -- -- Kinetic                            1375.616229
+  -- -- Electron-nuclear attraction       -3339.179713
+  -- -- pVp-related                         -17.786350
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    613.550231
+  -- -- Coulomb                             619.703985
+  -- -- HF Exchange                          -6.153754
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.145479
+  -- -<V>/<T>                                 1.974418
+  SCF energy (A.U.) = -1358.022018; delta E = -0.336E+01
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter  14
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.146E+00 Eh
+  -- RMS(FP-PF)              0.710E-02 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.336E-01
+  -- subsp coeff 1      -0.129E-01
+  -- subsp coeff 2       0.102E+01
+  -- subsp coeff 3      -0.125E+01
+  -- subsp coeff 4      -0.600E+00
+  -- subsp coeff 5       0.184E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.389E-01
+  -- RMSDP                   0.963E-03
+  -- <S**2>                  8.74761
+  -- total alpha electron   18.99872
+  -- total beta electron    14.00128
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.560955 <Sz> =  0.500
+  -- LUMO  34   -0.491777 <Sz> = -0.500
+  -- gap     0.069179
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1983.523961
+  -- -- Kinetic                            1376.697280
+  -- -- Electron-nuclear attraction       -3342.620765
+  -- -- pVp-related                         -17.789562
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    619.475927
+  -- -- Coulomb                             625.642635
+  -- -- HF Exchange                          -6.166709
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.312202
+  -- -<V>/<T>                                 1.971184
+  SCF energy (A.U.) = -1354.626251; delta E =  0.340E+01
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter  15
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.101E+00 Eh
+  -- RMS(FP-PF)              0.463E-02 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.233E-02
+  -- subsp coeff 1      -0.850E-01
+  -- subsp coeff 2       0.151E+00
+  -- subsp coeff 3       0.928E-01
+  -- subsp coeff 4      -0.268E+01
+  -- subsp coeff 5       0.352E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.338E-01
+  -- RMSDP                   0.760E-03
+  -- <S**2>                  8.74919
+  -- total alpha electron   18.99887
+  -- total beta electron    14.00113
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.569281 <Sz> =  0.499
+  -- LUMO  34   -0.490241 <Sz> = -0.500
+  -- gap     0.079041
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1985.161084
+  -- -- Kinetic                            1377.393319
+  -- -- Electron-nuclear attraction       -3344.952042
+  -- -- pVp-related                         -17.791450
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    621.502317
+  -- -- Coulomb                             627.674016
+  -- -- HF Exchange                          -6.171699
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.383717
+  -- -<V>/<T>                                 1.970461
+  SCF energy (A.U.) = -1354.308498; delta E =  0.318E+00
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter  16
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.658E-01 Eh
+  -- RMS(FP-PF)              0.292E-02 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.889E-03
+  -- subsp coeff 1      -0.542E-01
+  -- subsp coeff 2       0.126E+00
+  -- subsp coeff 3      -0.391E+00
+  -- subsp coeff 4      -0.127E+01
+  -- subsp coeff 5       0.259E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.234E-01
+  -- RMSDP                   0.512E-03
+  -- <S**2>                  8.75064
+  -- total alpha electron   18.99896
+  -- total beta electron    14.00104
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.575185 <Sz> =  0.499
+  -- LUMO  34   -0.487201 <Sz> = -0.500
+  -- gap     0.087984
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1986.143305
+  -- -- Kinetic                            1377.831199
+  -- -- Electron-nuclear attraction       -3346.370932
+  -- -- pVp-related                         -17.792664
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    622.839678
+  -- -- Coulomb                             629.015068
+  -- -- HF Exchange                          -6.175390
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.431801
+  -- -<V>/<T>                                 1.969929
+  SCF energy (A.U.) = -1354.001442; delta E =  0.307E+00
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter  17
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.440E-01 Eh
+  -- RMS(FP-PF)              0.191E-02 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.274E-03
+  -- subsp coeff 1      -0.115E-01
+  -- subsp coeff 2       0.517E+00
+  -- subsp coeff 3       0.880E-01
+  -- subsp coeff 4      -0.460E+01
+  -- subsp coeff 5       0.501E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.188E-01
+  -- RMSDP                   0.433E-03
+  -- <S**2>                  8.75214
+  -- total alpha electron   18.99902
+  -- total beta electron    14.00098
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.576368 <Sz> =  0.498
+  -- LUMO  34   -0.484471 <Sz> = -0.500
+  -- gap     0.091897
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1986.824278
+  -- -- Kinetic                            1378.151648
+  -- -- Electron-nuclear attraction       -3347.371485
+  -- -- pVp-related                         -17.793535
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    623.695718
+  -- -- Coulomb                             629.874028
+  -- -- HF Exchange                          -6.178310
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.463810
+  -- -<V>/<T>                                 1.969599
+  SCF energy (A.U.) = -1353.858384; delta E =  0.143E+00
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter  18
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.302E-01 Eh
+  -- RMS(FP-PF)              0.128E-02 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.859E-04
+  -- subsp coeff 1       0.227E+00
+  -- subsp coeff 2      -0.785E-02
+  -- subsp coeff 3      -0.178E+01
+  -- subsp coeff 4       0.570E+00
+  -- subsp coeff 5       0.199E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.143E-01
+  -- RMSDP                   0.325E-03
+  -- <S**2>                  8.75339
+  -- total alpha electron   18.99906
+  -- total beta electron    14.00094
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.575888 <Sz> =  0.498
+  -- LUMO  34   -0.481881 <Sz> = -0.500
+  -- gap     0.094007
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1987.300180
+  -- -- Kinetic                            1378.356082
+  -- -- Electron-nuclear attraction       -3348.051279
+  -- -- pVp-related                         -17.794078
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    624.293197
+  -- -- Coulomb                             630.473764
+  -- -- HF Exchange                          -6.180567
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.489307
+  -- -<V>/<T>                                 1.969385
+  SCF energy (A.U.) = -1353.762304; delta E =  0.961E-01
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter  19
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.188E-01 Eh
+  -- RMS(FP-PF)              0.796E-03 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.204E-04
+  -- subsp coeff 1       0.317E+00
+  -- subsp coeff 2      -0.203E-01
+  -- subsp coeff 3      -0.140E+01
+  -- subsp coeff 4      -0.811E+00
+  -- subsp coeff 5       0.291E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.102E-01
+  -- RMSDP                   0.246E-03
+  -- <S**2>                  8.75447
+  -- total alpha electron   18.99909
+  -- total beta electron    14.00091
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.575494 <Sz> =  0.498
+  -- LUMO  34   -0.479692 <Sz> = -0.500
+  -- gap     0.095802
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1987.597345
+  -- -- Kinetic                            1378.489503
+  -- -- Electron-nuclear attraction       -3348.481512
+  -- -- pVp-related                         -17.794432
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    624.692908
+  -- -- Coulomb                             630.875010
+  -- -- HF Exchange                          -6.182102
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.505177
+  -- -<V>/<T>                                 1.969228
+  SCF energy (A.U.) = -1353.675629; delta E =  0.867E-01
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter  20
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.122E-01 Eh
+  -- RMS(FP-PF)              0.512E-03 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.935E-06
+  -- subsp coeff 1      -0.622E-02
+  -- subsp coeff 2       0.122E+00
+  -- subsp coeff 3       0.132E+01
+  -- subsp coeff 4      -0.589E+01
+  -- subsp coeff 5       0.546E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.702E-02
+  -- RMSDP                   0.180E-03
+  -- <S**2>                  8.75534
+  -- total alpha electron   18.99911
+  -- total beta electron    14.00089
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.575139 <Sz> =  0.498
+  -- LUMO  34   -0.477870 <Sz> = -0.500
+  -- gap     0.097269
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1987.776928
+  -- -- Kinetic                            1378.571857
+  -- -- Electron-nuclear attraction       -3348.743235
+  -- -- pVp-related                         -17.794645
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    624.940499
+  -- -- Coulomb                             631.123712
+  -- -- HF Exchange                          -6.183213
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.516178
+  -- -<V>/<T>                                 1.969128
+  SCF energy (A.U.) = -1353.618621; delta E =  0.570E-01
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter  21
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.828E-02 Eh
+  -- RMS(FP-PF)              0.349E-03 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.285E-06
+  -- subsp coeff 1       0.292E-01
+  -- subsp coeff 2       0.548E+00
+  -- subsp coeff 3      -0.196E+01
+  -- subsp coeff 4      -0.157E+00
+  -- subsp coeff 5       0.254E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.485E-02
+  -- RMSDP                   0.125E-03
+  -- <S**2>                  8.75597
+  -- total alpha electron   18.99912
+  -- total beta electron    14.00088
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.574885 <Sz> =  0.498
+  -- LUMO  34   -0.476559 <Sz> = -0.500
+  -- gap     0.098326
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1987.899868
+  -- -- Kinetic                            1378.628952
+  -- -- Electron-nuclear attraction       -3348.923123
+  -- -- pVp-related                         -17.794792
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    625.098031
+  -- -- Coulomb                             631.282022
+  -- -- HF Exchange                          -6.183991
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.523339
+  -- -<V>/<T>                                 1.969068
+  SCF energy (A.U.) = -1353.591189; delta E =  0.274E-01
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter  22
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.567E-02 Eh
+  -- RMS(FP-PF)              0.239E-03 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.150E-06
+  -- subsp coeff 1       0.116E+00
+  -- subsp coeff 2      -0.392E+00
+  -- subsp coeff 3       0.110E+01
+  -- subsp coeff 4      -0.402E+01
+  -- subsp coeff 5       0.419E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.325E-02
+  -- RMSDP                   0.834E-04
+  -- <S**2>                  8.75640
+  -- total alpha electron   18.99913
+  -- total beta electron    14.00087
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.574723 <Sz> =  0.498
+  -- LUMO  34   -0.475647 <Sz> = -0.500
+  -- gap     0.099076
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1987.983293
+  -- -- Kinetic                            1378.667932
+  -- -- Electron-nuclear attraction       -3349.045429
+  -- -- pVp-related                         -17.794892
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    625.205646
+  -- -- Coulomb                             631.390185
+  -- -- HF Exchange                          -6.184539
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.528372
+  -- -<V>/<T>                                 1.969027
+  SCF energy (A.U.) = -1353.572034; delta E =  0.192E-01
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter  23
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.392E-02 Eh
+  -- RMS(FP-PF)              0.166E-03 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.144E-07
+  -- subsp coeff 1      -0.938E-01
+  -- subsp coeff 2       0.700E+00
+  -- subsp coeff 3      -0.967E-01
+  -- subsp coeff 4      -0.449E+01
+  -- subsp coeff 5       0.498E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.217E-02
+  -- RMSDP                   0.550E-04
+  -- <S**2>                  8.75669
+  -- total alpha electron   18.99913
+  -- total beta electron    14.00087
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.574619 <Sz> =  0.498
+  -- LUMO  34   -0.475014 <Sz> = -0.500
+  -- gap     0.099604
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1988.040187
+  -- -- Kinetic                            1378.694449
+  -- -- Electron-nuclear attraction       -3349.128774
+  -- -- pVp-related                         -17.794958
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    625.278873
+  -- -- Coulomb                             631.463788
+  -- -- HF Exchange                          -6.184915
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.531837
+  -- -<V>/<T>                                 1.968999
+  SCF energy (A.U.) = -1353.559165; delta E =  0.129E-01
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter  24
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.273E-02 Eh
+  -- RMS(FP-PF)              0.115E-03 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.115E-08
+  -- subsp coeff 1       0.158E+00
+  -- subsp coeff 2       0.182E+00
+  -- subsp coeff 3      -0.159E+01
+  -- subsp coeff 4      -0.466E+00
+  -- subsp coeff 5       0.271E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.151E-02
+  -- RMSDP                   0.384E-04
+  -- <S**2>                  8.75689
+  -- total alpha electron   18.99914
+  -- total beta electron    14.00086
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.574547 <Sz> =  0.498
+  -- LUMO  34   -0.474568 <Sz> = -0.500
+  -- gap     0.099979
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1988.079793
+  -- -- Kinetic                            1378.713008
+  -- -- Electron-nuclear attraction       -3349.186892
+  -- -- pVp-related                         -17.795005
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    625.329253
+  -- -- Coulomb                             631.514428
+  -- -- HF Exchange                          -6.185174
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.534200
+  -- -<V>/<T>                                 1.968980
+  SCF energy (A.U.) = -1353.550754; delta E =  0.841E-02
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter  25
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.190E-02 Eh
+  -- RMS(FP-PF)              0.806E-04 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.790E-09
+  -- subsp coeff 1      -0.200E-01
+  -- subsp coeff 2       0.188E+00
+  -- subsp coeff 3       0.210E+00
+  -- subsp coeff 4      -0.354E+01
+  -- subsp coeff 5       0.416E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.106E-02
+  -- RMSDP                   0.268E-04
+  -- <S**2>                  8.75703
+  -- total alpha electron   18.99914
+  -- total beta electron    14.00086
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.574496 <Sz> =  0.498
+  -- LUMO  34   -0.474255 <Sz> = -0.500
+  -- gap     0.100242
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1988.107540
+  -- -- Kinetic                            1378.726003
+  -- -- Electron-nuclear attraction       -3349.227602
+  -- -- pVp-related                         -17.795038
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    625.364431
+  -- -- Coulomb                             631.549788
+  -- -- HF Exchange                          -6.185357
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.535862
+  -- -<V>/<T>                                 1.968966
+  SCF energy (A.U.) = -1353.544985; delta E =  0.577E-02
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter  26
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.133E-02 Eh
+  -- RMS(FP-PF)              0.562E-04 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.108E-09
+  -- subsp coeff 1      -0.377E-01
+  -- subsp coeff 2       0.622E+00
+  -- subsp coeff 3      -0.400E+00
+  -- subsp coeff 4      -0.385E+01
+  -- subsp coeff 5       0.467E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.735E-03
+  -- RMSDP                   0.186E-04
+  -- <S**2>                  8.75713
+  -- total alpha electron   18.99914
+  -- total beta electron    14.00086
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.574462 <Sz> =  0.498
+  -- LUMO  34   -0.474036 <Sz> = -0.500
+  -- gap     0.100426
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1988.126839
+  -- -- Kinetic                            1378.735061
+  -- -- Electron-nuclear attraction       -3349.255936
+  -- -- pVp-related                         -17.795060
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    625.389009
+  -- -- Coulomb                             631.574494
+  -- -- HF Exchange                          -6.185485
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.537027
+  -- -<V>/<T>                                 1.968957
+  SCF energy (A.U.) = -1353.540871; delta E =  0.411E-02
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter  27
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.930E-03 Eh
+  -- RMS(FP-PF)              0.394E-04 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.569E-10
+  -- subsp coeff 1       0.811E-01
+  -- subsp coeff 2       0.404E+00
+  -- subsp coeff 3      -0.149E+01
+  -- subsp coeff 4      -0.112E+01
+  -- subsp coeff 5       0.312E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.514E-03
+  -- RMSDP                   0.130E-04
+  -- <S**2>                  8.75719
+  -- total alpha electron   18.99914
+  -- total beta electron    14.00086
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.574437 <Sz> =  0.498
+  -- LUMO  34   -0.473882 <Sz> = -0.500
+  -- gap     0.100555
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1988.140355
+  -- -- Kinetic                            1378.741405
+  -- -- Electron-nuclear attraction       -3349.275780
+  -- -- pVp-related                         -17.795076
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    625.406155
+  -- -- Coulomb                             631.591730
+  -- -- HF Exchange                          -6.185575
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.537840
+  -- -<V>/<T>                                 1.968950
+  SCF energy (A.U.) = -1353.538055; delta E =  0.282E-02
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter  28
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.651E-03 Eh
+  -- RMS(FP-PF)              0.276E-04 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.137E-10
+  -- subsp coeff 1       0.163E+00
+  -- subsp coeff 2      -0.203E+00
+  -- subsp coeff 3       0.878E+00
+  -- subsp coeff 4      -0.476E+01
+  -- subsp coeff 5       0.493E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.359E-03
+  -- RMSDP                   0.910E-05
+  -- <S**2>                  8.75724
+  -- total alpha electron   18.99914
+  -- total beta electron    14.00086
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.574420 <Sz> =  0.498
+  -- LUMO  34   -0.473775 <Sz> = -0.500
+  -- gap     0.100645
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1988.149802
+  -- -- Kinetic                            1378.745844
+  -- -- Electron-nuclear attraction       -3349.289655
+  -- -- pVp-related                         -17.795087
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    625.418154
+  -- -- Coulomb                             631.603792
+  -- -- HF Exchange                          -6.185638
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.538411
+  -- -<V>/<T>                                 1.968946
+  SCF energy (A.U.) = -1353.536072; delta E =  0.198E-02
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter  29
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.456E-03 Eh
+  -- RMS(FP-PF)              0.193E-04 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.192E-11
+  -- subsp coeff 1      -0.207E+00
+  -- subsp coeff 2       0.177E+01
+  -- subsp coeff 3      -0.298E+01
+  -- subsp coeff 4      -0.149E+01
+  -- subsp coeff 5       0.390E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.252E-03
+  -- RMSDP                   0.637E-05
+  -- <S**2>                  8.75728
+  -- total alpha electron   18.99914
+  -- total beta electron    14.00086
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.574408 <Sz> =  0.498
+  -- LUMO  34   -0.473700 <Sz> = -0.500
+  -- gap     0.100708
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1988.156426
+  -- -- Kinetic                            1378.748957
+  -- -- Electron-nuclear attraction       -3349.299384
+  -- -- pVp-related                         -17.795095
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    625.426553
+  -- -- Coulomb                             631.612235
+  -- -- HF Exchange                          -6.185682
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.538810
+  -- -<V>/<T>                                 1.968943
+  SCF energy (A.U.) = -1353.534697; delta E =  0.138E-02
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter  30
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.319E-03 Eh
+  -- RMS(FP-PF)              0.135E-04 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.335E-12
+  -- subsp coeff 1       0.977E-01
+  -- subsp coeff 2       0.478E-01
+  -- subsp coeff 3       0.185E+00
+  -- subsp coeff 4      -0.372E+01
+  -- subsp coeff 5       0.439E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.176E-03
+  -- RMSDP                   0.445E-05
+  -- <S**2>                  8.75730
+  -- total alpha electron   18.99914
+  -- total beta electron    14.00086
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.574400 <Sz> =  0.498
+  -- LUMO  34   -0.473647 <Sz> = -0.500
+  -- gap     0.100753
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1988.161065
+  -- -- Kinetic                            1378.751137
+  -- -- Electron-nuclear attraction       -3349.306198
+  -- -- pVp-related                         -17.795100
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    625.432439
+  -- -- Coulomb                             631.618152
+  -- -- HF Exchange                          -6.185713
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.539089
+  -- -<V>/<T>                                 1.968940
+  SCF energy (A.U.) = -1353.533730; delta E =  0.967E-03
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter  31
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.223E-03 Eh
+  -- RMS(FP-PF)              0.946E-05 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.695
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.132E-12
+  -- subsp coeff 1       0.325E+00
+  -- subsp coeff 2      -0.319E+00
+  -- subsp coeff 3      -0.183E+01
+  -- subsp coeff 4       0.114E+01
+  -- subsp coeff 5       0.169E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.125E-03
+  -- RMSDP                   0.317E-05
+  -- <S**2>                  8.75732
+  -- total alpha electron   18.99914
+  -- total beta electron    14.00086
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.574394 <Sz> =  0.498
+  -- LUMO  34   -0.473610 <Sz> = -0.500
+  -- gap     0.100784
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1988.164367
+  -- -- Kinetic                            1378.752689
+  -- -- Electron-nuclear attraction       -3349.311048
+  -- -- pVp-related                         -17.795104
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    625.436589
+  -- -- Coulomb                             631.622324
+  -- -- HF Exchange                          -6.185735
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.539285
+  -- -<V>/<T>                                 1.968939
+  SCF energy (A.U.) = -1353.533077; delta E =  0.652E-03
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter  32
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.155E-03 Eh
+  -- RMS(FP-PF)              0.657E-05 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.645
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.298E-13
+  -- subsp coeff 1      -0.343E+00
+  -- subsp coeff 2       0.135E+01
+  -- subsp coeff 3      -0.465E-01
+  -- subsp coeff 4      -0.563E+01
+  -- subsp coeff 5       0.567E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.101E-03
+  -- RMSDP                   0.256E-05
+  -- <S**2>                  8.75733
+  -- total alpha electron   18.99914
+  -- total beta electron    14.00086
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.574389 <Sz> =  0.498
+  -- LUMO  34   -0.473580 <Sz> = -0.500
+  -- gap     0.100809
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1988.167037
+  -- -- Kinetic                            1378.753943
+  -- -- Electron-nuclear attraction       -3349.314970
+  -- -- pVp-related                         -17.795107
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    625.439710
+  -- -- Coulomb                             631.625461
+  -- -- HF Exchange                          -6.185751
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.539425
+  -- -<V>/<T>                                 1.968938
+  SCF energy (A.U.) = -1353.532766; delta E =  0.311E-03
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter  33
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.100E-03 Eh
+  -- RMS(FP-PF)              0.424E-05 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.595
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.131E-13
+  -- subsp coeff 1      -0.140E+00
+  -- subsp coeff 2       0.683E+00
+  -- subsp coeff 3       0.109E+01
+  -- subsp coeff 4      -0.608E+01
+  -- subsp coeff 5       0.544E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.744E-04
+  -- RMSDP                   0.188E-05
+  -- <S**2>                  8.75734
+  -- total alpha electron   18.99914
+  -- total beta electron    14.00086
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.574386 <Sz> =  0.498
+  -- LUMO  34   -0.473558 <Sz> = -0.500
+  -- gap     0.100828
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1988.169000
+  -- -- Kinetic                            1378.754866
+  -- -- Electron-nuclear attraction       -3349.317853
+  -- -- pVp-related                         -17.795110
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    625.442132
+  -- -- Coulomb                             631.627895
+  -- -- HF Exchange                          -6.185764
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.539538
+  -- -<V>/<T>                                 1.968937
+  SCF energy (A.U.) = -1353.532421; delta E =  0.346E-03
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter  34
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.595E-04 Eh
+  -- RMS(FP-PF)              0.252E-05 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.545
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.400E-14
+  -- subsp coeff 1       0.216E+00
+  -- subsp coeff 2       0.124E+00
+  -- subsp coeff 3      -0.181E+01
+  -- subsp coeff 4       0.910E+00
+  -- subsp coeff 5       0.156E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.498E-04
+  -- RMSDP                   0.126E-05
+  -- <S**2>                  8.75735
+  -- total alpha electron   18.99914
+  -- total beta electron    14.00086
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.574383 <Sz> =  0.498
+  -- LUMO  34   -0.473543 <Sz> = -0.500
+  -- gap     0.100841
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1988.170313
+  -- -- Kinetic                            1378.755483
+  -- -- Electron-nuclear attraction       -3349.319782
+  -- -- pVp-related                         -17.795111
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    625.443844
+  -- -- Coulomb                             631.629617
+  -- -- HF Exchange                          -6.185773
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.539621
+  -- -<V>/<T>                                 1.968936
+  SCF energy (A.U.) = -1353.532104; delta E =  0.317E-03
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter  35
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.324E-04 Eh
+  -- RMS(FP-PF)              0.137E-05 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.525
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.726E-15
+  -- subsp coeff 1      -0.528E+00
+  -- subsp coeff 2       0.195E+01
+  -- subsp coeff 3      -0.124E+01
+  -- subsp coeff 4      -0.321E+01
+  -- subsp coeff 5       0.403E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.283E-04
+  -- RMSDP                   0.716E-06
+  -- <S**2>                  8.75735
+  -- total alpha electron   18.99914
+  -- total beta electron    14.00086
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.574382 <Sz> =  0.498
+  -- LUMO  34   -0.473534 <Sz> = -0.500
+  -- gap     0.100848
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1988.171060
+  -- -- Kinetic                            1378.755834
+  -- -- Electron-nuclear attraction       -3349.320878
+  -- -- pVp-related                         -17.795112
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    625.444920
+  -- -- Coulomb                             631.630699
+  -- -- HF Exchange                          -6.185778
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.539676
+  -- -<V>/<T>                                 1.968936
+  SCF energy (A.U.) = -1353.531829; delta E =  0.275E-03
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter  36
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.170E-04 Eh
+  -- RMS(FP-PF)              0.722E-06 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.504
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.270E-15
+  -- subsp coeff 1      -0.864E-01
+  -- subsp coeff 2       0.375E+00
+  -- subsp coeff 3      -0.152E+00
+  -- subsp coeff 4      -0.193E+01
+  -- subsp coeff 5       0.280E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.155E-04
+  -- RMSDP                   0.393E-06
+  -- <S**2>                  8.75735
+  -- total alpha electron   18.99914
+  -- total beta electron    14.00086
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.574381 <Sz> =  0.498
+  -- LUMO  34   -0.473530 <Sz> = -0.500
+  -- gap     0.100852
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1988.171470
+  -- -- Kinetic                            1378.756027
+  -- -- Electron-nuclear attraction       -3349.321480
+  -- -- pVp-related                         -17.795113
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    625.445525
+  -- -- Coulomb                             631.631307
+  -- -- HF Exchange                          -6.185782
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.539708
+  -- -<V>/<T>                                 1.968935
+  SCF energy (A.U.) = -1353.531666; delta E =  0.163E-03
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter  37
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.858E-05 Eh
+  -- RMS(FP-PF)              0.363E-06 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.454
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.957E-16
+  -- subsp coeff 1      -0.218E-01
+  -- subsp coeff 2       0.211E+00
+  -- subsp coeff 3      -0.310E+00
+  -- subsp coeff 4      -0.117E+01
+  -- subsp coeff 5       0.229E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.860E-05
+  -- RMSDP                   0.218E-06
+  -- <S**2>                  8.75735
+  -- total alpha electron   18.99914
+  -- total beta electron    14.00086
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.574381 <Sz> =  0.498
+  -- LUMO  34   -0.473527 <Sz> = -0.500
+  -- gap     0.100854
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1988.171697
+  -- -- Kinetic                            1378.756134
+  -- -- Electron-nuclear attraction       -3349.321814
+  -- -- pVp-related                         -17.795113
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    625.445858
+  -- -- Coulomb                             631.631641
+  -- -- HF Exchange                          -6.185783
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.539725
+  -- -<V>/<T>                                 1.968935
+  SCF energy (A.U.) = -1353.531578; delta E =  0.886E-04
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter  38
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.389E-05 Eh
+  -- RMS(FP-PF)              0.165E-06 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.404
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.251E-16
+  -- subsp coeff 1       0.483E-02
+  -- subsp coeff 2       0.114E+00
+  -- subsp coeff 3       0.535E-01
+  -- subsp coeff 4      -0.173E+01
+  -- subsp coeff 5       0.256E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.426E-05
+  -- RMSDP                   0.108E-06
+  -- <S**2>                  8.75735
+  -- total alpha electron   18.99914
+  -- total beta electron    14.00086
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.574381 <Sz> =  0.498
+  -- LUMO  34   -0.473526 <Sz> = -0.500
+  -- gap     0.100855
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1988.171809
+  -- -- Kinetic                            1378.756187
+  -- -- Electron-nuclear attraction       -3349.321979
+  -- -- pVp-related                         -17.795113
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    625.446036
+  -- -- Coulomb                             631.631820
+  -- -- HF Exchange                          -6.185784
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.539734
+  -- -<V>/<T>                                 1.968935
+  SCF energy (A.U.) = -1353.531522; delta E =  0.555E-04
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter  39
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.157E-05 Eh
+  -- RMS(FP-PF)              0.665E-07 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.354
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.641E-17
+  -- subsp coeff 1       0.923E-01
+  -- subsp coeff 2      -0.839E-02
+  -- subsp coeff 3      -0.638E+00
+  -- subsp coeff 4       0.796E-01
+  -- subsp coeff 5       0.147E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.186E-05
+  -- RMSDP                   0.472E-07
+  -- <S**2>                  8.75735
+  -- total alpha electron   18.99914
+  -- total beta electron    14.00086
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.574381 <Sz> =  0.498
+  -- LUMO  34   -0.473525 <Sz> = -0.500
+  -- gap     0.100855
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1988.171858
+  -- -- Kinetic                            1378.756210
+  -- -- Electron-nuclear attraction       -3349.322052
+  -- -- pVp-related                         -17.795113
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    625.446120
+  -- -- Coulomb                             631.631905
+  -- -- HF Exchange                          -6.185785
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.539739
+  -- -<V>/<T>                                 1.968935
+  SCF energy (A.U.) = -1353.531492; delta E =  0.306E-04
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter  40
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.555E-06 Eh
+  -- RMS(FP-PF)              0.235E-07 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.304
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.148E-17
+  -- subsp coeff 1       0.136E+00
+  -- subsp coeff 2      -0.295E+00
+  -- subsp coeff 3      -0.227E+00
+  -- subsp coeff 4       0.329E+00
+  -- subsp coeff 5       0.106E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.709E-06
+  -- RMSDP                   0.180E-07
+  -- <S**2>                  8.75736
+  -- total alpha electron   18.99914
+  -- total beta electron    14.00086
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.574381 <Sz> =  0.498
+  -- LUMO  34   -0.473525 <Sz> = -0.500
+  -- gap     0.100856
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1988.171877
+  -- -- Kinetic                            1378.756219
+  -- -- Electron-nuclear attraction       -3349.322079
+  -- -- pVp-related                         -17.795113
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    625.446156
+  -- -- Coulomb                             631.631941
+  -- -- HF Exchange                          -6.185785
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.539741
+  -- -<V>/<T>                                 1.968935
+  SCF energy (A.U.) = -1353.531477; delta E =  0.147E-04
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter  41
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.168E-06 Eh
+  -- RMS(FP-PF)              0.713E-08 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.254
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.535E-18
+  -- subsp coeff 1      -0.969E-02
+  -- subsp coeff 2       0.622E-01
+  -- subsp coeff 3      -0.124E+00
+  -- subsp coeff 4      -0.376E+00
+  -- subsp coeff 5       0.145E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.231E-06
+  -- RMSDP                   0.584E-08
+  -- <S**2>                  8.75736
+  -- total alpha electron   18.99914
+  -- total beta electron    14.00086
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.574381 <Sz> =  0.498
+  -- LUMO  34   -0.473525 <Sz> = -0.500
+  -- gap     0.100856
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1988.171883
+  -- -- Kinetic                            1378.756221
+  -- -- Electron-nuclear attraction       -3349.322088
+  -- -- pVp-related                         -17.795113
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    625.446169
+  -- -- Coulomb                             631.631954
+  -- -- HF Exchange                          -6.185785
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.539742
+  -- -<V>/<T>                                 1.968935
+  SCF energy (A.U.) = -1353.531471; delta E =  0.610E-05
+  SCF convergence tolerance met, SCF done!
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  AVA SCF succeed!
+  ----------<SCF>----------
+ 
+ 
+ 
+        !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+        !!!!!!<ARVRA CONVERGENCE STAGE>!!!!!!
+        !!SCF settings:                    !!
+        !!-- maxiter   = 128               !!
+        !!-- conv_tol  = 0.100E-04         !!
+        !!-- res_tol   = 0.100E-05 Eh      !!
+        !!-- damp      = 0.700             !!
+        !!-- cutdamp   = 0.100E-01         !!
+        !!-- nodiis    = 008               !!
+        !!-- subsp     = 005               !!
+        !!-- diisdamp  = 0.700             !!
+        !!-- cutdiis   = 0.100E-02         !!
+        !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+        !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+ 
+ 
+ 
+ 
+  ARVRA SCF iter   1
+  load density matrix from scalar convergence stage
+  -- <S**2>                  8.75736
+  -- total alpha electron   18.99914
+  -- total beta electron    14.00086
+  complete! stored in rho_m
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.143E+01 Eh
+  -- RMS(FP-PF)              0.273E-01 Eh
+  damping / DIIS
+  -- initial Fock (no mixing)
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- <S**2>                  8.76033
+  -- total alpha electron   18.99956
+  -- total beta electron    14.00044
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.548076 <Sz> =  0.499
+  -- LUMO  34   -0.429422 <Sz> = -0.500
+  -- gap     0.118654
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1982.016389
+  -- -- Kinetic                            1368.631425
+  -- -- Electron-nuclear attraction       -3333.208756
+  -- -- pVp-related                         -17.627849
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    624.835293
+  -- -- Coulomb                             628.372742
+  -- -- HF Exchange                          -6.166795
+  -- -- pVp-related Coulomb                   2.778902
+  -- -- pVp-related Exchange                 -0.149556
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.539744
+  -- -<V>/<T>                                 1.974095
+  SCF energy (A.U.) = -1347.986854
+ 
+ 
+  ARVRA SCF iter   2
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.824E-01 Eh
+  -- RMS(FP-PF)              0.458E-02 Eh
+  damping / DIIS
+  -- Fock damped  0.700
+  -- no DIIS acceleration
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.129E+00
+  -- RMSDP                   0.303E-02
+  -- <S**2>                  8.76184
+  -- total alpha electron   18.99958
+  -- total beta electron    14.00042
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.557375 <Sz> =  0.500
+  -- LUMO  34   -0.480344 <Sz> = -0.500
+  -- gap     0.077031
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1990.303694
+  -- -- Kinetic                            1372.636364
+  -- -- Electron-nuclear attraction       -3345.487256
+  -- -- pVp-related                         -17.641625
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    625.976238
+  -- -- Coulomb                             629.510976
+  -- -- HF Exchange                          -6.162648
+  -- -- pVp-related Coulomb                   2.779300
+  -- -- pVp-related Exchange                 -0.151390
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.199062
+  -- -<V>/<T>                                 1.976200
+  SCF energy (A.U.) = -1354.792532; delta E = -0.681E+01
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter   3
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.112E+00 Eh
+  -- RMS(FP-PF)              0.521E-02 Eh
+  damping / DIIS
+  -- Fock damped  0.700
+  -- no DIIS acceleration
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.168E+00
+  -- RMSDP                   0.410E-02
+  -- <S**2>                  8.75883
+  -- total alpha electron   18.99954
+  -- total beta electron    14.00046
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.554893 <Sz> =  0.499
+  -- LUMO  34   -0.427497 <Sz> = -0.500
+  -- gap     0.127396
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1980.716643
+  -- -- Kinetic                            1368.714996
+  -- -- Electron-nuclear attraction       -3331.990864
+  -- -- pVp-related                         -17.629575
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    625.332181
+  -- -- Coulomb                             628.867234
+  -- -- HF Exchange                          -6.161807
+  -- -- pVp-related Coulomb                   2.778132
+  -- -- pVp-related Exchange                 -0.151377
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.468474
+  -- -<V>/<T>                                 1.972668
+  SCF energy (A.U.) = -1346.118950; delta E =  0.867E+01
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter   4
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.146E+00 Eh
+  -- RMS(FP-PF)              0.693E-02 Eh
+  damping / DIIS
+  -- Fock damped  0.700
+  -- Fock-DIIS subspace filling  4/ 5
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.219E+00
+  -- RMSDP                   0.536E-02
+  -- <S**2>                  8.76247
+  -- total alpha electron   18.99955
+  -- total beta electron    14.00045
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.556690 <Sz> =  0.500
+  -- LUMO  34   -0.500288 <Sz> = -0.500
+  -- gap     0.056403
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1993.730876
+  -- -- Kinetic                            1374.362965
+  -- -- Electron-nuclear attraction       -3350.634624
+  -- -- pVp-related                         -17.648058
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    627.027284
+  -- -- Coulomb                             630.559524
+  -- -- HF Exchange                          -6.163355
+  -- -- pVp-related Coulomb                   2.782545
+  -- -- pVp-related Exchange                 -0.151430
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.221688
+  -- -<V>/<T>                                 1.976717
+  SCF energy (A.U.) = -1357.191295; delta E = -0.111E+02
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter   5
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.196E+00 Eh
+  -- RMS(FP-PF)              0.928E-02 Eh
+  damping / DIIS
+  -- Fock damped  0.700
+  -- Fock-DIIS subspace filling  5/ 5
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.277E+00
+  -- RMSDP                   0.681E-02
+  -- <S**2>                  8.75781
+  -- total alpha electron   18.99951
+  -- total beta electron    14.00049
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.545510 <Sz> =  0.500
+  -- LUMO  34   -0.405048 <Sz> = -0.500
+  -- gap     0.140462
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1977.228919
+  -- -- Kinetic                            1367.350720
+  -- -- Electron-nuclear attraction       -3327.142990
+  -- -- pVp-related                         -17.625442
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    625.212288
+  -- -- Coulomb                             628.738535
+  -- -- HF Exchange                          -6.153321
+  -- -- pVp-related Coulomb                   2.778447
+  -- -- pVp-related Exchange                 -0.151373
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.584110
+  -- -<V>/<T>                                 1.971263
+  SCF energy (A.U.) = -1342.866755; delta E =  0.143E+02
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter   6
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.223E+00 Eh
+  -- RMS(FP-PF)              0.111E-01 Eh
+  damping / DIIS
+  -- Fock damped  0.700
+  -- Fock-DIIS subspace filling  5/ 5
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.337E+00
+  -- RMSDP                   0.850E-02
+  -- <S**2>                  8.76180
+  -- total alpha electron   18.99920
+  -- total beta electron    14.00080
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.550160 <Sz> =  0.500
+  -- LUMO  34   -0.524212 <Sz> = -0.500
+  -- gap     0.025948
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1997.805121
+  -- -- Kinetic                            1376.241906
+  -- -- Electron-nuclear attraction       -3356.581307
+  -- -- pVp-related                         -17.654575
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    627.159625
+  -- -- Coulomb                             630.678239
+  -- -- HF Exchange                          -6.150568
+  -- -- pVp-related Coulomb                   2.783385
+  -- -- pVp-related Exchange                 -0.151431
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.143410
+  -- -<V>/<T>                                 1.978186
+  SCF energy (A.U.) = -1361.054921; delta E = -0.182E+02
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter   7
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.316E+00 Eh
+  -- RMS(FP-PF)              0.145E-01 Eh
+  damping / DIIS
+  -- Fock damped  0.700
+  -- Fock-DIIS subspace filling  5/ 5
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.392E+00
+  -- RMSDP                   0.998E-02
+  -- <S**2>                  8.75649
+  -- total alpha electron   18.99948
+  -- total beta electron    14.00052
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.527933 <Sz> =  0.500
+  -- LUMO  34   -0.384231 <Sz> = -0.500
+  -- gap     0.143702
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1973.383281
+  -- -- Kinetic                            1365.752971
+  -- -- Electron-nuclear attraction       -3321.705246
+  -- -- pVp-related                         -17.619786
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    625.138619
+  -- -- Coulomb                             628.647530
+  -- -- HF Exchange                          -6.136644
+  -- -- pVp-related Coulomb                   2.779106
+  -- -- pVp-related Exchange                 -0.151372
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.708375
+  -- -<V>/<T>                                 1.969733
+  SCF energy (A.U.) = -1339.219052; delta E =  0.218E+02
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter   8
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.276E+00 Eh
+  -- RMS(FP-PF)              0.154E-01 Eh
+  damping / DIIS
+  -- Fock damped  0.700
+  -- Fock-DIIS subspace filling  5/ 5
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.673E+00
+  -- RMSDP                   0.177E-01
+  -- <S**2>                  0.84139
+  -- total alpha electron   17.00295
+  -- total beta electron    15.99705
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.546692 <Sz> = -0.498
+  -- LUMO  34   -0.537413 <Sz> =  0.499
+  -- gap     0.009279
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -2024.520313
+  -- -- Kinetic                            1386.191108
+  -- -- Electron-nuclear attraction       -3393.223780
+  -- -- pVp-related                         -17.676513
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    637.855845
+  -- -- Coulomb                             641.272644
+  -- -- HF Exchange                          -6.076912
+  -- -- pVp-related Coulomb                   2.811897
+  -- -- pVp-related Exchange                 -0.151784
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.056986
+  -- -<V>/<T>                                 1.982664
+  SCF energy (A.U.) = -1376.987469; delta E = -0.378E+02
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter   9
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.953E+00 Eh
+  -- RMS(FP-PF)              0.446E-01 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.586E-03
+  -- subsp coeff 1       0.103E+01
+  -- subsp coeff 2       0.800E+00
+  -- subsp coeff 3      -0.452E+00
+  -- subsp coeff 4      -0.380E+00
+  -- subsp coeff 5      -0.160E-03
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.673E+00
+  -- RMSDP                   0.136E-01
+  -- <S**2>                  8.76175
+  -- total alpha electron   18.99936
+  -- total beta electron    14.00064
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.552889 <Sz> =  0.500
+  -- LUMO  34   -0.519741 <Sz> = -0.500
+  -- gap     0.033148
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1997.112785
+  -- -- Kinetic                            1375.947809
+  -- -- Electron-nuclear attraction       -3355.595601
+  -- -- pVp-related                         -17.653847
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    652.750384
+  -- -- Coulomb                             656.218018
+  -- -- HF Exchange                          -6.165195
+  -- -- pVp-related Coulomb                   2.849807
+  -- -- pVp-related Exchange                 -0.152246
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -59.548242
+  -- -<V>/<T>                                 1.960363
+  SCF energy (A.U.) = -1336.176658; delta E =  0.408E+02
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter  10
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.296E+00 Eh
+  -- RMS(FP-PF)              0.136E-01 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.164E-02
+  -- subsp coeff 1       0.101E+01
+  -- subsp coeff 2      -0.339E+01
+  -- subsp coeff 3      -0.495E+00
+  -- subsp coeff 4       0.525E-03
+  -- subsp coeff 5       0.387E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.462E-01
+  -- RMSDP                   0.139E-02
+  -- <S**2>                  8.76142
+  -- total alpha electron   18.99954
+  -- total beta electron    14.00046
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.556581 <Sz> =  0.500
+  -- LUMO  34   -0.501869 <Sz> = -0.500
+  -- gap     0.054712
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1994.107622
+  -- -- Kinetic                            1374.585160
+  -- -- Electron-nuclear attraction       -3351.232254
+  -- -- pVp-related                         -17.649372
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    636.062302
+  -- -- Coulomb                             639.605219
+  -- -- HF Exchange                          -6.198888
+  -- -- pVp-related Coulomb                   2.807700
+  -- -- pVp-related Exchange                 -0.151729
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.687073
+  -- -<V>/<T>                                 1.970616
+  SCF energy (A.U.) = -1348.998407; delta E = -0.128E+02
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter  11
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.209E+00 Eh
+  -- RMS(FP-PF)              0.979E-02 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.617E-02
+  -- subsp coeff 1       0.253E+01
+  -- subsp coeff 2       0.173E+00
+  -- subsp coeff 3      -0.528E-02
+  -- subsp coeff 4      -0.452E+01
+  -- subsp coeff 5       0.283E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.283E-01
+  -- RMSDP                   0.833E-03
+  -- <S**2>                  8.76111
+  -- total alpha electron   18.99957
+  -- total beta electron    14.00043
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.558373 <Sz> =  0.500
+  -- LUMO  34   -0.491170 <Sz> = -0.500
+  -- gap     0.067203
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1992.286998
+  -- -- Kinetic                            1373.801526
+  -- -- Electron-nuclear attraction       -3348.630411
+  -- -- pVp-related                         -17.646952
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    633.452556
+  -- -- Coulomb                             636.994618
+  -- -- HF Exchange                          -6.190936
+  -- -- pVp-related Coulomb                   2.800515
+  -- -- pVp-related Exchange                 -0.151641
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.594716
+  -- -<V>/<T>                                 1.971673
+  SCF energy (A.U.) = -1349.695172; delta E = -0.697E+00
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter  12
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.155E+00 Eh
+  -- RMS(FP-PF)              0.744E-02 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.127E-02
+  -- subsp coeff 1       0.968E-01
+  -- subsp coeff 2      -0.236E-02
+  -- subsp coeff 3       0.102E+01
+  -- subsp coeff 4      -0.486E+01
+  -- subsp coeff 5       0.474E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.236E-01
+  -- RMSDP                   0.636E-03
+  -- <S**2>                  8.76111
+  -- total alpha electron   18.99957
+  -- total beta electron    14.00043
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.558274 <Sz> =  0.499
+  -- LUMO  34   -0.481514 <Sz> = -0.500
+  -- gap     0.076760
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1990.713351
+  -- -- Kinetic                            1373.082090
+  -- -- Electron-nuclear attraction       -3346.339646
+  -- -- pVp-related                         -17.644629
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    631.639641
+  -- -- Coulomb                             635.181131
+  -- -- HF Exchange                          -6.185452
+  -- -- pVp-related Coulomb                   2.795541
+  -- -- pVp-related Exchange                 -0.151579
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.542298
+  -- -<V>/<T>                                 1.972316
+  SCF energy (A.U.) = -1349.882023; delta E = -0.187E+00
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter  13
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.116E+00 Eh
+  -- RMS(FP-PF)              0.551E-02 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.892E-03
+  -- subsp coeff 1       0.198E-02
+  -- subsp coeff 2       0.151E+01
+  -- subsp coeff 3      -0.423E+01
+  -- subsp coeff 4       0.209E+00
+  -- subsp coeff 5       0.351E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.267E-01
+  -- RMSDP                   0.719E-03
+  -- <S**2>                  8.76101
+  -- total alpha electron   18.99957
+  -- total beta electron    14.00043
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.559688 <Sz> =  0.499
+  -- LUMO  34   -0.473404 <Sz> = -0.500
+  -- gap     0.086284
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1989.125888
+  -- -- Kinetic                            1372.432411
+  -- -- Electron-nuclear attraction       -3344.104542
+  -- -- pVp-related                         -17.642588
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    629.967865
+  -- -- Coulomb                             633.509053
+  -- -- HF Exchange                          -6.180609
+  -- -- pVp-related Coulomb                   2.790943
+  -- -- pVp-related Exchange                 -0.151521
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.493313
+  -- -<V>/<T>                                 1.972801
+  SCF energy (A.U.) = -1349.917350; delta E = -0.353E-01
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter  14
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.728E-01 Eh
+  -- RMS(FP-PF)              0.342E-02 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.169E-03
+  -- subsp coeff 1       0.113E+00
+  -- subsp coeff 2       0.808E+00
+  -- subsp coeff 3      -0.218E+01
+  -- subsp coeff 4      -0.447E+00
+  -- subsp coeff 5       0.271E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.155E-01
+  -- RMSDP                   0.377E-03
+  -- <S**2>                  8.76094
+  -- total alpha electron   18.99957
+  -- total beta electron    14.00043
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.559609 <Sz> =  0.499
+  -- LUMO  34   -0.468278 <Sz> = -0.500
+  -- gap     0.091331
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1988.207866
+  -- -- Kinetic                            1372.032140
+  -- -- Electron-nuclear attraction       -3342.787506
+  -- -- pVp-related                         -17.641329
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    628.655485
+  -- -- Coulomb                             632.196905
+  -- -- HF Exchange                          -6.177242
+  -- -- pVp-related Coulomb                   2.787299
+  -- -- pVp-related Exchange                 -0.151476
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.451835
+  -- -<V>/<T>                                 1.973340
+  SCF energy (A.U.) = -1350.270231; delta E = -0.353E+00
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter  15
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.491E-01 Eh
+  -- RMS(FP-PF)              0.228E-02 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.247E-04
+  -- subsp coeff 1       0.429E+00
+  -- subsp coeff 2      -0.510E+00
+  -- subsp coeff 3      -0.444E+00
+  -- subsp coeff 4      -0.125E+01
+  -- subsp coeff 5       0.278E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.104E-01
+  -- RMSDP                   0.248E-03
+  -- <S**2>                  8.76079
+  -- total alpha electron   18.99957
+  -- total beta electron    14.00043
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.559692 <Sz> =  0.499
+  -- LUMO  34   -0.465192 <Sz> = -0.500
+  -- gap     0.094500
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1987.620801
+  -- -- Kinetic                            1371.783080
+  -- -- Electron-nuclear attraction       -3341.952169
+  -- -- pVp-related                         -17.640538
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    627.870810
+  -- -- Coulomb                             631.412224
+  -- -- HF Exchange                          -6.175088
+  -- -- pVp-related Coulomb                   2.785122
+  -- -- pVp-related Exchange                 -0.151449
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.425192
+  -- -<V>/<T>                                 1.973640
+  SCF energy (A.U.) = -1350.441197; delta E = -0.171E+00
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter  16
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.333E-01 Eh
+  -- RMS(FP-PF)              0.154E-02 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.249E-05
+  -- subsp coeff 1       0.771E-01
+  -- subsp coeff 2       0.139E+00
+  -- subsp coeff 3      -0.396E+00
+  -- subsp coeff 4      -0.244E+01
+  -- subsp coeff 5       0.362E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.697E-02
+  -- RMSDP                   0.160E-03
+  -- <S**2>                  8.76061
+  -- total alpha electron   18.99957
+  -- total beta electron    14.00043
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.559725 <Sz> =  0.499
+  -- LUMO  34   -0.463231 <Sz> = -0.500
+  -- gap     0.096494
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1987.242814
+  -- -- Kinetic                            1371.621385
+  -- -- Electron-nuclear attraction       -3341.413003
+  -- -- pVp-related                         -17.640021
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    627.369664
+  -- -- Coulomb                             630.911119
+  -- -- HF Exchange                          -6.173750
+  -- -- pVp-related Coulomb                   2.783727
+  -- -- pVp-related Exchange                 -0.151432
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.408983
+  -- -<V>/<T>                                 1.973832
+  SCF energy (A.U.) = -1350.548148; delta E = -0.107E+00
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter  17
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.232E-01 Eh
+  -- RMS(FP-PF)              0.107E-02 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.288E-06
+  -- subsp coeff 1       0.336E-01
+  -- subsp coeff 2       0.153E+00
+  -- subsp coeff 3       0.206E+00
+  -- subsp coeff 4      -0.386E+01
+  -- subsp coeff 5       0.447E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.493E-02
+  -- RMSDP                   0.111E-03
+  -- <S**2>                  8.76044
+  -- total alpha electron   18.99957
+  -- total beta electron    14.00043
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.559737 <Sz> =  0.499
+  -- LUMO  34   -0.461895 <Sz> = -0.500
+  -- gap     0.097841
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1986.982582
+  -- -- Kinetic                            1371.509686
+  -- -- Electron-nuclear attraction       -3341.041430
+  -- -- pVp-related                         -17.639664
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    627.038914
+  -- -- Coulomb                             630.580381
+  -- -- HF Exchange                          -6.172852
+  -- -- pVp-related Coulomb                   2.782806
+  -- -- pVp-related Exchange                 -0.151420
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.398433
+  -- -<V>/<T>                                 1.973955
+  SCF energy (A.U.) = -1350.608116; delta E = -0.600E-01
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter  18
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.162E-01 Eh
+  -- RMS(FP-PF)              0.745E-03 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.148E-06
+  -- subsp coeff 1       0.138E+00
+  -- subsp coeff 2       0.191E+00
+  -- subsp coeff 3      -0.167E+01
+  -- subsp coeff 4      -0.247E+00
+  -- subsp coeff 5       0.259E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.346E-02
+  -- RMSDP                   0.774E-04
+  -- <S**2>                  8.76031
+  -- total alpha electron   18.99957
+  -- total beta electron    14.00043
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.559747 <Sz> =  0.499
+  -- LUMO  34   -0.460980 <Sz> = -0.500
+  -- gap     0.098767
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1986.802181
+  -- -- Kinetic                            1371.432427
+  -- -- Electron-nuclear attraction       -3340.784016
+  -- -- pVp-related                         -17.639416
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    626.810890
+  -- -- Coulomb                             630.352364
+  -- -- HF Exchange                          -6.172231
+  -- -- pVp-related Coulomb                   2.782170
+  -- -- pVp-related Exchange                 -0.151412
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.391124
+  -- -<V>/<T>                                 1.974039
+  SCF energy (A.U.) = -1350.648429; delta E = -0.403E-01
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter  19
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.113E-01 Eh
+  -- RMS(FP-PF)              0.521E-03 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.462E-07
+  -- subsp coeff 1      -0.765E-01
+  -- subsp coeff 2       0.397E+00
+  -- subsp coeff 3       0.965E+00
+  -- subsp coeff 4      -0.588E+01
+  -- subsp coeff 5       0.559E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.240E-02
+  -- RMSDP                   0.537E-04
+  -- <S**2>                  8.76022
+  -- total alpha electron   18.99957
+  -- total beta electron    14.00043
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.559748 <Sz> =  0.499
+  -- LUMO  34   -0.460340 <Sz> = -0.500
+  -- gap     0.099408
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1986.676681
+  -- -- Kinetic                            1371.378567
+  -- -- Electron-nuclear attraction       -3340.604829
+  -- -- pVp-related                         -17.639242
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    626.652762
+  -- -- Coulomb                             630.194243
+  -- -- HF Exchange                          -6.171803
+  -- -- pVp-related Coulomb                   2.781729
+  -- -- pVp-related Exchange                 -0.151407
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.386089
+  -- -<V>/<T>                                 1.974097
+  SCF energy (A.U.) = -1350.676022; delta E = -0.276E-01
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter  20
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.793E-02 Eh
+  -- RMS(FP-PF)              0.365E-03 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.124E-07
+  -- subsp coeff 1      -0.550E+00
+  -- subsp coeff 2       0.255E+01
+  -- subsp coeff 3      -0.180E+01
+  -- subsp coeff 4      -0.529E+01
+  -- subsp coeff 5       0.610E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.167E-02
+  -- RMSDP                   0.377E-04
+  -- <S**2>                  8.76017
+  -- total alpha electron   18.99957
+  -- total beta electron    14.00043
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.559746 <Sz> =  0.499
+  -- LUMO  34   -0.459885 <Sz> = -0.500
+  -- gap     0.099861
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1986.588352
+  -- -- Kinetic                            1371.340896
+  -- -- Electron-nuclear attraction       -3340.478949
+  -- -- pVp-related                         -17.639122
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    626.542321
+  -- -- Coulomb                             630.083809
+  -- -- HF Exchange                          -6.171506
+  -- -- pVp-related Coulomb                   2.781421
+  -- -- pVp-related Exchange                 -0.151403
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.382582
+  -- -<V>/<T>                                 1.974137
+  SCF energy (A.U.) = -1350.694627; delta E = -0.186E-01
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter  21
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.554E-02 Eh
+  -- RMS(FP-PF)              0.255E-03 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.282E-08
+  -- subsp coeff 1       0.420E-01
+  -- subsp coeff 2       0.683E+00
+  -- subsp coeff 3      -0.160E+01
+  -- subsp coeff 4      -0.180E+01
+  -- subsp coeff 5       0.367E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.115E-02
+  -- RMSDP                   0.260E-04
+  -- <S**2>                  8.76013
+  -- total alpha electron   18.99957
+  -- total beta electron    14.00043
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.559742 <Sz> =  0.499
+  -- LUMO  34   -0.459567 <Sz> = -0.500
+  -- gap     0.100175
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1986.527019
+  -- -- Kinetic                            1371.314665
+  -- -- Electron-nuclear attraction       -3340.391470
+  -- -- pVp-related                         -17.639037
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    626.465071
+  -- -- Coulomb                             630.006568
+  -- -- HF Exchange                          -6.171302
+  -- -- pVp-related Coulomb                   2.781205
+  -- -- pVp-related Exchange                 -0.151401
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.380143
+  -- -<V>/<T>                                 1.974166
+  SCF energy (A.U.) = -1350.708105; delta E = -0.135E-01
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter  22
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.388E-02 Eh
+  -- RMS(FP-PF)              0.178E-03 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.151E-09
+  -- subsp coeff 1       0.424E+00
+  -- subsp coeff 2      -0.596E+00
+  -- subsp coeff 3      -0.871E+00
+  -- subsp coeff 4      -0.686E+00
+  -- subsp coeff 5       0.273E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.803E-03
+  -- RMSDP                   0.182E-04
+  -- <S**2>                  8.76011
+  -- total alpha electron   18.99957
+  -- total beta electron    14.00043
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.559738 <Sz> =  0.499
+  -- LUMO  34   -0.459343 <Sz> = -0.500
+  -- gap     0.100394
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1986.483981
+  -- -- Kinetic                            1371.296287
+  -- -- Electron-nuclear attraction       -3340.330113
+  -- -- pVp-related                         -17.638978
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    626.411218
+  -- -- Coulomb                             629.952722
+  -- -- HF Exchange                          -6.171159
+  -- -- pVp-related Coulomb                   2.781055
+  -- -- pVp-related Exchange                 -0.151399
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.378447
+  -- -<V>/<T>                                 1.974185
+  SCF energy (A.U.) = -1350.717224; delta E = -0.912E-02
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter  23
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.271E-02 Eh
+  -- RMS(FP-PF)              0.125E-03 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.768E-10
+  -- subsp coeff 1       0.938E-01
+  -- subsp coeff 2       0.191E+00
+  -- subsp coeff 3      -0.576E-01
+  -- subsp coeff 4      -0.374E+01
+  -- subsp coeff 5       0.451E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.560E-03
+  -- RMSDP                   0.128E-04
+  -- <S**2>                  8.76009
+  -- total alpha electron   18.99957
+  -- total beta electron    14.00043
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.559734 <Sz> =  0.499
+  -- LUMO  34   -0.459186 <Sz> = -0.500
+  -- gap     0.100548
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1986.453865
+  -- -- Kinetic                            1371.283438
+  -- -- Electron-nuclear attraction       -3340.287189
+  -- -- pVp-related                         -17.638937
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    626.373485
+  -- -- Coulomb                             629.914993
+  -- -- HF Exchange                          -6.171060
+  -- -- pVp-related Coulomb                   2.780949
+  -- -- pVp-related Exchange                 -0.151397
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.377260
+  -- -<V>/<T>                                 1.974199
+  SCF energy (A.U.) = -1350.723655; delta E = -0.643E-02
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter  24
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.190E-02 Eh
+  -- RMS(FP-PF)              0.873E-04 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.776E-10
+  -- subsp coeff 1       0.282E+00
+  -- subsp coeff 2       0.332E-01
+  -- subsp coeff 3      -0.211E+01
+  -- subsp coeff 4       0.551E+00
+  -- subsp coeff 5       0.224E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.392E-03
+  -- RMSDP                   0.892E-05
+  -- <S**2>                  8.76008
+  -- total alpha electron   18.99957
+  -- total beta electron    14.00043
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.559732 <Sz> =  0.499
+  -- LUMO  34   -0.459076 <Sz> = -0.500
+  -- gap     0.100656
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1986.432797
+  -- -- Kinetic                            1371.274451
+  -- -- Electron-nuclear attraction       -3340.257163
+  -- -- pVp-related                         -17.638908
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    626.347089
+  -- -- Coulomb                             629.888601
+  -- -- HF Exchange                          -6.170991
+  -- -- pVp-related Coulomb                   2.780875
+  -- -- pVp-related Exchange                 -0.151397
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.376432
+  -- -<V>/<T>                                 1.974209
+  SCF energy (A.U.) = -1350.728154; delta E = -0.450E-02
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter  25
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.133E-02 Eh
+  -- RMS(FP-PF)              0.611E-04 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  3/ 5 used
+  -- predicted residual  0.337E-10
+  -- subsp coeff 1       0.226E+01
+  -- subsp coeff 2      -0.783E+01
+  -- subsp coeff 3       0.656E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.274E-03
+  -- RMSDP                   0.623E-05
+  -- <S**2>                  8.76007
+  -- total alpha electron   18.99957
+  -- total beta electron    14.00043
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.559730 <Sz> =  0.499
+  -- LUMO  34   -0.458999 <Sz> = -0.500
+  -- gap     0.100731
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1986.418073
+  -- -- Kinetic                            1371.268162
+  -- -- Electron-nuclear attraction       -3340.236170
+  -- -- pVp-related                         -17.638888
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    626.328633
+  -- -- Coulomb                             629.870148
+  -- -- HF Exchange                          -6.170943
+  -- -- pVp-related Coulomb                   2.780824
+  -- -- pVp-related Exchange                 -0.151396
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.375852
+  -- -<V>/<T>                                 1.974215
+  SCF energy (A.U.) = -1350.731307; delta E = -0.315E-02
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter  26
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.930E-03 Eh
+  -- RMS(FP-PF)              0.427E-04 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  4/ 5 used
+  -- predicted residual  0.129E-10
+  -- subsp coeff 1       0.190E+01
+  -- subsp coeff 2      -0.560E+01
+  -- subsp coeff 3       0.279E+01
+  -- subsp coeff 4       0.191E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.192E-03
+  -- RMSDP                   0.437E-05
+  -- <S**2>                  8.76006
+  -- total alpha electron   18.99957
+  -- total beta electron    14.00043
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.559729 <Sz> =  0.499
+  -- LUMO  34   -0.458946 <Sz> = -0.500
+  -- gap     0.100783
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1986.407768
+  -- -- Kinetic                            1371.263768
+  -- -- Electron-nuclear attraction       -3340.221485
+  -- -- pVp-related                         -17.638874
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    626.315727
+  -- -- Coulomb                             629.857244
+  -- -- HF Exchange                          -6.170909
+  -- -- pVp-related Coulomb                   2.780788
+  -- -- pVp-related Exchange                 -0.151395
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.375447
+  -- -<V>/<T>                                 1.974220
+  SCF energy (A.U.) = -1350.733501; delta E = -0.219E-02
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter  27
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.651E-03 Eh
+  -- RMS(FP-PF)              0.299E-04 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.112E-12
+  -- subsp coeff 1      -0.765E+00
+  -- subsp coeff 2       0.365E+01
+  -- subsp coeff 3      -0.375E+01
+  -- subsp coeff 4      -0.390E+01
+  -- subsp coeff 5       0.577E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.135E-03
+  -- RMSDP                   0.306E-05
+  -- <S**2>                  8.76006
+  -- total alpha electron   18.99957
+  -- total beta electron    14.00043
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.559728 <Sz> =  0.499
+  -- LUMO  34   -0.458908 <Sz> = -0.500
+  -- gap     0.100820
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1986.400561
+  -- -- Kinetic                            1371.260693
+  -- -- Electron-nuclear attraction       -3340.211213
+  -- -- pVp-related                         -17.638864
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    626.306699
+  -- -- Coulomb                             629.848217
+  -- -- HF Exchange                          -6.170885
+  -- -- pVp-related Coulomb                   2.780763
+  -- -- pVp-related Exchange                 -0.151395
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.375163
+  -- -<V>/<T>                                 1.974223
+  SCF energy (A.U.) = -1350.735040; delta E = -0.154E-02
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter  28
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.456E-03 Eh
+  -- RMS(FP-PF)              0.209E-04 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.265E-13
+  -- subsp coeff 1       0.426E+00
+  -- subsp coeff 2      -0.628E+00
+  -- subsp coeff 3      -0.906E+00
+  -- subsp coeff 4      -0.473E+00
+  -- subsp coeff 5       0.258E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.946E-04
+  -- RMSDP                   0.214E-05
+  -- <S**2>                  8.76006
+  -- total alpha electron   18.99957
+  -- total beta electron    14.00043
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.559728 <Sz> =  0.499
+  -- LUMO  34   -0.458882 <Sz> = -0.500
+  -- gap     0.100845
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1986.395516
+  -- -- Kinetic                            1371.258541
+  -- -- Electron-nuclear attraction       -3340.204023
+  -- -- pVp-related                         -17.638857
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    626.300382
+  -- -- Coulomb                             629.841901
+  -- -- HF Exchange                          -6.170869
+  -- -- pVp-related Coulomb                   2.780745
+  -- -- pVp-related Exchange                 -0.151395
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.374965
+  -- -<V>/<T>                                 1.974226
+  SCF energy (A.U.) = -1350.736113; delta E = -0.107E-02
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter  29
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.319E-03 Eh
+  -- RMS(FP-PF)              0.147E-04 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.700
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.331E-14
+  -- subsp coeff 1      -0.794E-02
+  -- subsp coeff 2       0.399E-02
+  -- subsp coeff 3       0.226E+01
+  -- subsp coeff 4      -0.779E+01
+  -- subsp coeff 5       0.653E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.662E-04
+  -- RMSDP                   0.150E-05
+  -- <S**2>                  8.76005
+  -- total alpha electron   18.99957
+  -- total beta electron    14.00043
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.559727 <Sz> =  0.499
+  -- LUMO  34   -0.458864 <Sz> = -0.500
+  -- gap     0.100863
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1986.391985
+  -- -- Kinetic                            1371.257034
+  -- -- Electron-nuclear attraction       -3340.198990
+  -- -- pVp-related                         -17.638852
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    626.295961
+  -- -- Coulomb                             629.837480
+  -- -- HF Exchange                          -6.170857
+  -- -- pVp-related Coulomb                   2.780733
+  -- -- pVp-related Exchange                 -0.151395
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.374826
+  -- -<V>/<T>                                 1.974227
+  SCF energy (A.U.) = -1350.736864; delta E = -0.751E-03
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter  30
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.223E-03 Eh
+  -- RMS(FP-PF)              0.103E-04 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.656
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.174E-15
+  -- subsp coeff 1      -0.702E-02
+  -- subsp coeff 2       0.109E+01
+  -- subsp coeff 3      -0.255E+01
+  -- subsp coeff 4      -0.965E+00
+  -- subsp coeff 5       0.343E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.531E-04
+  -- RMSDP                   0.120E-05
+  -- <S**2>                  8.76005
+  -- total alpha electron   18.99957
+  -- total beta electron    14.00043
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.559727 <Sz> =  0.499
+  -- LUMO  34   -0.458849 <Sz> = -0.500
+  -- gap     0.100878
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1986.389154
+  -- -- Kinetic                            1371.255827
+  -- -- Electron-nuclear attraction       -3340.194956
+  -- -- pVp-related                         -17.638848
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    626.292682
+  -- -- Coulomb                             629.834202
+  -- -- HF Exchange                          -6.170848
+  -- -- pVp-related Coulomb                   2.780723
+  -- -- pVp-related Exchange                 -0.151395
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.374729
+  -- -<V>/<T>                                 1.974229
+  SCF energy (A.U.) = -1350.737216; delta E = -0.351E-03
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter  31
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.147E-03 Eh
+  -- RMS(FP-PF)              0.673E-05 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.606
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.182E-15
+  -- subsp coeff 1       0.790E+00
+  -- subsp coeff 2      -0.183E+01
+  -- subsp coeff 3      -0.395E+00
+  -- subsp coeff 4       0.115E+01
+  -- subsp coeff 5       0.129E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.399E-04
+  -- RMSDP                   0.904E-06
+  -- <S**2>                  8.76005
+  -- total alpha electron   18.99957
+  -- total beta electron    14.00043
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.559727 <Sz> =  0.499
+  -- LUMO  34   -0.458838 <Sz> = -0.500
+  -- gap     0.100888
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1986.387026
+  -- -- Kinetic                            1371.254919
+  -- -- Electron-nuclear attraction       -3340.191922
+  -- -- pVp-related                         -17.638845
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    626.290126
+  -- -- Coulomb                             629.831646
+  -- -- HF Exchange                          -6.170842
+  -- -- pVp-related Coulomb                   2.780716
+  -- -- pVp-related Exchange                 -0.151395
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.374651
+  -- -<V>/<T>                                 1.974229
+  SCF energy (A.U.) = -1350.737566; delta E = -0.350E-03
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter  32
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.889E-04 Eh
+  -- RMS(FP-PF)              0.408E-05 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.556
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.728E-16
+  -- subsp coeff 1      -0.966E-02
+  -- subsp coeff 2       0.486E+00
+  -- subsp coeff 3      -0.578E+00
+  -- subsp coeff 4      -0.207E+01
+  -- subsp coeff 5       0.317E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.273E-04
+  -- RMSDP                   0.618E-06
+  -- <S**2>                  8.76005
+  -- total alpha electron   18.99957
+  -- total beta electron    14.00043
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.559727 <Sz> =  0.499
+  -- LUMO  34   -0.458831 <Sz> = -0.500
+  -- gap     0.100896
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1986.385571
+  -- -- Kinetic                            1371.254298
+  -- -- Electron-nuclear attraction       -3340.189848
+  -- -- pVp-related                         -17.638843
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    626.288278
+  -- -- Coulomb                             629.829799
+  -- -- HF Exchange                          -6.170837
+  -- -- pVp-related Coulomb                   2.780711
+  -- -- pVp-related Exchange                 -0.151395
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.374593
+  -- -<V>/<T>                                 1.974230
+  SCF energy (A.U.) = -1350.737900; delta E = -0.334E-03
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter  33
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.495E-04 Eh
+  -- RMS(FP-PF)              0.227E-05 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.533
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.246E-16
+  -- subsp coeff 1       0.492E-01
+  -- subsp coeff 2       0.424E+00
+  -- subsp coeff 3      -0.151E+01
+  -- subsp coeff 4       0.269E+00
+  -- subsp coeff 5       0.177E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.160E-04
+  -- RMSDP                   0.362E-06
+  -- <S**2>                  8.76005
+  -- total alpha electron   18.99957
+  -- total beta electron    14.00043
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.559727 <Sz> =  0.499
+  -- LUMO  34   -0.458826 <Sz> = -0.500
+  -- gap     0.100900
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1986.384719
+  -- -- Kinetic                            1371.253934
+  -- -- Electron-nuclear attraction       -3340.188634
+  -- -- pVp-related                         -17.638842
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    626.287089
+  -- -- Coulomb                             629.828609
+  -- -- HF Exchange                          -6.170834
+  -- -- pVp-related Coulomb                   2.780708
+  -- -- pVp-related Exchange                 -0.151394
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.374553
+  -- -<V>/<T>                                 1.974231
+  SCF energy (A.U.) = -1350.738197; delta E = -0.298E-03
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter  34
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.264E-04 Eh
+  -- RMS(FP-PF)              0.121E-05 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.516
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.297E-17
+  -- subsp coeff 1      -0.161E+00
+  -- subsp coeff 2       0.776E+00
+  -- subsp coeff 3      -0.938E+00
+  -- subsp coeff 4      -0.127E+01
+  -- subsp coeff 5       0.260E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.884E-05
+  -- RMSDP                   0.200E-06
+  -- <S**2>                  8.76005
+  -- total alpha electron   18.99957
+  -- total beta electron    14.00043
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.559727 <Sz> =  0.499
+  -- LUMO  34   -0.458824 <Sz> = -0.500
+  -- gap     0.100903
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1986.384247
+  -- -- Kinetic                            1371.253733
+  -- -- Electron-nuclear attraction       -3340.187962
+  -- -- pVp-related                         -17.638841
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    626.286406
+  -- -- Coulomb                             629.827927
+  -- -- HF Exchange                          -6.170832
+  -- -- pVp-related Coulomb                   2.780706
+  -- -- pVp-related Exchange                 -0.151394
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.374529
+  -- -<V>/<T>                                 1.974231
+  SCF energy (A.U.) = -1350.738385; delta E = -0.188E-03
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter  35
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.136E-04 Eh
+  -- RMS(FP-PF)              0.625E-06 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.466
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.653E-18
+  -- subsp coeff 1       0.442E-01
+  -- subsp coeff 2      -0.603E-01
+  -- subsp coeff 3      -0.522E-01
+  -- subsp coeff 4      -0.102E+01
+  -- subsp coeff 5       0.209E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.503E-05
+  -- RMSDP                   0.114E-06
+  -- <S**2>                  8.76005
+  -- total alpha electron   18.99957
+  -- total beta electron    14.00043
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.559727 <Sz> =  0.499
+  -- LUMO  34   -0.458823 <Sz> = -0.500
+  -- gap     0.100904
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1986.383979
+  -- -- Kinetic                            1371.253619
+  -- -- Electron-nuclear attraction       -3340.187580
+  -- -- pVp-related                         -17.638841
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    626.286025
+  -- -- Coulomb                             629.827545
+  -- -- HF Exchange                          -6.170831
+  -- -- pVp-related Coulomb                   2.780705
+  -- -- pVp-related Exchange                 -0.151394
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.374516
+  -- -<V>/<T>                                 1.974231
+  SCF energy (A.U.) = -1350.738485; delta E = -0.100E-03
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter  36
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.633E-05 Eh
+  -- RMS(FP-PF)              0.291E-06 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.416
+  -- Fock-DIIS subspace  4/ 5 used
+  -- predicted residual  0.120E-18
+  -- subsp coeff 1       0.128E+00
+  -- subsp coeff 2      -0.492E+00
+  -- subsp coeff 3      -0.273E+00
+  -- subsp coeff 4       0.164E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.256E-05
+  -- RMSDP                   0.580E-07
+  -- <S**2>                  8.76005
+  -- total alpha electron   18.99957
+  -- total beta electron    14.00043
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.559727 <Sz> =  0.499
+  -- LUMO  34   -0.458822 <Sz> = -0.500
+  -- gap     0.100905
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1986.383842
+  -- -- Kinetic                            1371.253561
+  -- -- Electron-nuclear attraction       -3340.187385
+  -- -- pVp-related                         -17.638841
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    626.285816
+  -- -- Coulomb                             629.827337
+  -- -- HF Exchange                          -6.170830
+  -- -- pVp-related Coulomb                   2.780704
+  -- -- pVp-related Exchange                 -0.151394
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.374509
+  -- -<V>/<T>                                 1.974231
+  SCF energy (A.U.) = -1350.738550; delta E = -0.648E-04
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter  37
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.263E-05 Eh
+  -- RMS(FP-PF)              0.121E-06 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.366
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.200E-19
+  -- subsp coeff 1       0.915E-01
+  -- subsp coeff 2      -0.302E+00
+  -- subsp coeff 3      -0.163E+00
+  -- subsp coeff 4       0.553E+00
+  -- subsp coeff 5       0.821E+00
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.116E-05
+  -- RMSDP                   0.262E-07
+  -- <S**2>                  8.76005
+  -- total alpha electron   18.99957
+  -- total beta electron    14.00043
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.559727 <Sz> =  0.499
+  -- LUMO  34   -0.458822 <Sz> = -0.500
+  -- gap     0.100905
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1986.383781
+  -- -- Kinetic                            1371.253534
+  -- -- Electron-nuclear attraction       -3340.187297
+  -- -- pVp-related                         -17.638841
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    626.285714
+  -- -- Coulomb                             629.827234
+  -- -- HF Exchange                          -6.170830
+  -- -- pVp-related Coulomb                   2.780704
+  -- -- pVp-related Exchange                 -0.151394
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.374505
+  -- -<V>/<T>                                 1.974231
+  SCF energy (A.U.) = -1350.738587; delta E = -0.369E-04
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter  38
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.963E-06 Eh
+  -- RMS(FP-PF)              0.443E-07 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.316
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.515E-20
+  -- subsp coeff 1       0.167E-01
+  -- subsp coeff 2       0.305E-01
+  -- subsp coeff 3      -0.144E+00
+  -- subsp coeff 4      -0.598E+00
+  -- subsp coeff 5       0.170E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.456E-06
+  -- RMSDP                   0.103E-07
+  -- <S**2>                  8.76005
+  -- total alpha electron   18.99957
+  -- total beta electron    14.00043
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.559727 <Sz> =  0.499
+  -- LUMO  34   -0.458821 <Sz> = -0.500
+  -- gap     0.100905
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1986.383756
+  -- -- Kinetic                            1371.253524
+  -- -- Electron-nuclear attraction       -3340.187262
+  -- -- pVp-related                         -17.638841
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    626.285669
+  -- -- Coulomb                             629.827190
+  -- -- HF Exchange                          -6.170830
+  -- -- pVp-related Coulomb                   2.780704
+  -- -- pVp-related Exchange                 -0.151394
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.374503
+  -- -<V>/<T>                                 1.974231
+  SCF energy (A.U.) = -1350.738605; delta E = -0.183E-04
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter  39
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.304E-06 Eh
+  -- RMS(FP-PF)              0.140E-07 Eh
+  damping / DIIS
+  -- Fock-DIIS damped  0.266
+  -- Fock-DIIS subspace  4/ 5 used
+  -- predicted residual  0.133E-20
+  -- subsp coeff 1       0.493E-01
+  -- subsp coeff 2       0.118E+00
+  -- subsp coeff 3      -0.133E+01
+  -- subsp coeff 4       0.216E+01
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.155E-06
+  -- RMSDP                   0.350E-08
+  -- <S**2>                  8.76005
+  -- total alpha electron   18.99957
+  -- total beta electron    14.00043
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  33   -0.559727 <Sz> =  0.499
+  -- LUMO  34   -0.458821 <Sz> = -0.500
+  -- gap     0.100905
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -1986.383748
+  -- -- Kinetic                            1371.253520
+  -- -- Electron-nuclear attraction       -3340.187250
+  -- -- pVp-related                         -17.638841
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                    626.285652
+  -- -- Coulomb                             629.827173
+  -- -- HF Exchange                          -6.170830
+  -- -- pVp-related Coulomb                   2.780704
+  -- -- pVp-related Exchange                 -0.151394
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -58.374503
+  -- -<V>/<T>                                 1.974231
+  SCF energy (A.U.) = -1350.738613; delta E = -0.789E-05
+  SCF convergence tolerance met, SCF done!
+  diagonalization of Fock matrix
+  complete!  110 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  SCF succeed!
+ 
+ 
+  =============================================================
+                     Molecular Information
+  =============================================================
+  Total electronic energy / Eh                  ...-1350.738613
+  Nuclear repulsive energy / Eh                 ...   67.733986
+  One-electron energy / Eh                      ...-1986.383748
+  -- Kinetic energy / Eh                        ... 1371.253520
+  -- Electron-nuclear attraction energy / Eh    ...-3340.187250
+  -- pVp-related energy / Eh                    ...  -17.638841
+  -- SRTP correction energy / Eh                ...    0.000000
+  Two-electron energy / Eh                      ...  626.285652
+  -- HF Coulomb energy / Eh                     ...  629.827173
+  -- HF Exchange energy / Eh                    ...   -6.170830
+  -- pVp-related Coulomb energy / Eh            ...    2.780704
+  -- pVp-related Exchange energy / Eh           ...   -0.151394
+  KS Exchange energy (x_func) / Eh              ...    0.000000
+  KS Correlation energy (c_func) / Eh           ...    0.000000
+  KS Exchange-Correlation energy (xc_func) / Eh ...  -58.374503
+  Virial ratio (-<V>/<T>)                       ...    1.974231
+  -- Note: relativistic calculation causes the
+  -- Virial ratio to deviate (usually below) 2.0
+  Total Alpha electron                          ...   18.999566
+  Total Beta electron                           ...   14.000434
+  <Sz*(Sz+1)> / hbar**2                         ...    8.747398
+  <S**2> / hbar**2                              ...    8.760050
+  -- Note: there is little theoretical justification
+  -- to calculate <S**2> in a DFT calculation.
+  =============================================================
+ 
+ 
+ 
+  =============================================================
+                  Time-Reversal Symmetry Space
+  =============================================================
+  singular vales (lambdas) of Kramers overlap matrix:
+       1.000000     1.000000     1.000000     1.000000     1.000000
+       1.000000     0.999999     0.999999     0.999999     0.999999
+       0.999999     0.999999     0.999997     0.999997     0.999980
+       0.999980     0.999978     0.999978     0.999962     0.999962
+       0.999749     0.999749     0.998623     0.998623     0.998609
+       0.998609     0.997052     0.997052     0.021786     0.021786
+       0.017968     0.017968     0.000000
+  HOMO+01:  N-sum(lambda) =  0.39546E+01lowest_lambda =  0.21526E-12
+  HOMO+02:  N-sum(lambda) =  0.29716E+01lowest_lambda =  0.59731E-02
+  HOMO+03:  N-sum(lambda) =  0.19948E+01lowest_lambda =  0.79786E-02
+  HOMO+04:  N-sum(lambda) =  0.10172E+01lowest_lambda =  0.79786E-02
+  HOMO+05:  N-sum(lambda) =  0.60843E-01lowest_lambda =  0.95776E+00
+  HOMO+06:  N-sum(lambda) =  0.58568E-01lowest_lambda =  0.95776E+00
+  HOMO+07:  N-sum(lambda) =  0.21367E-01lowest_lambda =  0.99470E+00
+  find time-reversal symmetry space succeed
+  =============================================================
+ 
+ 
+ 
+  =============================================================
+                   Rotation Group Integration
+  =============================================================
+  basical S_mult = 6, S_z = 5/2
+  |4^3/2|                                       ... 0.52246E-03
+  |6^5/2|  (basical configuration)              ... 0.99753E+00
+  |6^3/2|                                       ... 0.43569E-04
+  |8^7/2|                                       ... 0.13826E-03
+  |8^5/2|                                       ... 0.17627E-02
+  |8^3/2|                                       ... 0.57932E-05
+  =============================================================
+ 
+ 
+ 
+  =============================================================
+                 Canonical Orbital Information
+  =============================================================
+  HOMO-032   energy / Eh                       ...  -259.446009
+  #001       <S**2> / hbar**2                  ...     0.750000
+             <Sz> / hbar                       ...     0.500000
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #01 L=0     Fe #01    ( 0.126944, 0.936309)
+  HOMO-031   energy / Eh                       ...  -259.445205
+  #002       <S**2> / hbar**2                  ...     0.750000
+             <Sz> / hbar                       ...    -0.500000
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #01 L=0     Fe #01    ( 0.000000, 0.944873)
+  HOMO-030   energy / Eh                       ...   -30.917964
+  #003       <S**2> / hbar**2                  ...     0.750000
+             <Sz> / hbar                       ...     0.500000
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #01 L=0     Fe #01    ( 0.043713, 0.318279)
+             --   A #02 L=0     Fe #01    ( 0.016850, 0.122690)
+             --   A #03 L=0     Fe #01    (-0.095441,-0.694918)
+             --   A #04 L=0     Fe #01    (-0.062861,-0.457695)
+  HOMO-029   energy / Eh                       ...   -30.855626
+  #004       <S**2> / hbar**2                  ...     0.750000
+             <Sz> / hbar                       ...    -0.500000
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #01 L=0     Fe #01    (-0.000000, 0.321721)
+             --   B #02 L=0     Fe #01    (-0.000000, 0.124014)
+             --   B #03 L=0     Fe #01    ( 0.000000,-0.701696)
+             --   B #04 L=0     Fe #01    ( 0.000000,-0.456791)
+  HOMO-028   energy / Eh                       ...   -26.778416
+  #005       <S**2> / hbar**2                  ...     0.544646
+             <Sz> / hbar                       ...     0.211296
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #10 L=1     Fe #01    ( 0.079756, 0.575411)
+             --   A #11 L=1     Fe #01    ( 0.605995,-0.083995)
+             --   B #12 L=1     Fe #01    (-0.073953,-0.533543)
+  HOMO-027   energy / Eh                       ...   -26.764693
+  #006       <S**2> / hbar**2                  ...     0.511917
+             <Sz> / hbar                       ...    -0.109165
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #10 L=1     Fe #01    ( 0.000000, 0.547863)
+             --   B #11 L=1     Fe #01    (-0.558515, 0.000000)
+             --   A #12 L=1     Fe #01    ( 0.000000, 0.624978)
+  HOMO-026   energy / Eh                       ...   -26.316418
+  #007       <S**2> / hbar**2                  ...     0.706864
+             <Sz> / hbar                       ...     0.454823
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #10 L=1     Fe #01    (-0.003385,-0.604024)
+             --   A #11 L=1     Fe #01    ( 0.757695,-0.004246)
+             --   B #12 L=1     Fe #01    ( 0.001184, 0.211278)
+  HOMO-025   energy / Eh                       ...   -26.310952
+  #008       <S**2> / hbar**2                  ...     0.511441
+             <Sz> / hbar                       ...     0.106963
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #10 L=1     Fe #01    (-0.000000,-0.391706)
+             --   B #11 L=1     Fe #01    ( 0.484716,-0.000000)
+             --   A #12 L=1     Fe #01    ( 0.000000, 0.772271)
+  HOMO-024   energy / Eh                       ...   -26.288016
+  #009       <S**2> / hbar**2                  ...     0.527595
+             <Sz> / hbar                       ...    -0.166118
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #10 L=1     Fe #01    (-0.020841,-0.535764)
+             --   A #11 L=1     Fe #01    (-0.201722, 0.007847)
+             --   B #12 L=1     Fe #01    (-0.031518,-0.810250)
+  HOMO-023   energy / Eh                       ...   -26.264505
+  #010       <S**2> / hbar**2                  ...     0.747801
+             <Sz> / hbar                       ...    -0.497796
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #10 L=1     Fe #01    ( 0.000000,-0.734136)
+             --   B #11 L=1     Fe #01    (-0.667373,-0.000000)
+  HOMO-022   energy / Eh                       ...   -19.394871
+  #011       <S**2> / hbar**2                  ...     0.750000
+             <Sz> / hbar                       ...     0.500000
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #01 L=0      O #02    (-0.731882,-0.664330)
+  HOMO-021   energy / Eh                       ...   -19.363197
+  #012       <S**2> / hbar**2                  ...     0.750000
+             <Sz> / hbar                       ...    -0.500000
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #01 L=0      O #02    ( 0.000000,-0.988994)
+  HOMO-020   energy / Eh                       ...    -3.966505
+  #013       <S**2> / hbar**2                  ...     0.750000
+             <Sz> / hbar                       ...     0.500000
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #01 L=0     Fe #01    ( 0.001985, 0.122669)
+             --   A #03 L=0     Fe #01    (-0.005652,-0.349252)
+             --   A #04 L=0     Fe #01    (-0.003347,-0.206843)
+             --   A #05 L=0     Fe #01    (-0.002969,-0.183444)
+             --   A #06 L=0     Fe #01    ( 0.012755, 0.788136)
+             --   A #07 L=0     Fe #01    ( 0.006995, 0.432230)
+  HOMO-019   energy / Eh                       ...    -3.796938
+  #014       <S**2> / hbar**2                  ...     0.750000
+             <Sz> / hbar                       ...    -0.500000
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #01 L=0     Fe #01    (-0.000000,-0.122096)
+             --   B #03 L=0     Fe #01    ( 0.000000, 0.350004)
+             --   B #04 L=0     Fe #01    ( 0.000000, 0.204024)
+             --   B #05 L=0     Fe #01    ( 0.000000, 0.180788)
+             --   B #06 L=0     Fe #01    (-0.000000,-0.778579)
+             --   B #07 L=0     Fe #01    (-0.000000,-0.439190)
+  HOMO-018   energy / Eh                       ...    -2.720429
+  #015       <S**2> / hbar**2                  ...     0.733862
+             <Sz> / hbar                       ...     0.483592
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #10 L=1     Fe #01    (-0.002803,-0.159568)
+             --   A #11 L=1     Fe #01    (-0.368068, 0.006466)
+             --   A #13 L=1     Fe #01    ( 0.002774, 0.157916)
+             --   A #14 L=1     Fe #01    ( 0.350045,-0.006149)
+             --   A #16 L=1     Fe #01    ( 0.003926, 0.223498)
+             --   A #17 L=1     Fe #01    ( 0.528142,-0.009278)
+             --   A #20 L=1     Fe #01    ( 0.215533,-0.003786)
+  HOMO-017   energy / Eh                       ...    -2.713254
+  #016       <S**2> / hbar**2                  ...     0.725613
+             <Sz> / hbar                       ...     0.474987
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #12 L=1     Fe #01    ( 0.000000,-0.399042)
+             --   A #15 L=1     Fe #01    (-0.000000, 0.377143)
+             --   A #18 L=1     Fe #01    (-0.000000, 0.574255)
+             --   A #21 L=1     Fe #01    (-0.000000, 0.234559)
+  HOMO-016   energy / Eh                       ...    -2.658957
+  #017       <S**2> / hbar**2                  ...     0.744904
+             <Sz> / hbar                       ...     0.494878
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #10 L=1     Fe #01    ( 0.002909,-0.367218)
+             --   A #11 L=1     Fe #01    ( 0.162509, 0.001287)
+             --   A #13 L=1     Fe #01    (-0.002732, 0.344810)
+             --   A #14 L=1     Fe #01    (-0.146277,-0.001159)
+             --   A #16 L=1     Fe #01    (-0.004181, 0.527719)
+             --   A #17 L=1     Fe #01    (-0.239052,-0.001894)
+             --   A #19 L=1     Fe #01    (-0.001742, 0.219931)
+  HOMO-015   energy / Eh                       ...    -2.535305
+  #018       <S**2> / hbar**2                  ...     0.725611
+             <Sz> / hbar                       ...    -0.474985
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #10 L=1     Fe #01    (-0.000000, 0.275068)
+             --   B #11 L=1     Fe #01    (-0.283934, 0.000000)
+             --   B #13 L=1     Fe #01    ( 0.000000,-0.264098)
+             --   B #14 L=1     Fe #01    ( 0.272161,-0.000000)
+             --   B #16 L=1     Fe #01    ( 0.000000,-0.389591)
+             --   B #17 L=1     Fe #01    ( 0.406018,-0.000000)
+             --   B #19 L=1     Fe #01    ( 0.000000,-0.174266)
+             --   B #20 L=1     Fe #01    ( 0.171503,-0.000000)
+  HOMO-014   energy / Eh                       ...    -2.515739
+  #019       <S**2> / hbar**2                  ...     0.728927
+             <Sz> / hbar                       ...    -0.478463
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #12 L=1     Fe #01    ( 0.000907, 0.396707)
+             --   B #15 L=1     Fe #01    (-0.000855,-0.373879)
+             --   B #18 L=1     Fe #01    (-0.001307,-0.571764)
+             --   B #21 L=1     Fe #01    (-0.000553,-0.242089)
+  HOMO-013   energy / Eh                       ...    -2.499005
+  #020       <S**2> / hbar**2                  ...     0.749999
+             <Sz> / hbar                       ...    -0.499999
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #10 L=1     Fe #01    ( 0.000000,-0.284074)
+             --   B #11 L=1     Fe #01    (-0.279697,-0.000000)
+             --   B #13 L=1     Fe #01    (-0.000000, 0.264097)
+             --   B #14 L=1     Fe #01    ( 0.259752, 0.000000)
+             --   B #16 L=1     Fe #01    (-0.000000, 0.408463)
+             --   B #17 L=1     Fe #01    ( 0.405824, 0.000000)
+             --   B #19 L=1     Fe #01    (-0.000000, 0.183246)
+             --   B #20 L=1     Fe #01    ( 0.172229, 0.000000)
+  HOMO-012   energy / Eh                       ...    -1.198231
+  #021       <S**2> / hbar**2                  ...     0.749996
+             <Sz> / hbar                       ...     0.499996
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #06 L=0     Fe #01    ( 0.026803, 0.097626)
+             --   A #01 L=0      O #02    ( 0.080719, 0.294005)
+             --   A #02 L=0      O #02    (-0.165872,-0.604163)
+             --   A #03 L=0      O #02    (-0.109497,-0.398827)
+  HOMO-011   energy / Eh                       ...    -1.120959
+  #022       <S**2> / hbar**2                  ...     0.749996
+             <Sz> / hbar                       ...    -0.499996
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #06 L=0     Fe #01    (-0.000000,-0.112112)
+             --   B #01 L=0      O #02    (-0.000000,-0.297179)
+             --   B #02 L=0      O #02    ( 0.000000, 0.597404)
+             --   B #03 L=0      O #02    ( 0.000000, 0.429665)
+  HOMO-010   energy / Eh                       ...    -0.711358
+  #023       <S**2> / hbar**2                  ...     0.749892
+             <Sz> / hbar                       ...     0.499892
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #22 L=2     Fe #01    (-0.008514, 0.215818)
+             --   A #25 L=2     Fe #01    ( 0.019897,-0.504395)
+             --   A #26 L=2     Fe #01    (-0.353915,-0.013961)
+             --   A #30 L=2     Fe #01    ( 0.007476,-0.189527)
+             --   A #31 L=2     Fe #01    (-0.144056,-0.005683)
+             --   A #02 L=0      O #02    (-0.005281, 0.133865)
+             --   A #03 L=0      O #02    (-0.004817, 0.122099)
+             --   A #04 L=1      O #02    (-0.013064, 0.331159)
+             --   A #05 L=1      O #02    (-0.183333,-0.007232)
+             --   A #07 L=1      O #02    (-0.006848, 0.173600)
+             --   A #08 L=1      O #02    (-0.113372,-0.004472)
+  HOMO-009   energy / Eh                       ...    -0.709372
+  #024       <S**2> / hbar**2                  ...     0.749882
+             <Sz> / hbar                       ...     0.499882
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #23 L=2     Fe #01    (-0.000000, 0.647468)
+             --   A #24 L=2     Fe #01    ( 0.177405, 0.000000)
+             --   A #28 L=2     Fe #01    (-0.000000, 0.266228)
+             --   A #06 L=1      O #02    (-0.000000, 0.348347)
+             --   A #09 L=1      O #02    (-0.000000, 0.215016)
+  HOMO-008   energy / Eh                       ...    -0.708566
+  #025       <S**2> / hbar**2                  ...     0.749972
+             <Sz> / hbar                       ...     0.499972
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #22 L=2     Fe #01    (-0.058193, 0.318396)
+             --   A #25 L=2     Fe #01    ( 0.036367,-0.198978)
+             --   A #26 L=2     Fe #01    ( 0.531282, 0.097103)
+             --   A #27 L=2     Fe #01    (-0.021987, 0.120298)
+             --   A #31 L=2     Fe #01    ( 0.219376, 0.040096)
+             --   A #04 L=1      O #02    (-0.038324, 0.209682)
+             --   A #05 L=1      O #02    ( 0.290468, 0.053089)
+             --   A #07 L=1      O #02    (-0.020108, 0.110017)
+             --   A #08 L=1      O #02    ( 0.179152, 0.032744)
+  HOMO-007   energy / Eh                       ...    -0.704357
+  #026       <S**2> / hbar**2                  ...     0.749846
+             <Sz> / hbar                       ...     0.499846
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #23 L=2     Fe #01    (-0.000000,-0.136553)
+             --   A #24 L=2     Fe #01    ( 0.815994, 0.000000)
+             --   A #29 L=2     Fe #01    ( 0.308634, 0.000000)
+  HOMO-006   energy / Eh                       ...    -0.704304
+  #027       <S**2> / hbar**2                  ...     0.749858
+             <Sz> / hbar                       ...     0.499858
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #22 L=2     Fe #01    (-0.680903,-0.104483)
+             --   A #25 L=2     Fe #01    (-0.427767,-0.065640)
+             --   A #26 L=2     Fe #01    ( 0.021729,-0.141608)
+             --   A #27 L=2     Fe #01    (-0.257413,-0.039499)
+             --   A #30 L=2     Fe #01    (-0.162098,-0.024873)
+  HOMO-005   energy / Eh                       ...    -0.616711
+  #028       <S**2> / hbar**2                  ...     0.749541
+             <Sz> / hbar                       ...    -0.499541
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #06 L=0     Fe #01    ( 0.000000, 0.141027)
+             --   B #08 L=0     Fe #01    (-0.000000,-0.153102)
+             --   B #22 L=2     Fe #01    ( 0.000000, 0.191795)
+             --   B #25 L=2     Fe #01    (-0.000000,-0.332544)
+             --   B #30 L=2     Fe #01    (-0.000000,-0.147285)
+             --   B #02 L=0      O #02    ( 0.000000, 0.165420)
+             --   B #03 L=0      O #02    ( 0.000000, 0.165271)
+             --   B #04 L=1      O #02    ( 0.000000, 0.546151)
+             --   B #07 L=1      O #02    ( 0.000000, 0.337629)
+  HOMO-004   energy / Eh                       ...    -0.587184
+  #029       <S**2> / hbar**2                  ...     0.748453
+             <Sz> / hbar                       ...    -0.498450
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #23 L=2     Fe #01    (-0.540167,-0.068652)
+             --   B #28 L=2     Fe #01    (-0.270004,-0.034316)
+             --   B #06 L=1      O #02    (-0.407873,-0.051838)
+             --   B #09 L=1      O #02    (-0.295544,-0.037562)
+  HOMO-003   energy / Eh                       ...    -0.587168
+  #030       <S**2> / hbar**2                  ...     0.749470
+             <Sz> / hbar                       ...    -0.499469
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #26 L=2     Fe #01    (-0.544694,-0.000000)
+             --   B #31 L=2     Fe #01    (-0.272278, 0.000000)
+             --   B #05 L=1      O #02    (-0.411252, 0.000000)
+             --   B #08 L=1      O #02    (-0.298001, 0.000000)
+  HOMO-002   energy / Eh                       ...    -0.578366
+  #031       <S**2> / hbar**2                  ...     0.749408
+             <Sz> / hbar                       ...     0.499408
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #26 L=2     Fe #01    ( 0.186385,-0.472306)
+             --   A #31 L=2     Fe #01    ( 0.062507,-0.158395)
+             --   A #33 L=1     Fe #01    (-0.048606, 0.123170)
+             --   A #05 L=1      O #02    (-0.208441, 0.528196)
+             --   A #08 L=1      O #02    (-0.135448, 0.343230)
+  HOMO-001   energy / Eh                       ...    -0.578341
+  #032       <S**2> / hbar**2                  ...     0.749056
+             <Sz> / hbar                       ...     0.499055
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #23 L=2     Fe #01    ( 0.000000,-0.507956)
+             --   A #28 L=2     Fe #01    ( 0.000000,-0.170369)
+             --   A #34 L=1     Fe #01    (-0.000000, 0.132457)
+             --   A #06 L=1      O #02    (-0.000000, 0.568054)
+             --   A #09 L=1      O #02    (-0.000000, 0.369136)
+  HOMO       energy / Eh                       ...    -0.559727
+  #033       <S**2> / hbar**2                  ...     0.749102
+             <Sz> / hbar                       ...     0.499101
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #06 L=0     Fe #01    (-0.157934,-0.258910)
+             --   A #08 L=0     Fe #01    ( 0.312076, 0.511604)
+             --   A #22 L=2     Fe #01    ( 0.115326, 0.189060)
+             --   A #25 L=2     Fe #01    (-0.199905,-0.327716)
+             --   A #30 L=2     Fe #01    (-0.083561,-0.136986)
+             --   A #03 L=0      O #02    (-0.053347,-0.087455)
+             --   A #04 L=1      O #02    (-0.234623,-0.384631)
+             --   A #07 L=1      O #02    (-0.165434,-0.271204)
+  LUMO       energy / Eh                       ...    -0.458821
+  #034       <S**2> / hbar**2                  ...     0.749865
+             <Sz> / hbar                       ...    -0.499865
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #24 L=2     Fe #01    ( 0.179766, 0.778270)
+             --   B #29 L=2     Fe #01    ( 0.082689, 0.357991)
+  LUMO+001   energy / Eh                       ...    -0.458772
+  #035       <S**2> / hbar**2                  ...     0.749866
+             <Sz> / hbar                       ...    -0.499866
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #22 L=2     Fe #01    ( 0.000000, 0.691498)
+             --   B #25 L=2     Fe #01    ( 0.000000, 0.399757)
+             --   B #27 L=2     Fe #01    ( 0.000000, 0.318144)
+             --   B #30 L=2     Fe #01    ( 0.000000, 0.183867)
+  LUMO+002   energy / Eh                       ...    -0.419072
+  #036       <S**2> / hbar**2                  ...     0.749930
+             <Sz> / hbar                       ...    -0.499930
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #08 L=0     Fe #01    (-0.000000, 0.282428)
+             --   B #22 L=2     Fe #01    ( 0.000000, 0.116695)
+             --   B #25 L=2     Fe #01    ( 0.000000,-0.159743)
+             --   B #26 L=2     Fe #01    ( 0.545565,-0.000000)
+             --   B #31 L=2     Fe #01    ( 0.225374,-0.000000)
+             --   B #33 L=1     Fe #01    (-0.182376, 0.000000)
+             --   B #05 L=1      O #02    (-0.431352, 0.000000)
+             --   B #08 L=1      O #02    (-0.325432, 0.000000)
+  LUMO+003   energy / Eh                       ...    -0.418631
+  #037       <S**2> / hbar**2                  ...     0.749227
+             <Sz> / hbar                       ...    -0.499226
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #23 L=2     Fe #01    ( 0.167869, 0.563318)
+             --   B #28 L=2     Fe #01    ( 0.069574, 0.233470)
+             --   B #34 L=1     Fe #01    (-0.055892,-0.187556)
+             --   B #06 L=1      O #02    (-0.131930,-0.442717)
+             --   B #09 L=1      O #02    (-0.099513,-0.333935)
+  LUMO+004   energy / Eh                       ...    -0.415724
+  #038       <S**2> / hbar**2                  ...     0.749985
+             <Sz> / hbar                       ...    -0.499985
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #06 L=0     Fe #01    ( 0.000000,-0.239810)
+             --   B #07 L=0     Fe #01    ( 0.000000,-0.151155)
+             --   B #08 L=0     Fe #01    (-0.000000, 0.737337)
+             --   B #22 L=2     Fe #01    (-0.000000, 0.239203)
+             --   B #25 L=2     Fe #01    ( 0.000000,-0.429410)
+             --   B #26 L=2     Fe #01    (-0.218812,-0.000000)
+             --   B #27 L=2     Fe #01    (-0.000000, 0.111130)
+             --   B #30 L=2     Fe #01    ( 0.000000,-0.200197)
+             --   B #03 L=0      O #02    ( 0.000000,-0.113484)
+             --   B #04 L=1      O #02    ( 0.000000,-0.164108)
+             --   B #05 L=1      O #02    ( 0.166014, 0.000000)
+             --   B #07 L=1      O #02    ( 0.000000,-0.140496)
+             --   B #08 L=1      O #02    ( 0.125088, 0.000000)
+  =============================================================
+ 
+  dumping canonical orbits to .molden.d
+  Orbit is like:
+  MO 1 2 3      ...       fbdm         ...       2*fbdm
+  AO1                       |                       |
+  AO2                       |                       |
+    |                       |                       |
+  ...        part1          |         part2         |
+    |    alpha real&img     |    alpha real&img     |
+    |                       |                       |
+    |                       |                       |
+  sbdm______________________|_______________________|
+    |                       |                       |
+    |                       |                       |
+    |                       |                       |
+  ...         part1         |         part2         |
+    |     beta real&img     |     beta real&img     |
+    |                       |                       |
+    |                       |                       |
+  2*sbdm____________________|_______________________|
+  Orbit is like:
+  MO 1 2 3      ...       fbdm         ...       2*fbdm
+  AO1                       |                       |
+  AO2                       |                       |
+    |                       |                       |
+  ...        part1          |         part2         |
+    |    alpha real&img     |    alpha real&img     |
+    |                       |                       |
+    |                       |                       |
+  sbdm______________________|_______________________|
+    |                       |                       |
+    |                       |                       |
+    |                       |                       |
+  ...         part1         |         part2         |
+    |     beta real&img     |     beta real&img     |
+    |                       |                       |
+    |                       |                       |
+  2*sbdm____________________|_______________________|
+  complete!
+exit module SCF
+ 
+----------<NORMAL TERMINATION>----------
+Job  CPU  time:   21 h 21 min 20 s
+Job clock time:   01 h 36 min 57 s
