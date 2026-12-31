@@ -137,10 +137,14 @@ def _atoms(section):
     if len(fields) != 6:
       raise ValueError('Each [Atoms] record must have label, number, Z, x, y, z.')
     serial, z = int(fields[1]), int(fields[2])
-    if serial < 1 or serial in ids or not 1 <= z <= 118:
-      raise ValueError('Atom numbers must be positive/unique and Z must be in 1..118.')
+    is_ghost = fields[0].casefold() == 'bq' or z == 0
+    if serial < 1 or serial in ids or not 0 <= z <= 118:
+      raise ValueError('Atom numbers must be positive/unique and Z must be in 0..118.')
     ids.add(serial)
-    atoms.append(Atom(len(atoms)+1, serial, SYMBOLS[z], z, tuple(_float(v) for v in fields[3:])))
+    symbol = 'Bq' if is_ghost else SYMBOLS[z]
+    atoms.append(Atom(len(atoms)+1, serial, symbol, 0 if is_ghost else z,
+                      tuple(_float(v) for v in fields[3:])))
+                      
   if not atoms:
     raise ValueError('No atoms were found.')
   return atoms, 'angstrom' if unit == 'angs' else 'bohr'
@@ -388,6 +392,12 @@ def _pyscf_blocks(model, loaded):
 
 def _pyscf_metric_inputs(model, threads, *, apc_inputs=False):
   """Use PySCF's Molden loader so AO reorder/Cartesian normalization are handled together."""
+  if any(atom.z == 0 for atom in model.atoms):
+    raise MetricsDependencyError(
+      'PySCF AO metrics/APC are not enabled for Bq in this script. '
+      'Use --ao-overlap with a full Molden-order S matrix for AO metrics, '
+      'or --orbital-metrics off for SCPA only.'
+    )
   try:
     import pyscf
   except ModuleNotFoundError as exc:
@@ -779,6 +789,10 @@ def target_channels(atom, profile):
 
 def channel_policy(model, profile, overrides):
   policy = {a.number: target_channels(a, profile) for a in model.atoms}
+  for atom in model.atoms:
+    if atom.z == 0:
+      present = {letter for center, letter in model.groups if center == atom.number}
+      policy[atom.number] = ''.join(letter for letter in L_ORDER if letter in present)
   changed = set()
   if overrides:
     for entry in overrides.split(';'):

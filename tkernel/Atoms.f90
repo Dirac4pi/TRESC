@@ -256,6 +256,7 @@ integer, parameter :: AO_fac(3,5,15) = reshape( [                 &! (L,M)
     integer  :: atom_number            ! atomic number of each atom in mol
     real(dp) :: pos(3)                 ! position of each atom, (x,y,z)
     ! nucleus radius of each atom in mol 0.836*A^(1/3)+0.57 (fm)
+    logical  :: is_ghost = .false.     ! whether the atom is a ghost atom
     real(dp) :: rad
   end type mol_type
   integer        :: atom_count         ! number of atoms in mol
@@ -450,7 +451,13 @@ integer, parameter :: AO_fac(3,5,15) = reshape( [                 &! (L,M)
       read(14,*,iostat=ios) e, a, b, f1, f2, f3
       if (ios /= 0) exit
       if (ai > size(M_mol)) call terminate('MOLDEN file contains too many atoms')
-      if (b < 1 .or. b > element_count) call terminate('MOLDEN file contains an unsupported element')
+      call lowercase(e)
+      M_mol(ai)%is_ghost = (trim(e) == 'bq' .or. b == 0)
+      if (.not. M_mol(ai)%is_ghost) then
+        if (b < 1 .or. b > element_count) then
+          call terminate('MOLDEN file contains an unsupported element')
+        end if
+      end if
       M_mol(ai)%atom_number = b
       M_mol(ai)%pos(1) = f1
       M_mol(ai)%pos(2) = f2
@@ -459,6 +466,11 @@ integer, parameter :: AO_fac(3,5,15) = reshape( [                 &! (L,M)
     end do
     M_atom_count = ai - 1
     close(14)
+    if (tomol) then
+      if (any(M_mol(1:M_atom_count)%is_ghost)) then
+        call terminate('MOLDEN projection with ghost centres is not supported')
+      end if
+    end if
     ! load basis
     open(14, file=address_MOLDEN, status="old", action="read")
     do

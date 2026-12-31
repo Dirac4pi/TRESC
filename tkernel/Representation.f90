@@ -377,45 +377,13 @@ module Representation
       write(99,'(A,I,A)') 'total ',nx*ny*nz,' points'
     end if
     if (is2c) then
-      write(99,'(I4,3F14.8)') atom_count, minx, miny, minz
-      write(99,'(I3,3F14.8)') nx, grid, 0.0, 0.0
-      write(99,'(I3,3F14.8)') ny, 0.0, grid, 0.0
-      write(99,'(I3,3F14.8)') nz, 0.0, 0.0, grid
-      write(100,'(I4,3F14.8)') atom_count, minx, miny, minz
-      write(100,'(I3,3F14.8)') nx, grid, 0.0, 0.0
-      write(100,'(I3,3F14.8)') ny, 0.0, grid, 0.0
-      write(100,'(I3,3F14.8)') nz, 0.0, 0.0, grid
-      write(101,'(I4,3F14.8)') atom_count, minx, miny, minz
-      write(101,'(I3,3F14.8)') nx, grid, 0.0, 0.0
-      write(101,'(I3,3F14.8)') ny, 0.0, grid, 0.0
-      write(101,'(I3,3F14.8)') nz, 0.0, 0.0, grid
-      write(102,'(I4,3F14.8)') atom_count, minx, miny, minz
-      write(102,'(I3,3F14.8)') nx, grid, 0.0, 0.0
-      write(102,'(I3,3F14.8)') ny, 0.0, grid, 0.0
-      write(102,'(I3,3F14.8)') nz, 0.0, 0.0, grid
-      do ii = 1, atom_count
-        write(99,'(I4,4F14.8)') mol(ii)%atom_number, real(mol(ii)%atom_number),&
-        mol(ii)%pos(1), mol(ii)%pos(2), mol(ii)%pos(3)
-        write(100,'(I4,4F14.8)')mol(ii)%atom_number, real(mol(ii)%atom_number),&
-        mol(ii)%pos(1), mol(ii)%pos(2), mol(ii)%pos(3)
-        write(101,'(I4,4F14.8)')mol(ii)%atom_number, real(mol(ii)%atom_number),&
-        mol(ii)%pos(1), mol(ii)%pos(2), mol(ii)%pos(3)
-        write(102,'(I4,4F14.8)')mol(ii)%atom_number, real(mol(ii)%atom_number),&
-        mol(ii)%pos(1), mol(ii)%pos(2), mol(ii)%pos(3)
-      end do
+      call Write_cube_geometry(99,  nx, ny, nz, minx, miny, minz, grid)
+      call Write_cube_geometry(100, nx, ny, nz, minx, miny, minz, grid)
+      call Write_cube_geometry(101, nx, ny, nz, minx, miny, minz, grid)
+      call Write_cube_geometry(102, nx, ny, nz, minx, miny, minz, grid)
     else
-      write(99,'(I4,3F14.8)') atom_count, minx, miny, minz
-      write(99,'(I3,3F14.8)') nx, grid, 0.0, 0.0
-      write(99,'(I3,3F14.8)') ny, 0.0, grid, 0.0
-      write(99,'(I3,3F14.8)') nz, 0.0, 0.0, grid
-      do ii = 1, atom_count
-        write(99,'(I4,4F14.8)') mol(ii)%atom_number, real(mol(ii)%atom_number),&
-        mol(ii)%pos(1), mol(ii)%pos(2), mol(ii)%pos(3)
-      end do
-      do ii = 1, len(title)
-        if (is_alpha(title(ii:ii))) exit
-      end do
-    end if
+      call Write_cube_geometry(99, nx, ny, nz, minx, miny, minz, grid)
+    end if 
     do ii = 1, nx
       xx = minx + (ii-1) * grid
       do jj = 1, cbdm
@@ -730,44 +698,12 @@ module Representation
       write(99,'(A,I,A)') 'total ',nx*ny*nz,' points'
     end if
     if (is2c) then
-      write(99,'(I4,3F14.8)') atom_count, minx, miny, minz
-      write(99,'(I3,3F14.8)') nx, grid, 0.0, 0.0
-      write(99,'(I3,3F14.8)') ny, 0.0, grid, 0.0
-      write(99,'(I3,3F14.8)') nz, 0.0, 0.0, grid
-      write(100,'(I4,3F14.8)') atom_count, minx, miny, minz
-      write(100,'(I3,3F14.8)') nx, grid, 0.0, 0.0
-      write(100,'(I3,3F14.8)') ny, 0.0, grid, 0.0
-      write(100,'(I3,3F14.8)') nz, 0.0, 0.0, grid
-      write(101,'(I4,3F14.8)') atom_count, minx, miny, minz
-      write(101,'(I3,3F14.8)') nx, grid, 0.0, 0.0
-      write(101,'(I3,3F14.8)') ny, 0.0, grid, 0.0
-      write(101,'(I3,3F14.8)') nz, 0.0, 0.0, grid
-      write(102,'(I4,3F14.8)') atom_count, minx, miny, minz
-      write(102,'(I3,3F14.8)') nx, grid, 0.0, 0.0
-      write(102,'(I3,3F14.8)') ny, 0.0, grid, 0.0
-      write(102,'(I3,3F14.8)') nz, 0.0, 0.0, grid
-      do ii = 1, atom_count
-        write(99,'(I4,4F14.8)') mol(ii)%atom_number, real(mol(ii)%atom_number),&
-        mol(ii)%pos(1), mol(ii)%pos(2), mol(ii)%pos(3)
-        write(100,'(I4,4F14.8)')mol(ii)%atom_number, real(mol(ii)%atom_number),&
-        mol(ii)%pos(1), mol(ii)%pos(2), mol(ii)%pos(3)
-        write(101,'(I4,4F14.8)')mol(ii)%atom_number, real(mol(ii)%atom_number),&
-        mol(ii)%pos(1), mol(ii)%pos(2), mol(ii)%pos(3)
-        write(102,'(I4,4F14.8)')mol(ii)%atom_number, real(mol(ii)%atom_number),&
-        mol(ii)%pos(1), mol(ii)%pos(2), mol(ii)%pos(3)
-      end do
+      call Write_cube_geometry(99,  nx, ny, nz, minx, miny, minz, grid)
+      call Write_cube_geometry(100, nx, ny, nz, minx, miny, minz, grid)
+      call Write_cube_geometry(101, nx, ny, nz, minx, miny, minz, grid)
+      call Write_cube_geometry(102, nx, ny, nz, minx, miny, minz, grid)
     else
-      write(99,'(I4,3F14.8)') atom_count, minx, miny, minz
-      write(99,'(I3,3F14.8)') nx, grid, 0.0, 0.0
-      write(99,'(I3,3F14.8)') ny, 0.0, grid, 0.0
-      write(99,'(I3,3F14.8)') nz, 0.0, 0.0, grid
-      do ii = 1, atom_count
-        write(99,'(I4,4F14.8)') mol(ii)%atom_number, real(mol(ii)%atom_number),&
-        mol(ii)%pos(1), mol(ii)%pos(2), mol(ii)%pos(3)
-      end do
-      do ii = 1, len(title)
-        if (is_alpha(title(ii:ii))) exit
-      end do
+      call Write_cube_geometry(99, nx, ny, nz, minx, miny, minz, grid)
     end if
     do ii = 1, cbdm
       inv2sqrtb(ii,:) = 1.0_dp / (2.0_dp*sqrt(cbdata(ii)%expo(:)))
@@ -894,6 +830,27 @@ module Representation
     deallocate(datsa, datsb)
     deallocate(Hermitex, Hermitey, Hermitez)
   end subroutine Basis2momentum_cube
+
+!------------------------------------------------------------
+!> write geometry part of cube file
+  subroutine Write_cube_geometry(unit, nx, ny, nz, minx, miny, minz, grid)
+    implicit none
+    integer, intent(in)    :: unit
+    integer(8), intent(in) :: nx, ny, nz
+    real(dp), intent(in)   :: minx, miny, minz, grid
+    integer                :: ia, nreal, iz
+
+    nreal = count(.not. mol(1:atom_count)%is_ghost)
+    write(unit, '(I4,3F14.8)') nreal, minx, miny, minz
+    write(unit, '(I3,3F14.8)') nx, grid, 0.0_dp, 0.0_dp
+    write(unit, '(I3,3F14.8)') ny, 0.0_dp, grid, 0.0_dp
+    write(unit, '(I3,3F14.8)') nz, 0.0_dp, 0.0_dp, grid
+    do ia = 1, atom_count
+      if (mol(ia)%is_ghost) cycle
+      iz = mol(ia)%atom_number
+      write(unit, '(I4,4F14.8)') iz, real(iz, dp), mol(ia)%pos
+    end do
+  end subroutine Write_cube_geometry
 
 !------------------------------------------------------------
 !> transform states from basis repre to real space repre (Becke's fuzzy grid)

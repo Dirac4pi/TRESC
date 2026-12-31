@@ -370,7 +370,8 @@ a case in point.
   alt="docs/images/Degenerate_subspace_of_cyclopropane.png" width="500">
   <br>
   <em>Degenerate HOMO/HOMO−1 subspace of cyclopropane in real scalar and complex
-  spinor representations</em>
+  spinor representations; the latter preserves the threefold symmetry of the
+  orbital amplitude, visually evoking the "banana-bond" picture</em>
 </p>
 
 ### 2. Unstructured grid data: mog2c

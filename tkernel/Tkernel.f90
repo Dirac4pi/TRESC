@@ -289,6 +289,10 @@ subroutine Grid1c(cube, kill_)
     call WriteOrbitalEMS(size(arr2), arr2, cmd3, '1c', spin)
   else if (cube == 'm' .or. cube == 'M') then
     write(*,*) ' generating real-space mog file...'
+    if (any(mol(1:atom_count)%is_ghost)) then
+      call terminate(&
+      'Grid1c: ghost centres are only supported for cube output')
+    end if
     call Basis2real_Becke_mog(.false., arr2, cmd3)
   else
     call terminate('Grid1c: unknown grid type')
