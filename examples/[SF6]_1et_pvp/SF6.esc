@@ -1,0 +1,2852 @@
+Job execution start: 2026.12.29  19:40
+WD = /home/lky/Code_TRESC/TRESC/tests/SF6/pVp_202612
+PID = 3652503;  username = lky
+This file is the output file of job SF6
+Program/version: TRESC/dev
+ 
+Acknowledge: 
+  TRESC is a molecular electronic-structure solver
+  For more: https://github.com/Dirac4pi/TRESC
+  All results default to Atomic Units (A.U.)
+  And Hey, best wishes for a successful run! ^ω^
+ 
+External libs:
+  IFPORT: cross-platform Fortran development
+  Intel MKL: numerical linear algebra operations
+  OpenMP: multithreaded parallel calculation
+  Libxc: exchange and correlation functionals
+ 
+  ----------<KEYWORDS>----------
+  one-electron pVp potential will be considered
+  two-electron pVp potential will be considered
+   32 threads will be used
+  damp changed to  0.600E+00
+  nodiis changed to   8
+  diisdamp changed to  0.200E+00
+  canonical orbitals will be dumped to .molden.d
+  exchange-correlation functional set to    402
+Other settings are default, exit module Atoms
+Module Atoms:
+  input basis set file path: 
+  /home/lky/Code_TRESC/TRESC/basis/dkh-def2-svp.gbs
+  ----------<BASIS>----------
+  element  F:
+  -- shell l = 0:
+  exp:  0.28948E+04, coe:  0.00617
+  exp:  0.43542E+03, coe:  0.04165
+  exp:  0.98843E+02, coe:  0.18470
+  exp:  0.27485E+02, coe:  0.46667
+  exp:  0.85405E+01, coe:  0.44381
+  -- shell l = 0:
+  exp:  0.10655E+01, coe:  1.00000
+  -- shell l = 0:
+  exp:  0.33247E+00, coe:  1.00000
+  -- shell l = 1:
+  exp:  0.22697E+02, coe:  0.06509
+  exp:  0.49872E+01, coe:  0.34059
+  exp:  0.13492E+01, coe:  0.73455
+  -- shell l = 1:
+  exp:  0.34830E+00, coe:  1.00000
+  -- shell l = 2:
+  exp:  0.14000E+01, coe:  1.00000
+ 
+  element  S:
+  -- shell l = 0:
+  exp:  0.91849E+04, coe:  0.00783
+  exp:  0.13815E+04, coe:  0.04571
+  exp:  0.31387E+03, coe:  0.19767
+  exp:  0.88054E+02, coe:  0.48193
+  exp:  0.27040E+02, coe:  0.41458
+  -- shell l = 0:
+  exp:  0.45649E+02, coe:  1.00000
+  -- shell l = 0:
+  exp:  0.49665E+01, coe:  1.00000
+  -- shell l = 0:
+  exp:  0.20116E+01, coe:  1.00000
+  -- shell l = 0:
+  exp:  0.35661E+00, coe:  1.00000
+  -- shell l = 0:
+  exp:  0.13507E+00, coe:  1.00000
+  -- shell l = 1:
+  exp:  0.26198E+03, coe:  0.00966
+  exp:  0.61307E+02, coe:  0.06681
+  exp:  0.19104E+02, coe:  0.24682
+  exp:  0.66568E+01, coe:  0.48076
+  exp:  0.23960E+01, coe:  0.39000
+  -- shell l = 1:
+  exp:  0.61776E+00, coe:  1.00000
+  -- shell l = 1:
+  exp:  0.16993E+00, coe:  1.00000
+  -- shell l = 2:
+  exp:  0.55000E+00, coe:  1.00000
+ 
+ 
+  input geometry file path: 
+  WD/SF6.xyz
+  ----------<GEOMETRY>----------
+   S    -9.94949    -4.44004    -0.00000
+   F    -9.94949    -4.44004     3.01026
+   F    -9.94949    -1.42978     0.00000
+   F    -9.94949    -4.44004    -3.01026
+   F    -6.93923    -4.44004    -0.00000
+   F    -9.94949    -7.45030    -0.00000
+   F   -12.95975    -4.44004    -0.00000
+  scalar/spinor cbdm:  111 / 222
+  scalar/spinor sbdm:  104 / 208
+Module Hamiltonian:
+  ----------<PARALLEL>----------
+  threads requested: 32; threads using: 32; node nproc:128
+  KMP_AFFINITY = granularity=fine,compact,1,0
+  ----------<HAMILTONIAN>----------
+  QED effect: radiative correction(c^-3, c^-4, spin-dependent).
+  1e DKH transformation: scalar terms up to c^-2 order, spin-
+  dependent terms up to c^-4 order.
+  Incompleteness of basis introduces error in 1e Fock.
+  normalization of GTOs
+  complete!
+  initialize Gaussian integration
+  complete!
+  one-electron integral calculation
+  complete! stored in:
+  i_j, i_p2_j, i_V_j, i_pVp_j (9 matrices)
+  perform basis transformation
+  complete! by symm_orth.
+  <AOi|p^2|AOj> diagonalization
+  complete! 104 eigenvalues found.
+exit module Hamiltonian
+Module SCF:
+  construct one-electron Fock matrix
+  complete! stored in Fock1
+  calculate nuclear repulsion energy
+  complete! nuclear repulsive energy =  555.7022468 Eh
+  -- calculate Schwarz matrices <ij|V|ij>, <ij|pVp|ij>
+  -- complete! threshold:  0.10E-09; stored in iijj_V, iijj_pVp(3 matrices), ijij_pVp(3 matrices)
+  initialize Libxc
+  -- Libxc version: 7.0.0
+  -- fxc_id =402; func name: B3LYP
+  -- x_HF =  0.200E+00
+  complete!
+  ----------<SCF>----------
+ 
+ 
+ 
+        !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+        !!!!!!!<AVA CONVERGENCE STAGE>!!!!!!!
+        !!SCF settings:                    !!
+        !!-- maxiter   = 128               !!
+        !!-- conv_tol  = 0.100E-05         !!
+        !!-- res_tol   = 0.100E-05 Eh      !!
+        !!-- damp      = 0.600             !!
+        !!-- cutdamp   = 0.100E-01         !!
+        !!-- nodiis    = 008               !!
+        !!-- subsp     = 005               !!
+        !!-- diisdamp  = 0.200             !!
+        !!-- cutdiis   = 0.000E+00         !!
+        !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+        !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+ 
+ 
+ 
+ 
+  AVA SCF iter   1
+  load density matrix
+  -- MOLDEN file is generated by ORCA program
+  -- basis and geometry in MOLDEN were loaded
+  -- M_cbdm / M_sbdm:  109 / 102
+  -- MO coeffs in MOLDEN were loaded
+  -- MO coeffs were projected to job basis
+  complete! stored in rho_m
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.178E+01 Eh
+  -- RMS(FP-PF)              0.193E-01 Eh
+  damping / DIIS
+  -- initial Fock (no mixing)
+  diagonalization of Fock matrix
+  complete!  208 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- <S**2>                  0.00012
+  -- total alpha electron   35.00000
+  -- total beta electron    35.00000
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  70   -0.459473 <Sz> = -0.455
+  -- LUMO  71   -0.129993 <Sz> = -0.500
+  -- gap     0.329481
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -2492.153327
+  -- -- Kinetic                            1007.180525
+  -- -- Electron-nuclear attraction       -3495.656931
+  -- -- pVp-related                          -3.688065
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                   1007.214909
+  -- -- Coulomb                            1024.297520
+  -- -- HF Exchange                         -17.082611
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -71.764454
+  -- -<V>/<T>                                 1.990213
+  SCF energy (A.U.) = -1001.000625
+ 
+ 
+  AVA SCF iter   2
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.231E-01 Eh
+  -- RMS(FP-PF)              0.510E-03 Eh
+  damping / DIIS
+  -- Fock damped  0.600
+  -- no DIIS acceleration
+  diagonalization of Fock matrix
+  complete!  208 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.164E-01
+  -- RMSDP                   0.213E-03
+  -- <S**2>                  0.00013
+  -- total alpha electron   35.00000
+  -- total beta electron    35.00000
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  70   -0.455962 <Sz> =  0.500
+  -- LUMO  71   -0.120501 <Sz> = -0.500
+  -- gap     0.335461
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -2491.655966
+  -- -- Kinetic                            1006.966077
+  -- -- Electron-nuclear attraction       -3494.946333
+  -- -- pVp-related                          -3.686851
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                   1007.935356
+  -- -- Coulomb                            1025.033117
+  -- -- HF Exchange                         -17.097761
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -71.903559
+  -- -<V>/<T>                                 1.989354
+  SCF energy (A.U.) =  -999.921922; delta E =  0.108E+01
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter   3
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.128E-01 Eh
+  -- RMS(FP-PF)              0.188E-03 Eh
+  damping / DIIS
+  -- Fock damped  0.600
+  -- no DIIS acceleration
+  diagonalization of Fock matrix
+  complete!  208 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.106E-02
+  -- RMSDP                   0.323E-04
+  -- <S**2>                  0.00013
+  -- total alpha electron   35.00000
+  -- total beta electron    35.00000
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  70   -0.454403 <Sz> =  0.500
+  -- LUMO  71   -0.118195 <Sz> = -0.500
+  -- gap     0.336209
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -2491.519376
+  -- -- Kinetic                            1006.804481
+  -- -- Electron-nuclear attraction       -3494.648673
+  -- -- pVp-related                          -3.686326
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                   1007.611428
+  -- -- Coulomb                            1024.708495
+  -- -- HF Exchange                         -17.097068
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -71.901728
+  -- -<V>/<T>                                 1.989698
+  SCF energy (A.U.) = -1000.107430; delta E = -0.186E+00
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter   4
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.739E-02 Eh
+  -- RMS(FP-PF)              0.967E-04 Eh
+  damping / DIIS
+  -- Fock damped  0.600
+  -- Fock-DIIS subspace filling  4/ 5
+  diagonalization of Fock matrix
+  complete!  208 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.388E-03
+  -- RMSDP                   0.115E-04
+  -- <S**2>                  0.00014
+  -- total alpha electron   35.00000
+  -- total beta electron    35.00000
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  70   -0.453981 <Sz> =  0.500
+  -- LUMO  71   -0.117519 <Sz> = -0.500
+  -- gap     0.336462
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -2491.475183
+  -- -- Kinetic                            1006.743359
+  -- -- Electron-nuclear attraction       -3494.543595
+  -- -- pVp-related                          -3.686087
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                   1007.513960
+  -- -- Coulomb                            1024.609374
+  -- -- HF Exchange                         -17.095414
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -71.891079
+  -- -<V>/<T>                                 1.989801
+  SCF energy (A.U.) = -1000.150056; delta E = -0.426E-01
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter   5
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.428E-02 Eh
+  -- RMS(FP-PF)              0.530E-04 Eh
+  damping / DIIS
+  -- Fock damped  0.600
+  -- Fock-DIIS subspace filling  5/ 5
+  diagonalization of Fock matrix
+  complete!  208 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.195E-03
+  -- RMSDP                   0.494E-05
+  -- <S**2>                  0.00014
+  -- total alpha electron   35.00000
+  -- total beta electron    35.00000
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  70   -0.453880 <Sz> =  0.500
+  -- LUMO  71   -0.117332 <Sz> = -0.500
+  -- gap     0.336548
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -2491.460440
+  -- -- Kinetic                            1006.718117
+  -- -- Electron-nuclear attraction       -3494.503727
+  -- -- pVp-related                          -3.685970
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                   1007.482074
+  -- -- Coulomb                            1024.576908
+  -- -- HF Exchange                         -17.094833
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -71.887459
+  -- -<V>/<T>                                 1.989839
+  SCF energy (A.U.) = -1000.163579; delta E = -0.135E-01
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter   6
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.249E-02 Eh
+  -- RMS(FP-PF)              0.299E-04 Eh
+  damping / DIIS
+  -- Fock damped  0.600
+  -- Fock-DIIS subspace filling  5/ 5
+  diagonalization of Fock matrix
+  complete!  208 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.122E-03
+  -- RMSDP                   0.257E-05
+  -- <S**2>                  0.00014
+  -- total alpha electron   35.00000
+  -- total beta electron    35.00000
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  70   -0.453865 <Sz> =  0.500
+  -- LUMO  71   -0.117287 <Sz> = -0.500
+  -- gap     0.336577
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -2491.455293
+  -- -- Kinetic                            1006.706820
+  -- -- Electron-nuclear attraction       -3494.487344
+  -- -- pVp-related                          -3.685910
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                   1007.471245
+  -- -- Coulomb                            1024.565858
+  -- -- HF Exchange                         -17.094613
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -71.886138
+  -- -<V>/<T>                                 1.989854
+  SCF energy (A.U.) = -1000.167939; delta E = -0.436E-02
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter   7
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.145E-02 Eh
+  -- RMS(FP-PF)              0.171E-04 Eh
+  damping / DIIS
+  -- Fock damped  0.550
+  -- Fock-DIIS subspace filling  5/ 5
+  diagonalization of Fock matrix
+  complete!  208 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.105E-03
+  -- RMSDP                   0.166E-05
+  -- <S**2>                  0.00014
+  -- total alpha electron   35.00000
+  -- total beta electron    35.00000
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  70   -0.453869 <Sz> =  0.500
+  -- LUMO  71   -0.117280 <Sz> = -0.500
+  -- gap     0.336588
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -2491.453152
+  -- -- Kinetic                            1006.700730
+  -- -- Electron-nuclear attraction       -3494.479148
+  -- -- pVp-related                          -3.685874
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                   1007.467241
+  -- -- Coulomb                            1024.561760
+  -- -- HF Exchange                         -17.094519
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -71.885620
+  -- -<V>/<T>                                 1.989862
+  SCF energy (A.U.) = -1000.169284; delta E = -0.134E-02
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter   8
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.770E-03 Eh
+  -- RMS(FP-PF)              0.891E-05 Eh
+  damping / DIIS
+  -- Fock damped  0.500
+  -- Fock-DIIS subspace filling  5/ 5
+  diagonalization of Fock matrix
+  complete!  208 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.754E-04
+  -- RMSDP                   0.102E-05
+  -- <S**2>                  0.00014
+  -- total alpha electron   35.00000
+  -- total beta electron    35.00000
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  70   -0.453876 <Sz> =  0.500
+  -- LUMO  71   -0.117285 <Sz> = -0.500
+  -- gap     0.336591
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -2491.452392
+  -- -- Kinetic                            1006.697733
+  -- -- Electron-nuclear attraction       -3494.475411
+  -- -- pVp-related                          -3.685854
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                   1007.465630
+  -- -- Coulomb                            1024.560105
+  -- -- HF Exchange                         -17.094475
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -71.885375
+  -- -<V>/<T>                                 1.989865
+  SCF energy (A.U.) = -1000.169890; delta E = -0.606E-03
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter   9
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.371E-03 Eh
+  -- RMS(FP-PF)              0.422E-05 Eh
+  damping / DIIS
+  -- Fock-DIIS undamped
+  -- Fock-DIIS subspace  4/ 5 used
+  -- predicted residual  0.104E-09
+  -- subsp coeff 1      -0.688E+00
+  -- subsp coeff 2       0.368E+01
+  -- subsp coeff 3      -0.721E+01
+  -- subsp coeff 4       0.522E+01
+  diagonalization of Fock matrix
+  complete!  208 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.897E-04
+  -- RMSDP                   0.115E-05
+  -- <S**2>                  0.00015
+  -- total alpha electron   35.00000
+  -- total beta electron    35.00000
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  70   -0.453885 <Sz> =  0.500
+  -- LUMO  71   -0.117296 <Sz> = -0.500
+  -- gap     0.336590
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -2491.452049
+  -- -- Kinetic                            1006.695536
+  -- -- Electron-nuclear attraction       -3494.472887
+  -- -- pVp-related                          -3.685838
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                   1007.465004
+  -- -- Coulomb                            1024.559458
+  -- -- HF Exchange                         -17.094454
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -71.885270
+  -- -<V>/<T>                                 1.989868
+  SCF energy (A.U.) = -1000.170068; delta E = -0.178E-03
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter  10
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.227E-06 Eh
+  -- RMS(FP-PF)              0.113E-07 Eh
+  damping / DIIS
+  -- Fock-DIIS undamped
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.392E-11
+  -- subsp coeff 1       0.136E-01
+  -- subsp coeff 2      -0.900E-01
+  -- subsp coeff 3       0.217E+00
+  -- subsp coeff 4      -0.192E+00
+  -- subsp coeff 5       0.105E+01
+  diagonalization of Fock matrix
+  complete!  208 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.717E-06
+  -- RMSDP                   0.267E-07
+  -- <S**2>                  0.00015
+  -- total alpha electron   35.00000
+  -- total beta electron    35.00000
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  70   -0.453885 <Sz> =  0.500
+  -- LUMO  71   -0.117296 <Sz> = -0.500
+  -- gap     0.336590
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -2491.452051
+  -- -- Kinetic                            1006.695539
+  -- -- Electron-nuclear attraction       -3494.472892
+  -- -- pVp-related                          -3.685838
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                   1007.464811
+  -- -- Coulomb                            1024.559257
+  -- -- HF Exchange                         -17.094446
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -71.885208
+  -- -<V>/<T>                                 1.989868
+  SCF energy (A.U.) = -1000.170201; delta E = -0.133E-03
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter  11
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.379E-07 Eh
+  -- RMS(FP-PF)              0.210E-08 Eh
+  damping / DIIS
+  -- Fock-DIIS undamped
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.142E-12
+  -- subsp coeff 1      -0.461E-02
+  -- subsp coeff 2       0.168E-01
+  -- subsp coeff 3      -0.169E-01
+  -- subsp coeff 4       0.271E-02
+  -- subsp coeff 5       0.100E+01
+  diagonalization of Fock matrix
+  complete!  208 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.120E-06
+  -- RMSDP                   0.450E-08
+  -- <S**2>                  0.00015
+  -- total alpha electron   35.00000
+  -- total beta electron    35.00000
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  70   -0.453885 <Sz> =  0.500
+  -- LUMO  71   -0.117296 <Sz> =  0.500
+  -- gap     0.336590
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -2491.452049
+  -- -- Kinetic                            1006.695538
+  -- -- Electron-nuclear attraction       -3494.472889
+  -- -- pVp-related                          -3.685838
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                   1007.464811
+  -- -- Coulomb                            1024.559257
+  -- -- HF Exchange                         -17.094446
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -71.885208
+  -- -<V>/<T>                                 1.989868
+  SCF energy (A.U.) = -1000.170199; delta E =  0.182E-05
+  SCF convergence tolerance not met
+ 
+ 
+  AVA SCF iter  12
+  construct AVA-2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mKSexccor
+  -- max|FP-PF|              0.774E-08 Eh
+  -- RMS(FP-PF)              0.576E-09 Eh
+  damping / DIIS
+  -- Fock-DIIS undamped
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.618E-14
+  -- subsp coeff 1      -0.280E-04
+  -- subsp coeff 2       0.702E-04
+  -- subsp coeff 3      -0.404E-01
+  -- subsp coeff 4       0.381E-01
+  -- subsp coeff 5       0.100E+01
+  diagonalization of Fock matrix
+  complete!  208 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.307E-07
+  -- RMSDP                   0.119E-08
+  -- <S**2>                  0.00015
+  -- total alpha electron   35.00000
+  -- total beta electron    35.00000
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  70   -0.453885 <Sz> =  0.500
+  -- LUMO  71   -0.117296 <Sz> = -0.500
+  -- gap     0.336590
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -2491.452048
+  -- -- Kinetic                            1006.695537
+  -- -- Electron-nuclear attraction       -3494.472888
+  -- -- pVp-related                          -3.685838
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                   1007.464810
+  -- -- Coulomb                            1024.559255
+  -- -- HF Exchange                         -17.094446
+  -- -- pVp-related Coulomb                   0.000000
+  -- -- pVp-related Exchange                  0.000000
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -71.885208
+  -- -<V>/<T>                                 1.989868
+  SCF energy (A.U.) = -1000.170200; delta E = -0.855E-06
+  SCF convergence tolerance met, SCF done!
+  diagonalization of Fock matrix
+  complete!  208 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  AVA SCF succeed!
+  ----------<SCF>----------
+ 
+ 
+ 
+        !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+        !!!!!!<ARVRA CONVERGENCE STAGE>!!!!!!
+        !!SCF settings:                    !!
+        !!-- maxiter   = 128               !!
+        !!-- conv_tol  = 0.100E-05         !!
+        !!-- res_tol   = 0.100E-05 Eh      !!
+        !!-- damp      = 0.700             !!
+        !!-- cutdamp   = 0.100E-01         !!
+        !!-- nodiis    = 008               !!
+        !!-- subsp     = 005               !!
+        !!-- diisdamp  = 0.700             !!
+        !!-- cutdiis   = 0.000E+00         !!
+        !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+        !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ 
+ 
+ 
+ 
+ 
+  ARVRA SCF iter   1
+  load density matrix from scalar convergence stage
+  -- <S**2>                  0.00015
+  -- total alpha electron   35.00000
+  -- total beta electron    35.00000
+  complete! stored in rho_m
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.343E+00 Eh
+  -- RMS(FP-PF)              0.342E-02 Eh
+  damping / DIIS
+  -- initial Fock (no mixing)
+  diagonalization of Fock matrix
+  complete!  208 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- <S**2>                  0.00013
+  -- total alpha electron   35.00000
+  -- total beta electron    35.00000
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  70   -0.441922 <Sz> =  0.500
+  -- LUMO  71   -0.099891 <Sz> =  0.500
+  -- gap     0.342031
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -2490.527178
+  -- -- Kinetic                            1004.534478
+  -- -- Electron-nuclear attraction       -3491.401000
+  -- -- pVp-related                          -3.671783
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                   1008.062014
+  -- -- Coulomb                            1024.043124
+  -- -- HF Exchange                         -17.083894
+  -- -- pVp-related Coulomb                   1.151303
+  -- -- pVp-related Exchange                 -0.048519
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -71.885208
+  -- -<V>/<T>                                 1.991594
+  SCF energy (A.U.) =  -998.648125
+ 
+ 
+  ARVRA SCF iter   2
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.824E-02 Eh
+  -- RMS(FP-PF)              0.197E-03 Eh
+  damping / DIIS
+  -- Fock damped  0.700
+  -- no DIIS acceleration
+  diagonalization of Fock matrix
+  complete!  208 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.245E-02
+  -- RMSDP                   0.432E-04
+  -- <S**2>                  0.00013
+  -- total alpha electron   35.00000
+  -- total beta electron    35.00000
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  70   -0.444238 <Sz> =  0.500
+  -- LUMO  71   -0.103176 <Sz> =  0.500
+  -- gap     0.341062
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -2490.709627
+  -- -- Kinetic                            1004.714164
+  -- -- Electron-nuclear attraction       -3491.762682
+  -- -- pVp-related                          -3.672236
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                   1007.660906
+  -- -- Coulomb                            1023.635104
+  -- -- HF Exchange                         -17.075241
+  -- -- pVp-related Coulomb                   1.149589
+  -- -- pVp-related Exchange                 -0.048545
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -71.797026
+  -- -<V>/<T>                                 1.991907
+  SCF energy (A.U.) =  -999.143501; delta E = -0.495E+00
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter   3
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.551E-02 Eh
+  -- RMS(FP-PF)              0.107E-03 Eh
+  damping / DIIS
+  -- Fock damped  0.700
+  -- no DIIS acceleration
+  diagonalization of Fock matrix
+  complete!  208 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.116E-02
+  -- RMSDP                   0.209E-04
+  -- <S**2>                  0.00013
+  -- total alpha electron   35.00000
+  -- total beta electron    35.00000
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  70   -0.445322 <Sz> =  0.500
+  -- LUMO  71   -0.104731 <Sz> =  0.500
+  -- gap     0.340590
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -2490.797884
+  -- -- Kinetic                            1004.804738
+  -- -- Electron-nuclear attraction       -3491.941268
+  -- -- pVp-related                          -3.672482
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                   1007.805961
+  -- -- Coulomb                            1023.782164
+  -- -- HF Exchange                         -17.077474
+  -- -- pVp-related Coulomb                   1.149821
+  -- -- pVp-related Exchange                 -0.048551
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -71.810164
+  -- -<V>/<T>                                 1.991775
+  SCF energy (A.U.) =  -999.099840; delta E =  0.437E-01
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter   4
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.371E-02 Eh
+  -- RMS(FP-PF)              0.613E-04 Eh
+  damping / DIIS
+  -- Fock damped  0.700
+  -- Fock-DIIS subspace filling  4/ 5
+  diagonalization of Fock matrix
+  complete!  208 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.544E-03
+  -- RMSDP                   0.102E-04
+  -- <S**2>                  0.00013
+  -- total alpha electron   35.00000
+  -- total beta electron    35.00000
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  70   -0.445824 <Sz> =  0.500
+  -- LUMO  71   -0.105464 <Sz> = -0.496
+  -- gap     0.340360
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -2490.840774
+  -- -- Kinetic                            1004.851138
+  -- -- Electron-nuclear attraction       -3492.030421
+  -- -- pVp-related                          -3.672619
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                   1007.876322
+  -- -- Coulomb                            1023.853513
+  -- -- HF Exchange                         -17.078578
+  -- -- pVp-related Coulomb                   1.149941
+  -- -- pVp-related Exchange                 -0.048553
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -71.816612
+  -- -<V>/<T>                                 1.991708
+  SCF energy (A.U.) =  -999.078816; delta E =  0.210E-01
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter   5
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.251E-02 Eh
+  -- RMS(FP-PF)              0.369E-04 Eh
+  damping / DIIS
+  -- Fock damped  0.700
+  -- Fock-DIIS subspace filling  5/ 5
+  diagonalization of Fock matrix
+  complete!  208 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.252E-03
+  -- RMSDP                   0.504E-05
+  -- <S**2>                  0.00013
+  -- total alpha electron   35.00000
+  -- total beta electron    35.00000
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  70   -0.446055 <Sz> =  0.500
+  -- LUMO  71   -0.105807 <Sz> =  0.500
+  -- gap     0.340248
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -2490.861731
+  -- -- Kinetic                            1004.875345
+  -- -- Electron-nuclear attraction       -3492.075507
+  -- -- pVp-related                          -3.672697
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                   1007.910627
+  -- -- Coulomb                            1023.888309
+  -- -- HF Exchange                         -17.079130
+  -- -- pVp-related Coulomb                   1.150003
+  -- -- pVp-related Exchange                 -0.048554
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -71.819809
+  -- -<V>/<T>                                 1.991674
+  SCF energy (A.U.) =  -999.068666; delta E =  0.101E-01
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter   6
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.170E-02 Eh
+  -- RMS(FP-PF)              0.231E-04 Eh
+  damping / DIIS
+  -- Fock damped  0.700
+  -- Fock-DIIS subspace filling  5/ 5
+  diagonalization of Fock matrix
+  complete!  208 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.114E-03
+  -- RMSDP                   0.255E-05
+  -- <S**2>                  0.00013
+  -- total alpha electron   35.00000
+  -- total beta electron    35.00000
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  70   -0.446159 <Sz> =  0.500
+  -- LUMO  71   -0.105966 <Sz> =  0.500
+  -- gap     0.340193
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -2490.872041
+  -- -- Kinetic                            1004.888235
+  -- -- Electron-nuclear attraction       -3492.098661
+  -- -- pVp-related                          -3.672743
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                   1007.927457
+  -- -- Coulomb                            1023.905387
+  -- -- HF Exchange                         -17.079411
+  -- -- pVp-related Coulomb                   1.150036
+  -- -- pVp-related Exchange                 -0.048555
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -71.821413
+  -- -<V>/<T>                                 1.991656
+  SCF energy (A.U.) =  -999.063750; delta E =  0.492E-02
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter   7
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.116E-02 Eh
+  -- RMS(FP-PF)              0.149E-04 Eh
+  damping / DIIS
+  -- Fock damped  0.650
+  -- Fock-DIIS subspace filling  5/ 5
+  diagonalization of Fock matrix
+  complete!  208 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.580E-04
+  -- RMSDP                   0.155E-05
+  -- <S**2>                  0.00013
+  -- total alpha electron   35.00000
+  -- total beta electron    35.00000
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  70   -0.446212 <Sz> =  0.500
+  -- LUMO  71   -0.106050 <Sz> =  0.500
+  -- gap     0.340162
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -2490.878006
+  -- -- Kinetic                            1004.896424
+  -- -- Electron-nuclear attraction       -3492.112783
+  -- -- pVp-related                          -3.672775
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                   1007.936238
+  -- -- Coulomb                            1023.914302
+  -- -- HF Exchange                         -17.079563
+  -- -- pVp-related Coulomb                   1.150055
+  -- -- pVp-related Exchange                 -0.048555
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -71.822228
+  -- -<V>/<T>                                 1.991646
+  SCF energy (A.U.) =  -999.061749; delta E =  0.200E-02
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter   8
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.730E-03 Eh
+  -- RMS(FP-PF)              0.893E-05 Eh
+  damping / DIIS
+  -- Fock damped  0.600
+  -- Fock-DIIS subspace filling  5/ 5
+  diagonalization of Fock matrix
+  complete!  208 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.318E-04
+  -- RMSDP                   0.836E-06
+  -- <S**2>                  0.00013
+  -- total alpha electron   35.00000
+  -- total beta electron    35.00000
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  70   -0.446231 <Sz> =  0.500
+  -- LUMO  71   -0.106083 <Sz> =  0.500
+  -- gap     0.340148
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -2490.880854
+  -- -- Kinetic                            1004.900951
+  -- -- Electron-nuclear attraction       -3492.120139
+  -- -- pVp-related                          -3.672795
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                   1007.941007
+  -- -- Coulomb                            1023.919147
+  -- -- HF Exchange                         -17.079651
+  -- -- pVp-related Coulomb                   1.150066
+  -- -- pVp-related Exchange                 -0.048556
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -71.822718
+  -- -<V>/<T>                                 1.991640
+  SCF energy (A.U.) =  -999.060319; delta E =  0.143E-02
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter   9
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.422E-03 Eh
+  -- RMS(FP-PF)              0.497E-05 Eh
+  damping / DIIS
+  -- Fock-DIIS undamped
+  -- Fock-DIIS subspace  3/ 5 used
+  -- predicted residual  0.352E-08
+  -- subsp coeff 1       0.113E+01
+  -- subsp coeff 2      -0.404E+01
+  -- subsp coeff 3       0.391E+01
+  diagonalization of Fock matrix
+  complete!  208 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.320E-04
+  -- RMSDP                   0.765E-06
+  -- <S**2>                  0.00013
+  -- total alpha electron   35.00000
+  -- total beta electron    35.00000
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  70   -0.446231 <Sz> =  0.500
+  -- LUMO  71   -0.106088 <Sz> =  0.500
+  -- gap     0.340144
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -2490.882526
+  -- -- Kinetic                            1004.904796
+  -- -- Electron-nuclear attraction       -3492.125633
+  -- -- pVp-related                          -3.672817
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                   1007.943473
+  -- -- Coulomb                            1023.921657
+  -- -- HF Exchange                         -17.079703
+  -- -- pVp-related Coulomb                   1.150074
+  -- -- pVp-related Exchange                 -0.048556
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -71.822968
+  -- -<V>/<T>                                 1.991636
+  SCF energy (A.U.) =  -999.059774; delta E =  0.545E-03
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter  10
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.199E-05 Eh
+  -- RMS(FP-PF)              0.760E-07 Eh
+  damping / DIIS
+  -- Fock-DIIS undamped
+  -- Fock-DIIS subspace  4/ 5 used
+  -- predicted residual  0.110E-10
+  -- subsp coeff 1       0.230E+00
+  -- subsp coeff 2      -0.779E+00
+  -- subsp coeff 3       0.712E+00
+  -- subsp coeff 4       0.836E+00
+  diagonalization of Fock matrix
+  complete!  208 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.126E-05
+  -- RMSDP                   0.308E-07
+  -- <S**2>                  0.00013
+  -- total alpha electron   35.00000
+  -- total beta electron    35.00000
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  70   -0.446230 <Sz> =  0.500
+  -- LUMO  71   -0.106086 <Sz> =  0.500
+  -- gap     0.340144
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -2490.882448
+  -- -- Kinetic                            1004.904764
+  -- -- Electron-nuclear attraction       -3492.125523
+  -- -- pVp-related                          -3.672817
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                   1007.944347
+  -- -- Coulomb                            1023.922548
+  -- -- HF Exchange                         -17.079724
+  -- -- pVp-related Coulomb                   1.150078
+  -- -- pVp-related Exchange                 -0.048556
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -71.823143
+  -- -<V>/<T>                                 1.991635
+  SCF energy (A.U.) =  -999.058997; delta E =  0.776E-03
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter  11
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.495E-07 Eh
+  -- RMS(FP-PF)              0.384E-08 Eh
+  damping / DIIS
+  -- Fock-DIIS undamped
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.136E-12
+  -- subsp coeff 1       0.294E-01
+  -- subsp coeff 2      -0.972E-01
+  -- subsp coeff 3       0.869E-01
+  -- subsp coeff 4       0.125E+00
+  -- subsp coeff 5       0.856E+00
+  diagonalization of Fock matrix
+  complete!  208 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.691E-07
+  -- RMSDP                   0.199E-08
+  -- <S**2>                  0.00013
+  -- total alpha electron   35.00000
+  -- total beta electron    35.00000
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  70   -0.446230 <Sz> =  0.500
+  -- LUMO  71   -0.106086 <Sz> =  0.500
+  -- gap     0.340144
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -2490.882445
+  -- -- Kinetic                            1004.904759
+  -- -- Electron-nuclear attraction       -3492.125514
+  -- -- pVp-related                          -3.672817
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                   1007.944304
+  -- -- Coulomb                            1023.922505
+  -- -- HF Exchange                         -17.079723
+  -- -- pVp-related Coulomb                   1.150078
+  -- -- pVp-related Exchange                 -0.048556
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -71.823139
+  -- -<V>/<T>                                 1.991635
+  SCF energy (A.U.) =  -999.059033; delta E = -0.352E-04
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter  12
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.152E-07 Eh
+  -- RMS(FP-PF)              0.950E-09 Eh
+  damping / DIIS
+  -- Fock-DIIS undamped
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.194E-13
+  -- subsp coeff 1       0.326E-03
+  -- subsp coeff 2      -0.601E-03
+  -- subsp coeff 3       0.643E-02
+  -- subsp coeff 4       0.180E+00
+  -- subsp coeff 5       0.814E+00
+  diagonalization of Fock matrix
+  complete!  208 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.814E-07
+  -- RMSDP                   0.104E-08
+  -- <S**2>                  0.00013
+  -- total alpha electron   35.00000
+  -- total beta electron    35.00000
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  70   -0.446230 <Sz> =  0.500
+  -- LUMO  71   -0.106086 <Sz> =  0.500
+  -- gap     0.340144
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -2490.882444
+  -- -- Kinetic                            1004.904760
+  -- -- Electron-nuclear attraction       -3492.125515
+  -- -- pVp-related                          -3.672817
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                   1007.944302
+  -- -- Coulomb                            1023.922503
+  -- -- HF Exchange                         -17.079723
+  -- -- pVp-related Coulomb                   1.150078
+  -- -- pVp-related Exchange                 -0.048556
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -71.823138
+  -- -<V>/<T>                                 1.991635
+  SCF energy (A.U.) =  -999.059034; delta E = -0.120E-05
+  SCF convergence tolerance not met
+ 
+ 
+  ARVRA SCF iter  13
+  construct AVA- ARVRA- 2e Fock matrices
+  complete! stored in mHFcol, mHFexc
+  mpVpcol_11, mpVpexc_11, mpVpcol_22, mpVpexc_22
+  mKSexccor
+  -- max|FP-PF|              0.156E-07 Eh
+  -- RMS(FP-PF)              0.913E-09 Eh
+  damping / DIIS
+  -- Fock-DIIS undamped
+  -- Fock-DIIS subspace  5/ 5 used
+  -- predicted residual  0.452E-15
+  -- subsp coeff 1      -0.959E-05
+  -- subsp coeff 2       0.178E-02
+  -- subsp coeff 3       0.207E-01
+  -- subsp coeff 4       0.500E+00
+  -- subsp coeff 5       0.478E+00
+  diagonalization of Fock matrix
+  complete!  208 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  construct new density matrix
+  -- maxDP                   0.386E-07
+  -- RMSDP                   0.497E-09
+  -- <S**2>                  0.00013
+  -- total alpha electron   35.00000
+  -- total beta electron    35.00000
+  complete! stored in rho_m
+  frontier orbital energy (A.U.)
+  -- HOMO  70   -0.446230 <Sz> =  0.500
+  -- LUMO  71   -0.106086 <Sz> =  0.500
+  -- gap     0.340144
+  calculate energy components (A.U.)
+  -- One-electron (core) energy           -2490.882445
+  -- -- Kinetic                            1004.904759
+  -- -- Electron-nuclear attraction       -3492.125515
+  -- -- pVp-related                          -3.672817
+  -- -- SRTP correction                       0.000000
+  -- Two-electron energy                   1007.944302
+  -- -- Coulomb                            1023.922503
+  -- -- HF Exchange                         -17.079723
+  -- -- pVp-related Coulomb                   1.150078
+  -- -- pVp-related Exchange                 -0.048556
+  -- KS Exchange (x_func)                     0.000000
+  -- KS Correlation (c_func)                  0.000000
+  -- KS Exchange-Correlation (xc_func)      -71.823138
+  -- -<V>/<T>                                 1.991635
+  SCF energy (A.U.) =  -999.059034; delta E = -0.619E-06
+  SCF convergence tolerance met, SCF done!
+  diagonalization of Fock matrix
+  complete!  208 eigenvectors found
+  generate and dump AO2MO to .ao2mo file
+  SCF succeed!
+ 
+ 
+  =============================================================
+                     Molecular Information
+  =============================================================
+  Total electronic energy / Eh                  ... -999.059034
+  Nuclear repulsive energy / Eh                 ...  555.702247
+  One-electron energy / Eh                      ...-2490.882445
+  -- Kinetic energy / Eh                        ... 1004.904759
+  -- Electron-nuclear attraction energy / Eh    ...-3492.125515
+  -- pVp-related energy / Eh                    ...   -3.672817
+  -- SRTP correction energy / Eh                ...    0.000000
+  Two-electron energy / Eh                      ... 1007.944302
+  -- HF Coulomb energy / Eh                     ... 1023.922503
+  -- HF Exchange energy / Eh                    ...  -17.079723
+  -- pVp-related Coulomb energy / Eh            ...    1.150078
+  -- pVp-related Exchange energy / Eh           ...   -0.048556
+  KS Exchange energy (x_func) / Eh              ...    0.000000
+  KS Correlation energy (c_func) / Eh           ...    0.000000
+  KS Exchange-Correlation energy (xc_func) / Eh ...  -71.823138
+  Virial ratio (-<V>/<T>)                       ...    1.991635
+  -- Note: relativistic calculation causes the
+  -- Virial ratio to deviate (usually below) 2.0
+  Total Alpha electron                          ...   35.000000
+  Total Beta electron                           ...   35.000000
+  <Sz*(Sz+1)> / hbar**2                         ...    0.000000
+  <S**2> / hbar**2                              ...    0.000134
+  -- Note: there is little theoretical justification
+  -- to calculate <S**2> in a DFT calculation.
+  =============================================================
+ 
+ 
+ 
+  =============================================================
+                  Time-Reversal Symmetry Space
+  =============================================================
+  singular vales (lambdas) of Kramers overlap matrix:
+       1.000000     1.000000     1.000000     1.000000     1.000000
+       1.000000     1.000000     1.000000     1.000000     1.000000
+       1.000000     1.000000     1.000000     1.000000     1.000000
+       1.000000     1.000000     1.000000     1.000000     1.000000
+       1.000000     1.000000     1.000000     1.000000     1.000000
+       1.000000     1.000000     1.000000     1.000000     1.000000
+       1.000000     1.000000     1.000000     1.000000     1.000000
+       1.000000     1.000000     1.000000     1.000000     1.000000
+       1.000000     1.000000     1.000000     1.000000     1.000000
+       1.000000     1.000000     1.000000     1.000000     1.000000
+       1.000000     1.000000     1.000000     1.000000     1.000000
+       1.000000     1.000000     1.000000     1.000000     1.000000
+       1.000000     1.000000     1.000000     1.000000     1.000000
+       1.000000     1.000000     1.000000     1.000000     1.000000
+  occupied space already satisfies time-reversal symmetry
+  =============================================================
+ 
+ 
+ 
+  =============================================================
+                   Rotation Group Integration
+  =============================================================
+  basical S_mult = 1, S_z = 0/2
+  |S^0| (basical configuration)                 ... 0.99991E+00
+  |T^1|                                         ... 0.24913E-04
+  |T^0|                                         ... 0.41978E-04
+  |T^-1|                                        ... 0.24913E-04
+  =============================================================
+ 
+ 
+ 
+  =============================================================
+                 Canonical Orbital Information
+  =============================================================
+  HOMO-069   energy / Eh                       ...   -89.829513
+  #001       <S**2> / hbar**2                  ...     0.750000
+             <Sz> / hbar                       ...     0.500000
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #01 L=0      S #01    ( 0.895860,-0.307759)
+  HOMO-068   energy / Eh                       ...   -89.829513
+  #002       <S**2> / hbar**2                  ...     0.750000
+             <Sz> / hbar                       ...    -0.500000
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #01 L=0      S #01    ( 0.000094,-0.947249)
+  HOMO-067   energy / Eh                       ...   -24.777713
+  #003       <S**2> / hbar**2                  ...     0.749987
+             <Sz> / hbar                       ...    -0.499994
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #01 L=0      F #02    (-0.000711, 0.402615)
+             --   B #01 L=0      F #03    (-0.000713, 0.403277)
+             --   B #01 L=0      F #04    (-0.000712, 0.402728)
+             --   B #01 L=0      F #05    (-0.000712, 0.403184)
+             --   B #01 L=0      F #06    (-0.000713, 0.403264)
+             --   B #01 L=0      F #07    (-0.000712, 0.403169)
+  HOMO-066   energy / Eh                       ...   -24.777713
+  #004       <S**2> / hbar**2                  ...     0.749987
+             <Sz> / hbar                       ...     0.499994
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #01 L=0      F #02    (-0.000409, 0.402615)
+             --   A #01 L=0      F #03    (-0.000410, 0.403277)
+             --   A #01 L=0      F #04    (-0.000409, 0.402728)
+             --   A #01 L=0      F #05    (-0.000410, 0.403185)
+             --   A #01 L=0      F #06    (-0.000410, 0.403264)
+             --   A #01 L=0      F #07    (-0.000410, 0.403170)
+  HOMO-065   energy / Eh                       ...   -24.777435
+  #005       <S**2> / hbar**2                  ...     0.749663
+             <Sz> / hbar                       ...     0.499663
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #01 L=0      F #03    (-0.110085,-0.509246)
+             --   A #01 L=0      F #05    (-0.454338, 0.098230)
+             --   A #01 L=0      F #06    ( 0.110093, 0.509243)
+             --   A #01 L=0      F #07    ( 0.454338,-0.098221)
+  HOMO-064   energy / Eh                       ...   -24.777435
+  #006       <S**2> / hbar**2                  ...     0.749663
+             <Sz> / hbar                       ...    -0.499663
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #01 L=0      F #03    ( 0.521009,-0.000004)
+             --   B #01 L=0      F #05    (-0.000011, 0.464836)
+             --   B #01 L=0      F #06    (-0.521008,-0.000005)
+             --   B #01 L=0      F #07    ( 0.000002,-0.464834)
+  HOMO-063   energy / Eh                       ...   -24.777434
+  #007       <S**2> / hbar**2                  ...     0.505052
+             <Sz> / hbar                       ...     0.071202
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #01 L=0      F #02    ( 0.416581,-0.187972)
+             --   A #01 L=0      F #03    (-0.141877,-0.314425)
+             --   B #01 L=0      F #04    (-0.416591, 0.187977)
+             --   A #01 L=0      F #05    ( 0.363913,-0.164208)
+             --   A #01 L=0      F #06    ( 0.141869, 0.314425)
+             --   A #01 L=0      F #07    (-0.363909, 0.164211)
+  HOMO-062   energy / Eh                       ...   -24.777434
+  #008       <S**2> / hbar**2                  ...     0.505052
+             <Sz> / hbar                       ...    -0.071202
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #01 L=0      F #02    (-0.000004, 0.457027)
+             --   B #01 L=0      F #03    ( 0.344952, 0.000003)
+             --   A #01 L=0      F #04    ( 0.000004,-0.457038)
+             --   B #01 L=0      F #05    ( 0.000005,-0.399245)
+             --   B #01 L=0      F #06    (-0.344949, 0.000004)
+             --   B #01 L=0      F #07    (-0.000009, 0.399243)
+  HOMO-061   energy / Eh                       ...   -24.777433
+  #009       <S**2> / hbar**2                  ...     0.505031
+             <Sz> / hbar                       ...    -0.070981
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #01 L=0      F #02    ( 0.375125, 0.371110)
+             --   A #01 L=0      F #03    (-0.219193, 0.221567)
+             --   B #01 L=0      F #04    (-0.375134,-0.371120)
+             --   A #01 L=0      F #05    (-0.237992,-0.235446)
+             --   A #01 L=0      F #06    ( 0.219197,-0.221562)
+             --   A #01 L=0      F #07    ( 0.237995, 0.235442)
+  HOMO-060   energy / Eh                       ...   -24.777433
+  #010       <S**2> / hbar**2                  ...     0.505031
+             <Sz> / hbar                       ...     0.070981
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #01 L=0      F #02    (-0.000002, 0.527676)
+             --   B #01 L=0      F #03    (-0.311669,-0.000003)
+             --   A #01 L=0      F #04    ( 0.000002,-0.527689)
+             --   B #01 L=0      F #05    (-0.000000, 0.334776)
+             --   B #01 L=0      F #06    ( 0.311668,-0.000004)
+             --   B #01 L=0      F #07    ( 0.000005,-0.334775)
+  HOMO-059   energy / Eh                       ...   -24.776989
+  #011       <S**2> / hbar**2                  ...     0.749484
+             <Sz> / hbar                       ...    -0.499741
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #01 L=0      F #03    (-0.000708, 0.512925)
+             --   B #01 L=0      F #05    ( 0.000653,-0.472576)
+             --   B #01 L=0      F #06    (-0.000708, 0.512936)
+             --   B #01 L=0      F #07    ( 0.000653,-0.472586)
+  HOMO-058   energy / Eh                       ...   -24.776989
+  #012       <S**2> / hbar**2                  ...     0.749484
+             <Sz> / hbar                       ...     0.499741
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #01 L=0      F #03    (-0.046535, 0.510811)
+             --   A #01 L=0      F #05    ( 0.042875,-0.470627)
+             --   A #01 L=0      F #06    (-0.046536, 0.510821)
+             --   A #01 L=0      F #07    ( 0.042876,-0.470638)
+  HOMO-057   energy / Eh                       ...   -24.776988
+  #013       <S**2> / hbar**2                  ...     0.748977
+             <Sz> / hbar                       ...    -0.499458
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #01 L=0      F #02    (-0.000259,-0.569212)
+             --   B #01 L=0      F #03    ( 0.000113, 0.249156)
+             --   B #01 L=0      F #04    (-0.000259,-0.569112)
+             --   B #01 L=0      F #05    ( 0.000145, 0.319229)
+             --   B #01 L=0      F #06    ( 0.000113, 0.249162)
+             --   B #01 L=0      F #07    ( 0.000145, 0.319237)
+  HOMO-056   energy / Eh                       ...   -24.776988
+  #014       <S**2> / hbar**2                  ...     0.748977
+             <Sz> / hbar                       ...     0.499458
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #01 L=0      F #02    ( 0.191236,-0.536126)
+             --   A #01 L=0      F #03    (-0.083708, 0.234674)
+             --   A #01 L=0      F #04    ( 0.191202,-0.536031)
+             --   A #01 L=0      F #05    (-0.107250, 0.300673)
+             --   A #01 L=0      F #06    (-0.083710, 0.234679)
+             --   A #01 L=0      F #07    (-0.107253, 0.300681)
+  HOMO-055   energy / Eh                       ...    -8.435283
+  #015       <S**2> / hbar**2                  ...     0.749980
+             <Sz> / hbar                       ...    -0.499982
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #01 L=0      S #01    (-0.000321,-0.290784)
+             --   B #02 L=0      S #01    (-0.000121,-0.109790)
+             --   B #03 L=0      S #01    ( 0.000638, 0.578648)
+             --   B #04 L=0      S #01    ( 0.000563, 0.511029)
+  HOMO-054   energy / Eh                       ...    -8.435283
+  #016       <S**2> / hbar**2                  ...     0.749980
+             <Sz> / hbar                       ...     0.499982
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #01 L=0      S #01    ( 0.270424,-0.106893)
+             --   A #02 L=0      S #01    ( 0.102103,-0.040359)
+             --   A #03 L=0      S #01    (-0.538133, 0.212713)
+             --   A #04 L=0      S #01    (-0.475248, 0.187855)
+  HOMO-053   energy / Eh                       ...    -6.405740
+  #017       <S**2> / hbar**2                  ...     0.530434
+             <Sz> / hbar                       ...    -0.174453
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #07 L=1      S #01    (-0.000000,-0.572326)
+             --   B #08 L=1      S #01    ( 0.572322,-0.000000)
+             --   A #09 L=1      S #01    (-0.000000,-0.562321)
+  HOMO-052   energy / Eh                       ...    -6.405740
+  #018       <S**2> / hbar**2                  ...     0.530434
+             <Sz> / hbar                       ...     0.174453
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #07 L=1      S #01    (-0.558368,-0.125629)
+             --   A #08 L=1      S #01    (-0.125628, 0.558364)
+             --   B #09 L=1      S #01    ( 0.548607, 0.123433)
+  HOMO-051   energy / Eh                       ...    -6.357816
+  #019       <S**2> / hbar**2                  ...     0.530434
+             <Sz> / hbar                       ...     0.174453
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #07 L=1      S #01    (-0.000000,-0.397080)
+             --   B #08 L=1      S #01    ( 0.396950,-0.000000)
+             --   A #09 L=1      S #01    ( 0.000000, 0.808143)
+  HOMO-050   energy / Eh                       ...    -6.357816
+  #020       <S**2> / hbar**2                  ...     0.530434
+             <Sz> / hbar                       ...    -0.174453
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #07 L=1      S #01    ( 0.389598, 0.076721)
+             --   A #08 L=1      S #01    ( 0.076696,-0.389470)
+             --   B #09 L=1      S #01    ( 0.792915, 0.156144)
+  HOMO-049   energy / Eh                       ...    -6.356698
+  #021       <S**2> / hbar**2                  ...     0.750000
+             <Sz> / hbar                       ...     0.500000
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #07 L=1      S #01    (-0.623384,-0.308971)
+             --   A #08 L=1      S #01    ( 0.309005,-0.623454)
+  HOMO-048   energy / Eh                       ...    -6.356698
+  #022       <S**2> / hbar**2                  ...     0.750000
+             <Sz> / hbar                       ...    -0.500000
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #07 L=1      S #01    (-0.000000, 0.695752)
+             --   B #08 L=1      S #01    ( 0.695829, 0.000000)
+  HOMO-047   energy / Eh                       ...    -1.404462
+  #023       <S**2> / hbar**2                  ...     0.749992
+             <Sz> / hbar                       ...     0.499995
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #03 L=0      S #01    (-0.074353,-0.120905)
+             --   A #04 L=0      S #01    (-0.087460,-0.142218)
+             --   A #05 L=0      S #01    ( 0.238544, 0.387895)
+             --   A #02 L=0      F #02    ( 0.099514, 0.161818)
+             --   A #03 L=0      F #02    ( 0.069812, 0.113521)
+             --   A #02 L=0      F #03    ( 0.099514, 0.161819)
+             --   A #03 L=0      F #03    ( 0.069813, 0.113522)
+             --   A #02 L=0      F #04    ( 0.099514, 0.161818)
+             --   A #03 L=0      F #04    ( 0.069813, 0.113522)
+             --   A #02 L=0      F #05    ( 0.099514, 0.161819)
+             --   A #03 L=0      F #05    ( 0.069813, 0.113522)
+             --   A #02 L=0      F #06    ( 0.099514, 0.161819)
+             --   A #03 L=0      F #06    ( 0.069813, 0.113522)
+             --   A #02 L=0      F #07    ( 0.099514, 0.161819)
+             --   A #03 L=0      F #07    ( 0.069813, 0.113522)
+  HOMO-046   energy / Eh                       ...    -1.404462
+  #024       <S**2> / hbar**2                  ...     0.749992
+             <Sz> / hbar                       ...    -0.499995
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #03 L=0      S #01    (-0.000254, 0.141938)
+             --   B #04 L=0      S #01    (-0.000299, 0.166958)
+             --   B #05 L=0      S #01    ( 0.000815,-0.455373)
+             --   B #02 L=0      F #02    ( 0.000340,-0.189968)
+             --   B #03 L=0      F #02    ( 0.000239,-0.133270)
+             --   B #02 L=0      F #03    ( 0.000340,-0.189969)
+             --   B #03 L=0      F #03    ( 0.000239,-0.133271)
+             --   B #02 L=0      F #04    ( 0.000340,-0.189968)
+             --   B #03 L=0      F #04    ( 0.000239,-0.133270)
+             --   B #02 L=0      F #05    ( 0.000340,-0.189969)
+             --   B #03 L=0      F #05    ( 0.000239,-0.133270)
+             --   B #02 L=0      F #06    ( 0.000340,-0.189969)
+             --   B #03 L=0      F #06    ( 0.000239,-0.133270)
+             --   B #02 L=0      F #07    ( 0.000340,-0.189969)
+             --   B #03 L=0      F #07    ( 0.000239,-0.133271)
+  HOMO-045   energy / Eh                       ...    -1.275579
+  #025       <S**2> / hbar**2                  ...     0.532646
+             <Sz> / hbar                       ...    -0.180682
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #01 L=0      F #02    ( 0.000002,-0.115973)
+             --   A #02 L=0      F #02    (-0.000004, 0.226436)
+             --   A #03 L=0      F #02    (-0.000003, 0.175686)
+             --   B #01 L=0      F #03    ( 0.119736,-0.000000)
+             --   B #02 L=0      F #03    (-0.233782, 0.000000)
+             --   B #03 L=0      F #03    (-0.181386, 0.000000)
+             --   A #01 L=0      F #04    (-0.000002, 0.115973)
+             --   A #02 L=0      F #04    ( 0.000004,-0.226436)
+             --   A #03 L=0      F #04    ( 0.000003,-0.175686)
+             --   B #01 L=0      F #05    ( 0.000005,-0.119724)
+             --   B #02 L=0      F #05    (-0.000009, 0.233758)
+             --   B #03 L=0      F #05    (-0.000007, 0.181367)
+             --   B #01 L=0      F #06    (-0.119736, 0.000000)
+             --   B #02 L=0      F #06    ( 0.233782,-0.000000)
+             --   B #03 L=0      F #06    ( 0.181385,-0.000000)
+             --   B #01 L=0      F #07    (-0.000005, 0.119724)
+             --   B #02 L=0      F #07    ( 0.000010,-0.233758)
+             --   B #03 L=0      F #07    ( 0.000007,-0.181367)
+  HOMO-044   energy / Eh                       ...    -1.275579
+  #026       <S**2> / hbar**2                  ...     0.532646
+             <Sz> / hbar                       ...     0.180682
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #01 L=0      F #02    (-0.086363, 0.077403)
+             --   B #02 L=0      F #02    ( 0.168622,-0.151129)
+             --   B #03 L=0      F #02    ( 0.130830,-0.117257)
+             --   A #01 L=0      F #03    (-0.079913,-0.089166)
+             --   A #02 L=0      F #03    ( 0.156029, 0.174096)
+             --   A #03 L=0      F #03    ( 0.121058, 0.135076)
+             --   B #01 L=0      F #04    ( 0.086363,-0.077404)
+             --   B #02 L=0      F #04    (-0.168622, 0.151129)
+             --   B #03 L=0      F #04    (-0.130830, 0.117257)
+             --   A #01 L=0      F #05    ( 0.089154,-0.079908)
+             --   A #02 L=0      F #05    (-0.174071, 0.156019)
+             --   A #03 L=0      F #05    (-0.135057, 0.121051)
+             --   A #01 L=0      F #06    ( 0.079913, 0.089166)
+             --   A #02 L=0      F #06    (-0.156029,-0.174096)
+             --   A #03 L=0      F #06    (-0.121058,-0.135076)
+             --   A #01 L=0      F #07    (-0.089154, 0.079908)
+             --   A #02 L=0      F #07    ( 0.174071,-0.156020)
+             --   A #03 L=0      F #07    ( 0.135057,-0.121051)
+  HOMO-043   energy / Eh                       ...    -1.275208
+  #027       <S**2> / hbar**2                  ...     0.532638
+             <Sz> / hbar                       ...     0.180670
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #12 L=1      S #01    (-0.000074, 0.133630)
+             --   A #01 L=0      F #02    ( 0.000094,-0.169423)
+             --   A #02 L=0      F #02    (-0.000183, 0.330800)
+             --   A #03 L=0      F #02    (-0.000142, 0.256567)
+             --   B #02 L=0      F #03    ( 0.160435,-0.000000)
+             --   B #03 L=0      F #03    ( 0.124432,-0.000000)
+             --   A #01 L=0      F #04    (-0.000094, 0.169423)
+             --   A #02 L=0      F #04    ( 0.000183,-0.330801)
+             --   A #03 L=0      F #04    ( 0.000142,-0.256568)
+             --   B #02 L=0      F #05    ( 0.000177,-0.159984)
+             --   B #03 L=0      F #05    ( 0.000137,-0.124082)
+             --   B #02 L=0      F #06    (-0.160435,-0.000000)
+             --   B #03 L=0      F #06    (-0.124432,-0.000000)
+             --   B #02 L=0      F #07    (-0.000177, 0.159984)
+             --   B #03 L=0      F #07    (-0.000137, 0.124083)
+  HOMO-042   energy / Eh                       ...    -1.275208
+  #028       <S**2> / hbar**2                  ...     0.532638
+             <Sz> / hbar                       ...    -0.180670
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #12 L=1      S #01    ( 0.123520,-0.050988)
+             --   B #01 L=0      F #02    (-0.156605, 0.064645)
+             --   B #02 L=0      F #02    ( 0.305773,-0.126221)
+             --   B #03 L=0      F #02    ( 0.237156,-0.097896)
+             --   A #02 L=0      F #03    (-0.061134,-0.148331)
+             --   A #03 L=0      F #03    (-0.047415,-0.115044)
+             --   B #01 L=0      F #04    ( 0.156605,-0.064646)
+             --   B #02 L=0      F #04    (-0.305773, 0.126221)
+             --   B #03 L=0      F #04    (-0.237157, 0.097897)
+             --   A #02 L=0      F #05    ( 0.147846,-0.061126)
+             --   A #03 L=0      F #05    ( 0.114669,-0.047409)
+             --   A #02 L=0      F #06    ( 0.061134, 0.148331)
+             --   A #03 L=0      F #06    ( 0.047415, 0.115044)
+             --   A #02 L=0      F #07    (-0.147846, 0.061126)
+             --   A #03 L=0      F #07    (-0.114669, 0.047409)
+  HOMO-041   energy / Eh                       ...    -1.275194
+  #029       <S**2> / hbar**2                  ...     0.749999
+             <Sz> / hbar                       ...    -0.499999
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #10 L=1      S #01    ( 0.000044,-0.114521)
+             --   B #11 L=1      S #01    (-0.114410,-0.000000)
+             --   B #01 L=0      F #03    ( 0.145143, 0.000000)
+             --   B #02 L=0      F #03    (-0.283393,-0.000000)
+             --   B #03 L=0      F #03    (-0.219796,-0.000000)
+             --   B #01 L=0      F #05    (-0.000056, 0.145284)
+             --   B #02 L=0      F #05    ( 0.000109,-0.283668)
+             --   B #03 L=0      F #05    ( 0.000085,-0.220010)
+             --   B #01 L=0      F #06    (-0.145143,-0.000000)
+             --   B #02 L=0      F #06    ( 0.283393, 0.000000)
+             --   B #03 L=0      F #06    ( 0.219796, 0.000000)
+             --   B #01 L=0      F #07    ( 0.000056,-0.145284)
+             --   B #02 L=0      F #07    (-0.000109, 0.283669)
+             --   B #03 L=0      F #07    (-0.000084, 0.220010)
+  HOMO-040   energy / Eh                       ...    -1.275194
+  #030       <S**2> / hbar**2                  ...     0.749999
+             <Sz> / hbar                       ...     0.499999
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #10 L=1      S #01    (-0.113273,-0.016861)
+             --   A #11 L=1      S #01    ( 0.016888,-0.113157)
+             --   A #01 L=0      F #03    (-0.021424, 0.143553)
+             --   A #02 L=0      F #03    ( 0.041830,-0.280289)
+             --   A #03 L=0      F #03    ( 0.032443,-0.217388)
+             --   A #01 L=0      F #05    ( 0.143701, 0.021390)
+             --   A #02 L=0      F #05    (-0.280577,-0.041763)
+             --   A #03 L=0      F #05    (-0.217612,-0.032391)
+             --   A #01 L=0      F #06    ( 0.021424,-0.143553)
+             --   A #02 L=0      F #06    (-0.041830, 0.280289)
+             --   A #03 L=0      F #06    (-0.032443, 0.217388)
+             --   A #01 L=0      F #07    (-0.143701,-0.021390)
+             --   A #02 L=0      F #07    ( 0.280577, 0.041764)
+             --   A #03 L=0      F #07    ( 0.217612, 0.032391)
+  HOMO-039   energy / Eh                       ...    -1.222462
+  #031       <S**2> / hbar**2                  ...     0.749903
+             <Sz> / hbar                       ...    -0.499941
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #01 L=0      F #03    (-0.000285, 0.157943)
+             --   B #02 L=0      F #03    ( 0.000571,-0.316549)
+             --   B #03 L=0      F #03    ( 0.000399,-0.221021)
+             --   B #01 L=0      F #05    ( 0.000279,-0.154724)
+             --   B #02 L=0      F #05    (-0.000559, 0.310099)
+             --   B #03 L=0      F #05    (-0.000390, 0.216518)
+             --   B #01 L=0      F #06    (-0.000285, 0.157943)
+             --   B #02 L=0      F #06    ( 0.000571,-0.316549)
+             --   B #03 L=0      F #06    ( 0.000399,-0.221022)
+             --   B #01 L=0      F #07    ( 0.000279,-0.154724)
+             --   B #02 L=0      F #07    (-0.000559, 0.310098)
+             --   B #03 L=0      F #07    (-0.000390, 0.216517)
+  HOMO-038   energy / Eh                       ...    -1.222462
+  #032       <S**2> / hbar**2                  ...     0.749903
+             <Sz> / hbar                       ...     0.499941
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #01 L=0      F #03    (-0.093494,-0.127298)
+             --   A #02 L=0      F #03    ( 0.187381, 0.255131)
+             --   A #03 L=0      F #03    ( 0.130834, 0.178138)
+             --   A #01 L=0      F #05    ( 0.091589, 0.124704)
+             --   A #02 L=0      F #05    (-0.183563,-0.249932)
+             --   A #03 L=0      F #05    (-0.128167,-0.174508)
+             --   A #01 L=0      F #06    (-0.093494,-0.127298)
+             --   A #02 L=0      F #06    ( 0.187382, 0.255131)
+             --   A #03 L=0      F #06    ( 0.130834, 0.178138)
+             --   A #01 L=0      F #07    ( 0.091589, 0.124704)
+             --   A #02 L=0      F #07    (-0.183562,-0.249932)
+             --   A #03 L=0      F #07    (-0.128167,-0.174508)
+  HOMO-037   energy / Eh                       ...    -1.222462
+  #033       <S**2> / hbar**2                  ...     0.750000
+             <Sz> / hbar                       ...    -0.500000
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #01 L=0      F #02    ( 0.000159, 0.180524)
+             --   B #02 L=0      F #02    (-0.000319,-0.361807)
+             --   B #03 L=0      F #02    (-0.000223,-0.252621)
+             --   B #02 L=0      F #03    ( 0.000154, 0.175316)
+             --   B #03 L=0      F #03    ( 0.000108, 0.122410)
+             --   B #01 L=0      F #04    ( 0.000159, 0.180524)
+             --   B #02 L=0      F #04    (-0.000319,-0.361806)
+             --   B #03 L=0      F #04    (-0.000223,-0.252621)
+             --   B #02 L=0      F #05    ( 0.000165, 0.186490)
+             --   B #03 L=0      F #05    ( 0.000115, 0.130211)
+             --   B #02 L=0      F #06    ( 0.000154, 0.175316)
+             --   B #03 L=0      F #06    ( 0.000108, 0.122410)
+             --   B #02 L=0      F #07    ( 0.000165, 0.186489)
+             --   B #03 L=0      F #07    ( 0.000115, 0.130211)
+  HOMO-036   energy / Eh                       ...    -1.222462
+  #034       <S**2> / hbar**2                  ...     0.750000
+             <Sz> / hbar                       ...     0.500000
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #01 L=0      F #02    (-0.069864,-0.166457)
+             --   A #02 L=0      F #02    ( 0.140022, 0.333613)
+             --   A #03 L=0      F #02    ( 0.097767, 0.232936)
+             --   A #02 L=0      F #03    (-0.067849,-0.161655)
+             --   A #03 L=0      F #03    (-0.047374,-0.112871)
+             --   A #01 L=0      F #04    (-0.069864,-0.166457)
+             --   A #02 L=0      F #04    ( 0.140022, 0.333613)
+             --   A #03 L=0      F #04    ( 0.097767, 0.232936)
+             --   A #02 L=0      F #05    (-0.072173,-0.171958)
+             --   A #03 L=0      F #05    (-0.050393,-0.120065)
+             --   A #02 L=0      F #06    (-0.067849,-0.161655)
+             --   A #03 L=0      F #06    (-0.047374,-0.112871)
+             --   A #02 L=0      F #07    (-0.072173,-0.171958)
+             --   A #03 L=0      F #07    (-0.050392,-0.120065)
+  HOMO-035   energy / Eh                       ...    -0.833444
+  #035       <S**2> / hbar**2                  ...     0.749990
+             <Sz> / hbar                       ...     0.499991
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #03 L=0      S #01    ( 0.198706,-0.017648)
+             --   A #04 L=0      S #01    ( 0.230590,-0.020479)
+             --   A #05 L=0      S #01    (-0.763591, 0.067817)
+             --   A #02 L=0      F #02    ( 0.171112,-0.015197)
+             --   A #03 L=0      F #02    ( 0.126046,-0.011195)
+             --   A #06 L=1      F #02    ( 0.134989,-0.011989)
+             --   A #02 L=0      F #03    ( 0.171112,-0.015197)
+             --   A #03 L=0      F #03    ( 0.126046,-0.011195)
+             --   A #05 L=1      F #03    ( 0.134990,-0.011989)
+             --   A #02 L=0      F #04    ( 0.171112,-0.015197)
+             --   A #03 L=0      F #04    ( 0.126046,-0.011195)
+             --   A #06 L=1      F #04    (-0.134989, 0.011989)
+             --   A #02 L=0      F #05    ( 0.171111,-0.015197)
+             --   A #03 L=0      F #05    ( 0.126046,-0.011195)
+             --   A #04 L=1      F #05    ( 0.134990,-0.011989)
+             --   A #02 L=0      F #06    ( 0.171111,-0.015197)
+             --   A #03 L=0      F #06    ( 0.126046,-0.011195)
+             --   A #05 L=1      F #06    (-0.134990, 0.011989)
+             --   A #02 L=0      F #07    ( 0.171112,-0.015197)
+             --   A #03 L=0      F #07    ( 0.126046,-0.011195)
+             --   A #04 L=1      F #07    (-0.134990, 0.011989)
+  HOMO-034   energy / Eh                       ...    -0.833444
+  #036       <S**2> / hbar**2                  ...     0.749990
+             <Sz> / hbar                       ...    -0.499991
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #03 L=0      S #01    ( 0.000103,-0.199488)
+             --   B #04 L=0      S #01    ( 0.000119,-0.231497)
+             --   B #05 L=0      S #01    (-0.000395, 0.766596)
+             --   B #02 L=0      F #02    ( 0.000088,-0.171785)
+             --   B #03 L=0      F #02    ( 0.000065,-0.126542)
+             --   B #06 L=1      F #02    ( 0.000070,-0.135520)
+             --   B #02 L=0      F #03    ( 0.000088,-0.171785)
+             --   B #03 L=0      F #03    ( 0.000065,-0.126542)
+             --   B #05 L=1      F #03    ( 0.000070,-0.135521)
+             --   B #02 L=0      F #04    ( 0.000088,-0.171785)
+             --   B #03 L=0      F #04    ( 0.000065,-0.126543)
+             --   B #06 L=1      F #04    (-0.000070, 0.135520)
+             --   B #02 L=0      F #05    ( 0.000088,-0.171785)
+             --   B #03 L=0      F #05    ( 0.000065,-0.126542)
+             --   B #04 L=1      F #05    ( 0.000070,-0.135521)
+             --   B #02 L=0      F #06    ( 0.000088,-0.171785)
+             --   B #03 L=0      F #06    ( 0.000065,-0.126542)
+             --   B #05 L=1      F #06    (-0.000070, 0.135521)
+             --   B #02 L=0      F #07    ( 0.000088,-0.171785)
+             --   B #03 L=0      F #07    ( 0.000065,-0.126542)
+             --   B #04 L=1      F #07    (-0.000070, 0.135521)
+  HOMO-033   energy / Eh                       ...    -0.679521
+  #037       <S**2> / hbar**2                  ...     0.528307
+             <Sz> / hbar                       ...     0.168251
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #07 L=1      S #01    (-0.099343,-0.019838)
+             --   A #08 L=1      S #01    (-0.019839, 0.099340)
+             --   B #09 L=1      S #01    ( 0.098916, 0.019754)
+             --   A #10 L=1      S #01    ( 0.195729, 0.039086)
+             --   A #11 L=1      S #01    ( 0.039086,-0.195722)
+             --   B #12 L=1      S #01    (-0.194828,-0.038907)
+             --   B #02 L=0      F #02    ( 0.099795, 0.019929)
+             --   B #03 L=0      F #02    ( 0.098830, 0.019736)
+             --   B #06 L=1      F #02    ( 0.180916, 0.036129)
+             --   B #09 L=1      F #02    ( 0.112150, 0.022397)
+             --   A #02 L=0      F #03    (-0.020011, 0.100205)
+             --   A #03 L=0      F #03    (-0.019817, 0.099233)
+             --   A #05 L=1      F #03    (-0.036264, 0.181591)
+             --   A #08 L=1      F #03    (-0.022483, 0.112580)
+             --   B #02 L=0      F #04    (-0.099795,-0.019929)
+             --   B #03 L=0      F #04    (-0.098830,-0.019736)
+             --   B #06 L=1      F #04    ( 0.180917, 0.036129)
+             --   B #09 L=1      F #04    ( 0.112150, 0.022397)
+             --   A #02 L=0      F #05    (-0.100208,-0.020011)
+             --   A #03 L=0      F #05    (-0.099236,-0.019817)
+             --   A #04 L=1      F #05    (-0.181597,-0.036264)
+             --   A #07 L=1      F #05    (-0.112584,-0.022483)
+             --   A #02 L=0      F #06    ( 0.020011,-0.100205)
+             --   A #03 L=0      F #06    ( 0.019817,-0.099233)
+             --   A #05 L=1      F #06    (-0.036265, 0.181591)
+             --   A #08 L=1      F #06    (-0.022483, 0.112580)
+             --   A #02 L=0      F #07    ( 0.100208, 0.020011)
+             --   A #03 L=0      F #07    ( 0.099236, 0.019817)
+             --   A #04 L=1      F #07    (-0.181597,-0.036264)
+             --   A #07 L=1      F #07    (-0.112584,-0.022483)
+  HOMO-032   energy / Eh                       ...    -0.679521
+  #038       <S**2> / hbar**2                  ...     0.528307
+             <Sz> / hbar                       ...    -0.168251
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #07 L=1      S #01    (-0.000001, 0.101305)
+             --   B #08 L=1      S #01    (-0.101301, 0.000000)
+             --   A #09 L=1      S #01    (-0.000000, 0.100870)
+             --   B #10 L=1      S #01    ( 0.000001,-0.199593)
+             --   B #11 L=1      S #01    ( 0.199586,-0.000000)
+             --   A #12 L=1      S #01    ( 0.000001,-0.198675)
+             --   A #02 L=0      F #02    (-0.000000, 0.101766)
+             --   A #03 L=0      F #02    (-0.000000, 0.100781)
+             --   A #06 L=1      F #02    (-0.000001, 0.184489)
+             --   A #09 L=1      F #02    (-0.000000, 0.114365)
+             --   B #02 L=0      F #03    (-0.102183, 0.000000)
+             --   B #03 L=0      F #03    (-0.101192, 0.000000)
+             --   B #05 L=1      F #03    (-0.185177, 0.000000)
+             --   B #08 L=1      F #03    (-0.114803, 0.000000)
+             --   A #02 L=0      F #04    ( 0.000000,-0.101766)
+             --   A #03 L=0      F #04    ( 0.000000,-0.100781)
+             --   A #06 L=1      F #04    (-0.000001, 0.184489)
+             --   A #09 L=1      F #04    (-0.000000, 0.114365)
+             --   B #02 L=0      F #05    (-0.000001, 0.102187)
+             --   B #03 L=0      F #05    (-0.000001, 0.101196)
+             --   B #04 L=1      F #05    (-0.000001, 0.185183)
+             --   B #07 L=1      F #05    (-0.000001, 0.114807)
+             --   B #02 L=0      F #06    ( 0.102183,-0.000000)
+             --   B #03 L=0      F #06    ( 0.101192,-0.000000)
+             --   B #05 L=1      F #06    (-0.185177, 0.000000)
+             --   B #08 L=1      F #06    (-0.114803, 0.000000)
+             --   B #02 L=0      F #07    ( 0.000001,-0.102187)
+             --   B #03 L=0      F #07    ( 0.000001,-0.101196)
+             --   B #04 L=1      F #07    (-0.000001, 0.185183)
+             --   B #07 L=1      F #07    (-0.000001, 0.114807)
+  HOMO-031   energy / Eh                       ...    -0.678859
+  #039       <S**2> / hbar**2                  ...     0.526460
+             <Sz> / hbar                       ...     0.162672
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #09 L=1      S #01    (-0.005881, 0.142016)
+             --   B #10 L=1      S #01    (-0.011375, 0.157959)
+             --   B #11 L=1      S #01    (-0.117534,-0.000034)
+             --   A #12 L=1      S #01    ( 0.011445,-0.276364)
+             --   A #15 L=1      S #01    ( 0.004982,-0.120303)
+             --   A #02 L=0      F #02    (-0.005914, 0.142812)
+             --   A #03 L=0      F #02    (-0.005880, 0.141990)
+             --   A #06 L=1      F #02    (-0.010792, 0.260583)
+             --   A #09 L=1      F #02    (-0.006680, 0.161298)
+             --   B #05 L=1      F #03    ( 0.110691, 0.000022)
+             --   A #02 L=0      F #04    ( 0.005914,-0.142812)
+             --   A #03 L=0      F #04    ( 0.005880,-0.141990)
+             --   A #06 L=1      F #04    (-0.010792, 0.260583)
+             --   A #09 L=1      F #04    (-0.006680, 0.161298)
+             --   B #04 L=1      F #05    ( 0.010726,-0.148844)
+             --   B #05 L=1      F #06    ( 0.110691, 0.000022)
+             --   B #04 L=1      F #07    ( 0.010726,-0.148844)
+  HOMO-030   energy / Eh                       ...    -0.678859
+  #040       <S**2> / hbar**2                  ...     0.526460
+             <Sz> / hbar                       ...    -0.162672
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #09 L=1      S #01    (-0.118472,-0.078532)
+             --   A #10 L=1      S #01    ( 0.134607, 0.083434)
+             --   A #11 L=1      S #01    ( 0.068909,-0.095214)
+             --   B #12 L=1      S #01    ( 0.230549, 0.152825)
+             --   B #15 L=1      S #01    ( 0.100360, 0.066526)
+             --   B #02 L=0      F #02    (-0.119137,-0.078973)
+             --   B #03 L=0      F #02    (-0.118451,-0.078518)
+             --   B #06 L=1      F #02    (-0.217383,-0.144098)
+             --   B #09 L=1      F #02    (-0.134558,-0.089195)
+             --   A #05 L=1      F #03    (-0.064906, 0.089665)
+             --   B #02 L=0      F #04    ( 0.119137, 0.078973)
+             --   B #03 L=0      F #04    ( 0.118451, 0.078519)
+             --   B #06 L=1      F #04    (-0.217384,-0.144099)
+             --   B #09 L=1      F #04    (-0.134558,-0.089195)
+             --   A #04 L=1      F #05    (-0.126845,-0.078614)
+             --   A #05 L=1      F #06    (-0.064906, 0.089665)
+             --   A #04 L=1      F #07    (-0.126845,-0.078614)
+  HOMO-029   energy / Eh                       ...    -0.678859
+  #041       <S**2> / hbar**2                  ...     0.742458
+             <Sz> / hbar                       ...    -0.492419
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #07 L=1      S #01    (-0.002569, 0.116852)
+             --   B #08 L=1      S #01    ( 0.129111,-0.000007)
+             --   B #10 L=1      S #01    ( 0.004999,-0.227302)
+             --   B #11 L=1      S #01    (-0.251165, 0.000015)
+             --   B #14 L=1      S #01    (-0.109397, 0.000005)
+             --   B #02 L=0      F #03    ( 0.129854,-0.000006)
+             --   B #03 L=0      F #03    ( 0.129112,-0.000006)
+             --   B #05 L=1      F #03    ( 0.237029,-0.000010)
+             --   B #08 L=1      F #03    ( 0.146702,-0.000006)
+             --   B #02 L=0      F #05    (-0.002583, 0.117529)
+             --   B #03 L=0      F #05    (-0.002569, 0.116858)
+             --   B #04 L=1      F #05    (-0.004714, 0.214548)
+             --   B #07 L=1      F #05    (-0.002918, 0.132786)
+             --   B #02 L=0      F #06    (-0.129854, 0.000006)
+             --   B #03 L=0      F #06    (-0.129112, 0.000006)
+             --   B #05 L=1      F #06    ( 0.237029,-0.000010)
+             --   B #08 L=1      F #06    ( 0.146702,-0.000006)
+             --   B #02 L=0      F #07    ( 0.002583,-0.117529)
+             --   B #03 L=0      F #07    ( 0.002569,-0.116858)
+             --   B #04 L=1      F #07    (-0.004714, 0.214548)
+             --   B #07 L=1      F #07    (-0.002918, 0.132786)
+  HOMO-028   energy / Eh                       ...    -0.678859
+  #042       <S**2> / hbar**2                  ...     0.742458
+             <Sz> / hbar                       ...     0.492419
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #07 L=1      S #01    ( 0.115154,-0.020016)
+             --   A #08 L=1      S #01    ( 0.019302, 0.127660)
+             --   A #10 L=1      S #01    (-0.223998, 0.038937)
+             --   A #11 L=1      S #01    (-0.037548,-0.248342)
+             --   A #14 L=1      S #01    (-0.016356,-0.108167)
+             --   A #02 L=0      F #03    ( 0.019414, 0.128394)
+             --   A #03 L=0      F #03    ( 0.019303, 0.127661)
+             --   A #05 L=1      F #03    ( 0.035439, 0.234364)
+             --   A #08 L=1      F #03    ( 0.021934, 0.145053)
+             --   A #02 L=0      F #05    ( 0.115821,-0.020131)
+             --   A #03 L=0      F #05    ( 0.115160,-0.020016)
+             --   A #04 L=1      F #05    ( 0.211430,-0.036748)
+             --   A #07 L=1      F #05    ( 0.130856,-0.022744)
+             --   A #02 L=0      F #06    (-0.019414,-0.128394)
+             --   A #03 L=0      F #06    (-0.019303,-0.127661)
+             --   A #05 L=1      F #06    ( 0.035439, 0.234364)
+             --   A #08 L=1      F #06    ( 0.021934, 0.145053)
+             --   A #02 L=0      F #07    (-0.115821, 0.020131)
+             --   A #03 L=0      F #07    (-0.115160, 0.020016)
+             --   A #04 L=1      F #07    ( 0.211430,-0.036748)
+             --   A #07 L=1      F #07    ( 0.130856,-0.022744)
+  HOMO-027   energy / Eh                       ...    -0.570798
+  #043       <S**2> / hbar**2                  ...     0.745257
+             <Sz> / hbar                       ...    -0.495235
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #04 L=1      F #02    (-0.168765,-0.138429)
+             --   B #05 L=1      F #02    ( 0.138422,-0.168770)
+             --   B #07 L=1      F #02    (-0.119983,-0.098416)
+             --   B #08 L=1      F #02    ( 0.098411,-0.119987)
+             --   B #06 L=1      F #03    ( 0.137211,-0.167294)
+             --   B #09 L=1      F #03    ( 0.097819,-0.119266)
+             --   B #04 L=1      F #04    ( 0.168765, 0.138429)
+             --   B #05 L=1      F #04    (-0.138422, 0.168770)
+             --   B #07 L=1      F #04    ( 0.119984, 0.098416)
+             --   B #08 L=1      F #04    (-0.098411, 0.119987)
+             --   B #06 L=1      F #05    (-0.167288,-0.137218)
+             --   B #09 L=1      F #05    (-0.119262,-0.097825)
+             --   B #06 L=1      F #06    (-0.137211, 0.167294)
+             --   B #09 L=1      F #06    (-0.097819, 0.119266)
+             --   B #06 L=1      F #07    ( 0.167288, 0.137218)
+             --   B #09 L=1      F #07    ( 0.119262, 0.097825)
+  HOMO-026   energy / Eh                       ...    -0.570798
+  #044       <S**2> / hbar**2                  ...     0.745257
+             <Sz> / hbar                       ...     0.495235
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #04 L=1      F #02    (-0.005683, 0.218202)
+             --   A #05 L=1      F #02    ( 0.218201, 0.005692)
+             --   A #07 L=1      F #02    (-0.004040, 0.155130)
+             --   A #08 L=1      F #02    ( 0.155130, 0.004046)
+             --   A #06 L=1      F #03    ( 0.216292, 0.005642)
+             --   A #09 L=1      F #03    ( 0.154197, 0.004022)
+             --   A #04 L=1      F #04    ( 0.005683,-0.218202)
+             --   A #05 L=1      F #04    (-0.218201,-0.005692)
+             --   A #07 L=1      F #04    ( 0.004040,-0.155131)
+             --   A #08 L=1      F #04    (-0.155130,-0.004046)
+             --   A #06 L=1      F #05    (-0.005633, 0.216293)
+             --   A #09 L=1      F #05    (-0.004016, 0.154198)
+             --   A #06 L=1      F #06    (-0.216292,-0.005642)
+             --   A #09 L=1      F #06    (-0.154197,-0.004022)
+             --   A #06 L=1      F #07    ( 0.005633,-0.216293)
+             --   A #09 L=1      F #07    ( 0.004016,-0.154198)
+  HOMO-025   energy / Eh                       ...    -0.570739
+  #045       <S**2> / hbar**2                  ...     0.536879
+             <Sz> / hbar                       ...     0.192232
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #20 L=2      S #01    (-0.055095,-0.096120)
+             --   B #04 L=1      F #02    (-0.103461, 0.059294)
+             --   B #05 L=1      F #02    ( 0.059306, 0.103453)
+             --   A #04 L=1      F #03    (-0.127349,-0.222178)
+             --   B #06 L=1      F #03    ( 0.060795, 0.106051)
+             --   A #07 L=1      F #03    (-0.090684,-0.158211)
+             --   B #04 L=1      F #04    ( 0.103461,-0.059294)
+             --   B #05 L=1      F #04    (-0.059306,-0.103453)
+             --   A #05 L=1      F #05    (-0.127348,-0.222177)
+             --   B #06 L=1      F #05    (-0.106059, 0.060783)
+             --   A #08 L=1      F #05    (-0.090684,-0.158211)
+             --   A #04 L=1      F #06    ( 0.127349, 0.222178)
+             --   B #06 L=1      F #06    (-0.060795,-0.106051)
+             --   A #07 L=1      F #06    ( 0.090684, 0.158211)
+             --   A #05 L=1      F #07    ( 0.127348, 0.222178)
+             --   B #06 L=1      F #07    ( 0.106059,-0.060783)
+             --   A #08 L=1      F #07    ( 0.090684, 0.158211)
+  HOMO-024   energy / Eh                       ...    -0.570739
+  #046       <S**2> / hbar**2                  ...     0.536879
+             <Sz> / hbar                       ...    -0.192232
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #20 L=2      S #01    (-0.110791,-0.000000)
+             --   A #04 L=1      F #02    ( 0.000007, 0.119248)
+             --   A #05 L=1      F #02    (-0.119246,-0.000007)
+             --   B #04 L=1      F #03    (-0.256087,-0.000000)
+             --   A #06 L=1      F #03    (-0.122241,-0.000007)
+             --   B #07 L=1      F #03    (-0.182358,-0.000000)
+             --   A #04 L=1      F #04    (-0.000007,-0.119248)
+             --   A #05 L=1      F #04    ( 0.119246, 0.000007)
+             --   B #05 L=1      F #05    (-0.256087, 0.000000)
+             --   A #06 L=1      F #05    ( 0.000007, 0.122242)
+             --   B #08 L=1      F #05    (-0.182358, 0.000000)
+             --   B #04 L=1      F #06    ( 0.256087, 0.000000)
+             --   A #06 L=1      F #06    ( 0.122241, 0.000007)
+             --   B #07 L=1      F #06    ( 0.182358, 0.000000)
+             --   B #05 L=1      F #07    ( 0.256087,-0.000000)
+             --   A #06 L=1      F #07    (-0.000007,-0.122242)
+             --   B #08 L=1      F #07    ( 0.182358,-0.000000)
+  HOMO-023   energy / Eh                       ...    -0.569755
+  #047       <S**2> / hbar**2                  ...     0.533132
+             <Sz> / hbar                       ...    -0.184193
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #04 L=1      F #02    ( 0.137674,-0.114257)
+             --   B #05 L=1      F #02    (-0.114258,-0.137673)
+             --   B #07 L=1      F #02    ( 0.098365,-0.081634)
+             --   B #08 L=1      F #02    (-0.081634,-0.098364)
+             --   A #04 L=1      F #03    (-0.107824,-0.129921)
+             --   B #06 L=1      F #03    (-0.114450,-0.137904)
+             --   A #07 L=1      F #03    (-0.077012,-0.092795)
+             --   B #09 L=1      F #03    (-0.081726,-0.098475)
+             --   B #04 L=1      F #04    (-0.137674, 0.114257)
+             --   B #05 L=1      F #04    ( 0.114258, 0.137673)
+             --   B #07 L=1      F #04    (-0.098365, 0.081634)
+             --   B #08 L=1      F #04    ( 0.081634, 0.098364)
+             --   A #05 L=1      F #05    (-0.107824,-0.129921)
+             --   B #06 L=1      F #05    ( 0.137905,-0.114449)
+             --   A #08 L=1      F #05    (-0.077012,-0.092795)
+             --   B #09 L=1      F #05    ( 0.098475,-0.081725)
+             --   A #04 L=1      F #06    ( 0.107824, 0.129921)
+             --   B #06 L=1      F #06    ( 0.114450, 0.137904)
+             --   A #07 L=1      F #06    ( 0.077012, 0.092795)
+             --   B #09 L=1      F #06    ( 0.081726, 0.098475)
+             --   A #05 L=1      F #07    ( 0.107824, 0.129921)
+             --   B #06 L=1      F #07    (-0.137905, 0.114449)
+             --   A #08 L=1      F #07    ( 0.077012, 0.092795)
+             --   B #09 L=1      F #07    (-0.098475, 0.081726)
+  HOMO-022   energy / Eh                       ...    -0.569755
+  #048       <S**2> / hbar**2                  ...     0.533132
+             <Sz> / hbar                       ...     0.184193
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #04 L=1      F #02    (-0.000001,-0.178910)
+             --   A #05 L=1      F #02    ( 0.178910, 0.000000)
+             --   A #07 L=1      F #02    (-0.000001,-0.127827)
+             --   A #08 L=1      F #02    ( 0.127827, 0.000000)
+             --   B #04 L=1      F #03    (-0.168836, 0.000000)
+             --   A #06 L=1      F #03    ( 0.179211, 0.000000)
+             --   B #07 L=1      F #03    (-0.120589, 0.000000)
+             --   A #09 L=1      F #03    ( 0.127970, 0.000000)
+             --   A #04 L=1      F #04    ( 0.000001, 0.178910)
+             --   A #05 L=1      F #04    (-0.178910,-0.000000)
+             --   A #07 L=1      F #04    ( 0.000001, 0.127827)
+             --   A #08 L=1      F #04    (-0.127827,-0.000000)
+             --   B #05 L=1      F #05    (-0.168835,-0.000000)
+             --   A #06 L=1      F #05    (-0.000001,-0.179210)
+             --   B #08 L=1      F #05    (-0.120589,-0.000000)
+             --   A #09 L=1      F #05    (-0.000001,-0.127970)
+             --   B #04 L=1      F #06    ( 0.168835,-0.000000)
+             --   A #06 L=1      F #06    (-0.179211,-0.000000)
+             --   B #07 L=1      F #06    ( 0.120589,-0.000000)
+             --   A #09 L=1      F #06    (-0.127970,-0.000000)
+             --   B #05 L=1      F #07    ( 0.168835, 0.000000)
+             --   A #06 L=1      F #07    ( 0.000001, 0.179211)
+             --   B #08 L=1      F #07    ( 0.120589, 0.000000)
+             --   A #09 L=1      F #07    ( 0.000001, 0.127970)
+  HOMO-021   energy / Eh                       ...    -0.539249
+  #049       <S**2> / hbar**2                  ...     0.749328
+             <Sz> / hbar                       ...     0.499329
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #16 L=2      S #01    ( 0.131640,-0.152230)
+             --   A #06 L=1      F #02    (-0.250057, 0.289168)
+             --   A #09 L=1      F #02    (-0.144825, 0.167477)
+             --   A #05 L=1      F #03    ( 0.124941,-0.144486)
+             --   A #08 L=1      F #03    ( 0.072361,-0.083681)
+             --   A #06 L=1      F #04    ( 0.250057,-0.289168)
+             --   A #09 L=1      F #04    ( 0.144825,-0.167477)
+             --   A #04 L=1      F #05    ( 0.125119,-0.144686)
+             --   A #07 L=1      F #05    ( 0.072465,-0.083797)
+             --   A #05 L=1      F #06    (-0.124940, 0.144486)
+             --   A #08 L=1      F #06    (-0.072361, 0.083681)
+             --   A #04 L=1      F #07    (-0.125119, 0.144686)
+             --   A #07 L=1      F #07    (-0.072465, 0.083797)
+  HOMO-020   energy / Eh                       ...    -0.539249
+  #050       <S**2> / hbar**2                  ...     0.749328
+             <Sz> / hbar                       ...    -0.499329
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #16 L=2      S #01    ( 0.000022, 0.201253)
+             --   B #06 L=1      F #02    (-0.000042,-0.382291)
+             --   B #09 L=1      F #02    (-0.000024,-0.221411)
+             --   B #05 L=1      F #03    ( 0.000019, 0.191014)
+             --   B #08 L=1      F #03    ( 0.000011, 0.110628)
+             --   B #06 L=1      F #04    ( 0.000042, 0.382291)
+             --   B #09 L=1      F #04    ( 0.000024, 0.221411)
+             --   B #04 L=1      F #05    ( 0.000023, 0.191282)
+             --   B #07 L=1      F #05    ( 0.000013, 0.110784)
+             --   B #05 L=1      F #06    (-0.000019,-0.191014)
+             --   B #08 L=1      F #06    (-0.000011,-0.110628)
+             --   B #04 L=1      F #07    (-0.000023,-0.191282)
+             --   B #07 L=1      F #07    (-0.000013,-0.110784)
+  HOMO-019   energy / Eh                       ...    -0.539241
+  #051       <S**2> / hbar**2                  ...     0.749749
+             <Sz> / hbar                       ...     0.499750
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #19 L=2      S #01    (-0.121586,-0.160346)
+             --   A #05 L=1      F #03    (-0.200061,-0.263835)
+             --   A #08 L=1      F #03    (-0.115871,-0.152808)
+             --   A #04 L=1      F #05    ( 0.199965, 0.263713)
+             --   A #07 L=1      F #05    ( 0.115816, 0.152738)
+             --   A #05 L=1      F #06    ( 0.200061, 0.263835)
+             --   A #08 L=1      F #06    ( 0.115871, 0.152808)
+             --   A #04 L=1      F #07    (-0.199965,-0.263713)
+             --   A #07 L=1      F #07    (-0.115816,-0.152737)
+  HOMO-018   energy / Eh                       ...    -0.539241
+  #052       <S**2> / hbar**2                  ...     0.749749
+             <Sz> / hbar                       ...    -0.499750
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #19 L=2      S #01    (-0.000003,-0.201232)
+             --   B #05 L=1      F #03    (-0.000003,-0.331109)
+             --   B #08 L=1      F #03    (-0.000002,-0.191772)
+             --   B #04 L=1      F #05    ( 0.000006, 0.330954)
+             --   B #07 L=1      F #05    ( 0.000003, 0.191682)
+             --   B #05 L=1      F #06    ( 0.000003, 0.331109)
+             --   B #08 L=1      F #06    ( 0.000002, 0.191772)
+             --   B #04 L=1      F #07    (-0.000006,-0.330954)
+             --   B #07 L=1      F #07    (-0.000003,-0.191682)
+  HOMO-017   energy / Eh                       ...    -0.489100
+  #053       <S**2> / hbar**2                  ...     0.539415
+             <Sz> / hbar                       ...    -0.198546
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #13 L=1      S #01    (-0.000001, 0.132377)
+             --   B #14 L=1      S #01    (-0.132374,-0.000000)
+             --   A #15 L=1      S #01    (-0.000000, 0.122975)
+             --   B #04 L=1      F #02    (-0.000001, 0.182264)
+             --   B #05 L=1      F #02    (-0.182260,-0.000000)
+             --   A #06 L=1      F #02    (-0.000000, 0.119137)
+             --   B #07 L=1      F #02    (-0.000000, 0.111443)
+             --   B #08 L=1      F #02    (-0.111441,-0.000000)
+             --   A #09 L=1      F #02    (-0.000000, 0.107175)
+             --   B #04 L=1      F #03    (-0.000001, 0.182023)
+             --   B #05 L=1      F #03    (-0.128275,-0.000000)
+             --   A #06 L=1      F #03    (-0.000001, 0.169193)
+             --   B #07 L=1      F #03    (-0.000001, 0.111293)
+             --   B #08 L=1      F #03    (-0.115390,-0.000000)
+             --   A #09 L=1      F #03    (-0.000000, 0.103443)
+             --   B #04 L=1      F #04    (-0.000001, 0.182264)
+             --   B #05 L=1      F #04    (-0.182261,-0.000000)
+             --   A #06 L=1      F #04    (-0.000000, 0.119137)
+             --   B #07 L=1      F #04    (-0.000000, 0.111443)
+             --   B #08 L=1      F #04    (-0.111441,-0.000000)
+             --   A #09 L=1      F #04    (-0.000000, 0.107174)
+             --   B #04 L=1      F #05    (-0.000001, 0.128278)
+             --   B #05 L=1      F #05    (-0.182019,-0.000000)
+             --   A #06 L=1      F #05    (-0.000001, 0.169192)
+             --   B #07 L=1      F #05    (-0.000001, 0.115393)
+             --   B #08 L=1      F #05    (-0.111291,-0.000000)
+             --   A #09 L=1      F #05    (-0.000000, 0.103443)
+             --   B #04 L=1      F #06    (-0.000001, 0.182023)
+             --   B #05 L=1      F #06    (-0.128275,-0.000000)
+             --   A #06 L=1      F #06    (-0.000001, 0.169193)
+             --   B #07 L=1      F #06    (-0.000001, 0.111293)
+             --   B #08 L=1      F #06    (-0.115391,-0.000000)
+             --   A #09 L=1      F #06    (-0.000000, 0.103443)
+             --   B #04 L=1      F #07    (-0.000001, 0.128278)
+             --   B #05 L=1      F #07    (-0.182019,-0.000000)
+             --   A #06 L=1      F #07    (-0.000001, 0.169192)
+             --   B #07 L=1      F #07    (-0.000001, 0.115393)
+             --   B #08 L=1      F #07    (-0.111291, 0.000000)
+             --   A #09 L=1      F #07    (-0.000000, 0.103443)
+  HOMO-016   energy / Eh                       ...    -0.489100
+  #054       <S**2> / hbar**2                  ...     0.539415
+             <Sz> / hbar                       ...     0.198546
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #13 L=1      S #01    ( 0.105016, 0.080593)
+             --   A #14 L=1      S #01    ( 0.080592,-0.105014)
+             --   B #15 L=1      S #01    (-0.097557,-0.074869)
+             --   A #04 L=1      F #02    ( 0.144592, 0.110965)
+             --   A #05 L=1      F #02    ( 0.110963,-0.144589)
+             --   B #06 L=1      F #02    (-0.094513,-0.072533)
+             --   A #07 L=1      F #02    ( 0.088409, 0.067848)
+             --   A #08 L=1      F #02    ( 0.067847,-0.088407)
+             --   B #09 L=1      F #02    (-0.085023,-0.065250)
+             --   A #04 L=1      F #03    ( 0.144401, 0.110819)
+             --   A #05 L=1      F #03    ( 0.078096,-0.101762)
+             --   B #06 L=1      F #03    (-0.134222,-0.103007)
+             --   A #07 L=1      F #03    ( 0.088290, 0.067757)
+             --   A #08 L=1      F #03    ( 0.070252,-0.091540)
+             --   B #09 L=1      F #03    (-0.082063,-0.062978)
+             --   A #04 L=1      F #04    ( 0.144592, 0.110965)
+             --   A #05 L=1      F #04    ( 0.110964,-0.144589)
+             --   B #06 L=1      F #04    (-0.094513,-0.072533)
+             --   A #07 L=1      F #04    ( 0.088409, 0.067848)
+             --   A #08 L=1      F #04    ( 0.067847,-0.088407)
+             --   B #09 L=1      F #04    (-0.085023,-0.065250)
+             --   A #04 L=1      F #05    ( 0.101764, 0.078098)
+             --   A #05 L=1      F #05    ( 0.110817,-0.144397)
+             --   B #06 L=1      F #05    (-0.134222,-0.103007)
+             --   A #07 L=1      F #05    ( 0.091543, 0.070253)
+             --   A #08 L=1      F #05    ( 0.067756,-0.088288)
+             --   B #09 L=1      F #05    (-0.082062,-0.062978)
+             --   A #04 L=1      F #06    ( 0.144401, 0.110818)
+             --   A #05 L=1      F #06    ( 0.078096,-0.101762)
+             --   B #06 L=1      F #06    (-0.134222,-0.103007)
+             --   A #07 L=1      F #06    ( 0.088290, 0.067757)
+             --   A #08 L=1      F #06    ( 0.070252,-0.091540)
+             --   B #09 L=1      F #06    (-0.082063,-0.062978)
+             --   A #04 L=1      F #07    ( 0.101764, 0.078098)
+             --   A #05 L=1      F #07    ( 0.110817,-0.144397)
+             --   B #06 L=1      F #07    (-0.134222,-0.103007)
+             --   A #07 L=1      F #07    ( 0.091543, 0.070253)
+             --   A #08 L=1      F #07    ( 0.067756,-0.088288)
+             --   B #09 L=1      F #07    (-0.082062,-0.062978)
+  HOMO-015   energy / Eh                       ...    -0.486806
+  #055       <S**2> / hbar**2                  ...     0.537531
+             <Sz> / hbar                       ...    -0.194306
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #15 L=1      S #01    ( 0.168488, 0.079415)
+             --   A #04 L=1      F #02    ( 0.122769, 0.057864)
+             --   A #05 L=1      F #02    ( 0.057857,-0.122745)
+             --   B #06 L=1      F #02    ( 0.163905, 0.077256)
+             --   B #09 L=1      F #02    ( 0.148446, 0.069969)
+             --   A #04 L=1      F #03    ( 0.092209, 0.043459)
+             --   B #06 L=1      F #03    ( 0.231438, 0.109087)
+             --   B #09 L=1      F #03    ( 0.142270, 0.067058)
+             --   A #04 L=1      F #04    ( 0.122769, 0.057864)
+             --   A #05 L=1      F #04    ( 0.057857,-0.122745)
+             --   B #06 L=1      F #04    ( 0.163905, 0.077255)
+             --   B #09 L=1      F #04    ( 0.148446, 0.069969)
+             --   A #05 L=1      F #05    ( 0.043453,-0.092183)
+             --   B #06 L=1      F #05    ( 0.231438, 0.109086)
+             --   B #09 L=1      F #05    ( 0.142270, 0.067058)
+             --   A #04 L=1      F #06    ( 0.092209, 0.043459)
+             --   B #06 L=1      F #06    ( 0.231438, 0.109087)
+             --   B #09 L=1      F #06    ( 0.142270, 0.067058)
+             --   A #05 L=1      F #07    ( 0.043453,-0.092183)
+             --   B #06 L=1      F #07    ( 0.231438, 0.109086)
+             --   B #09 L=1      F #07    ( 0.142270, 0.067058)
+  HOMO-014   energy / Eh                       ...    -0.486806
+  #056       <S**2> / hbar**2                  ...     0.537531
+             <Sz> / hbar                       ...     0.194306
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #15 L=1      S #01    (-0.000005, 0.186266)
+             --   B #04 L=1      F #02    ( 0.000006,-0.135722)
+             --   B #05 L=1      F #02    ( 0.135697, 0.000001)
+             --   A #06 L=1      F #02    (-0.000005, 0.181200)
+             --   A #09 L=1      F #02    (-0.000004, 0.164110)
+             --   B #04 L=1      F #03    ( 0.000005,-0.101937)
+             --   A #06 L=1      F #03    (-0.000006, 0.255858)
+             --   A #09 L=1      F #03    (-0.000004, 0.157282)
+             --   B #04 L=1      F #04    ( 0.000005,-0.135722)
+             --   B #05 L=1      F #04    ( 0.135698, 0.000001)
+             --   A #06 L=1      F #04    (-0.000005, 0.181200)
+             --   A #09 L=1      F #04    (-0.000004, 0.164110)
+             --   B #05 L=1      F #05    ( 0.101911, 0.000000)
+             --   A #06 L=1      F #05    (-0.000007, 0.255858)
+             --   A #09 L=1      F #05    (-0.000004, 0.157282)
+             --   B #04 L=1      F #06    ( 0.000005,-0.101937)
+             --   A #06 L=1      F #06    (-0.000006, 0.255858)
+             --   A #09 L=1      F #06    (-0.000004, 0.157282)
+             --   B #05 L=1      F #07    ( 0.101911,-0.000000)
+             --   A #06 L=1      F #07    (-0.000007, 0.255858)
+             --   A #09 L=1      F #07    (-0.000004, 0.157282)
+  HOMO-013   energy / Eh                       ...    -0.486586
+  #057       <S**2> / hbar**2                  ...     0.743766
+             <Sz> / hbar                       ...    -0.493726
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #13 L=1      S #01    (-0.000002, 0.157508)
+             --   B #14 L=1      S #01    ( 0.157521,-0.000001)
+             --   B #04 L=1      F #02    (-0.000003, 0.206323)
+             --   B #05 L=1      F #02    ( 0.206344,-0.000002)
+             --   B #07 L=1      F #02    (-0.000002, 0.126217)
+             --   B #08 L=1      F #02    ( 0.126230,-0.000001)
+             --   B #04 L=1      F #03    (-0.000002, 0.226303)
+             --   B #05 L=1      F #03    ( 0.153265,-0.000000)
+             --   B #07 L=1      F #03    (-0.000001, 0.139850)
+             --   B #08 L=1      F #03    ( 0.138907,-0.000000)
+             --   B #04 L=1      F #04    (-0.000003, 0.206323)
+             --   B #05 L=1      F #04    ( 0.206344,-0.000002)
+             --   B #07 L=1      F #04    (-0.000002, 0.126217)
+             --   B #08 L=1      F #04    ( 0.126230,-0.000001)
+             --   B #04 L=1      F #05    (-0.000002, 0.153253)
+             --   B #05 L=1      F #05    ( 0.226317,-0.000000)
+             --   B #07 L=1      F #05    (-0.000001, 0.138895)
+             --   B #08 L=1      F #05    ( 0.139858,-0.000000)
+             --   B #04 L=1      F #06    (-0.000001, 0.226303)
+             --   B #05 L=1      F #06    ( 0.153265,-0.000001)
+             --   B #07 L=1      F #06    (-0.000001, 0.139850)
+             --   B #08 L=1      F #06    ( 0.138907,-0.000001)
+             --   B #04 L=1      F #07    (-0.000002, 0.153253)
+             --   B #05 L=1      F #07    ( 0.226317, 0.000000)
+             --   B #07 L=1      F #07    (-0.000001, 0.138895)
+             --   B #08 L=1      F #07    ( 0.139858, 0.000000)
+  HOMO-012   energy / Eh                       ...    -0.486586
+  #058       <S**2> / hbar**2                  ...     0.743766
+             <Sz> / hbar                       ...     0.493726
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #13 L=1      S #01    ( 0.138581, 0.074860)
+             --   A #14 L=1      S #01    (-0.074868, 0.138591)
+             --   A #04 L=1      F #02    ( 0.181531, 0.098060)
+             --   A #05 L=1      F #02    (-0.098074, 0.181547)
+             --   A #07 L=1      F #02    ( 0.111050, 0.059988)
+             --   A #08 L=1      F #02    (-0.059997, 0.111061)
+             --   A #04 L=1      F #03    ( 0.199109, 0.107558)
+             --   A #05 L=1      F #03    (-0.072845, 0.134847)
+             --   A #07 L=1      F #03    ( 0.123045, 0.066468)
+             --   A #08 L=1      F #03    (-0.066021, 0.122214)
+             --   A #04 L=1      F #04    ( 0.181531, 0.098060)
+             --   A #05 L=1      F #04    (-0.098074, 0.181547)
+             --   A #07 L=1      F #04    ( 0.111050, 0.059988)
+             --   A #08 L=1      F #04    (-0.059997, 0.111061)
+             --   A #04 L=1      F #05    ( 0.134837, 0.072838)
+             --   A #05 L=1      F #05    (-0.107566, 0.199121)
+             --   A #07 L=1      F #05    ( 0.122205, 0.066014)
+             --   A #08 L=1      F #05    (-0.066473, 0.123051)
+             --   A #04 L=1      F #06    ( 0.199109, 0.107558)
+             --   A #05 L=1      F #06    (-0.072846, 0.134847)
+             --   A #07 L=1      F #06    ( 0.123045, 0.066468)
+             --   A #08 L=1      F #06    (-0.066021, 0.122214)
+             --   A #04 L=1      F #07    ( 0.134837, 0.072838)
+             --   A #05 L=1      F #07    (-0.107566, 0.199121)
+             --   A #07 L=1      F #07    ( 0.122205, 0.066014)
+             --   A #08 L=1      F #07    (-0.066473, 0.123051)
+  HOMO-011   energy / Eh                       ...    -0.484352
+  #059       <S**2> / hbar**2                  ...     0.746683
+             <Sz> / hbar                       ...     0.496672
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #04 L=1      F #02    (-0.223378,-0.073231)
+             --   A #05 L=1      F #02    (-0.073221, 0.223309)
+             --   A #07 L=1      F #02    (-0.153848,-0.050437)
+             --   A #08 L=1      F #02    (-0.050430, 0.153801)
+             --   A #04 L=1      F #03    ( 0.239291, 0.078450)
+             --   A #07 L=1      F #03    ( 0.163944, 0.053748)
+             --   A #04 L=1      F #04    (-0.223378,-0.073231)
+             --   A #05 L=1      F #04    (-0.073222, 0.223309)
+             --   A #07 L=1      F #04    (-0.153848,-0.050437)
+             --   A #08 L=1      F #04    (-0.050430, 0.153801)
+             --   A #05 L=1      F #05    ( 0.078442,-0.239238)
+             --   A #08 L=1      F #05    ( 0.053742,-0.163908)
+             --   A #04 L=1      F #06    ( 0.239291, 0.078450)
+             --   A #07 L=1      F #06    ( 0.163944, 0.053748)
+             --   A #05 L=1      F #07    ( 0.078442,-0.239238)
+             --   A #08 L=1      F #07    ( 0.053742,-0.163907)
+  HOMO-010   energy / Eh                       ...    -0.484352
+  #060       <S**2> / hbar**2                  ...     0.746683
+             <Sz> / hbar                       ...    -0.496672
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #04 L=1      F #02    ( 0.000010,-0.235075)
+             --   B #05 L=1      F #02    ( 0.235007,-0.000003)
+             --   B #07 L=1      F #02    ( 0.000007,-0.161904)
+             --   B #08 L=1      F #02    ( 0.161858,-0.000002)
+             --   B #04 L=1      F #03    (-0.000008, 0.251822)
+             --   B #07 L=1      F #03    (-0.000006, 0.172530)
+             --   B #04 L=1      F #04    ( 0.000010,-0.235075)
+             --   B #05 L=1      F #04    ( 0.235007,-0.000003)
+             --   B #07 L=1      F #04    ( 0.000007,-0.161904)
+             --   B #08 L=1      F #04    ( 0.161858,-0.000002)
+             --   B #05 L=1      F #05    (-0.251770, 0.000000)
+             --   B #08 L=1      F #05    (-0.172493, 0.000000)
+             --   B #04 L=1      F #06    (-0.000008, 0.251822)
+             --   B #07 L=1      F #06    (-0.000006, 0.172530)
+             --   B #05 L=1      F #07    (-0.251769, 0.000000)
+             --   B #08 L=1      F #07    (-0.172493, 0.000000)
+  HOMO-009   energy / Eh                       ...    -0.484263
+  #061       <S**2> / hbar**2                  ...     0.535476
+             <Sz> / hbar                       ...     0.188367
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #04 L=1      F #02    (-0.000019, 0.150913)
+             --   B #05 L=1      F #02    ( 0.151004, 0.000004)
+             --   B #07 L=1      F #02    (-0.000013, 0.102797)
+             --   B #08 L=1      F #02    ( 0.102860, 0.000003)
+             --   B #04 L=1      F #03    ( 0.000017,-0.118973)
+             --   A #06 L=1      F #03    ( 0.000021,-0.286267)
+             --   A #09 L=1      F #03    ( 0.000014,-0.196676)
+             --   B #04 L=1      F #04    (-0.000019, 0.150913)
+             --   B #05 L=1      F #04    ( 0.151004, 0.000004)
+             --   B #07 L=1      F #04    (-0.000013, 0.102797)
+             --   B #08 L=1      F #04    ( 0.102860, 0.000003)
+             --   B #05 L=1      F #05    (-0.119070,-0.000001)
+             --   A #06 L=1      F #05    (-0.000022, 0.286262)
+             --   A #09 L=1      F #05    (-0.000015, 0.196673)
+             --   B #04 L=1      F #06    ( 0.000017,-0.118973)
+             --   A #06 L=1      F #06    ( 0.000021,-0.286267)
+             --   A #09 L=1      F #06    ( 0.000014,-0.196676)
+             --   B #05 L=1      F #07    (-0.119070,-0.000001)
+             --   A #06 L=1      F #07    (-0.000022, 0.286262)
+             --   A #09 L=1      F #07    (-0.000015, 0.196673)
+  HOMO-008   energy / Eh                       ...    -0.484263
+  #062       <S**2> / hbar**2                  ...     0.535476
+             <Sz> / hbar                       ...    -0.188367
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #04 L=1      F #02    ( 0.145862, 0.038718)
+             --   A #05 L=1      F #02    (-0.038756, 0.145946)
+             --   A #07 L=1      F #02    ( 0.099356, 0.026373)
+             --   A #08 L=1      F #02    (-0.026399, 0.099414)
+             --   A #04 L=1      F #03    (-0.114992,-0.030521)
+             --   B #06 L=1      F #03    ( 0.276681, 0.073458)
+             --   B #09 L=1      F #03    ( 0.190090, 0.050468)
+             --   A #04 L=1      F #04    ( 0.145862, 0.038718)
+             --   A #05 L=1      F #04    (-0.038756, 0.145946)
+             --   A #07 L=1      F #04    ( 0.099356, 0.026373)
+             --   A #08 L=1      F #04    (-0.026399, 0.099414)
+             --   A #05 L=1      F #05    ( 0.030562,-0.115081)
+             --   B #06 L=1      F #05    (-0.276677,-0.073456)
+             --   B #09 L=1      F #05    (-0.190088,-0.050467)
+             --   A #04 L=1      F #06    (-0.114992,-0.030521)
+             --   B #06 L=1      F #06    ( 0.276681, 0.073458)
+             --   B #09 L=1      F #06    ( 0.190090, 0.050468)
+             --   A #05 L=1      F #07    ( 0.030562,-0.115081)
+             --   B #06 L=1      F #07    (-0.276677,-0.073456)
+             --   B #09 L=1      F #07    (-0.190088,-0.050467)
+  HOMO-007   energy / Eh                       ...    -0.483108
+  #063       <S**2> / hbar**2                  ...     0.536848
+             <Sz> / hbar                       ...     0.191967
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #04 L=1      F #02    (-0.195087,-0.055366)
+             --   A #05 L=1      F #02    ( 0.055371,-0.195096)
+             --   A #07 L=1      F #02    (-0.134444,-0.038156)
+             --   A #08 L=1      F #02    ( 0.038159,-0.134450)
+             --   A #04 L=1      F #03    ( 0.194938, 0.055324)
+             --   B #06 L=1      F #03    ( 0.183939, 0.052203)
+             --   A #07 L=1      F #03    ( 0.134306, 0.038116)
+             --   B #09 L=1      F #03    ( 0.126741, 0.035970)
+             --   A #04 L=1      F #04    (-0.195087,-0.055366)
+             --   A #05 L=1      F #04    ( 0.055371,-0.195096)
+             --   A #07 L=1      F #04    (-0.134444,-0.038156)
+             --   A #08 L=1      F #04    ( 0.038159,-0.134451)
+             --   A #05 L=1      F #05    (-0.055329, 0.194949)
+             --   B #06 L=1      F #05    (-0.183940,-0.052204)
+             --   A #08 L=1      F #05    (-0.038120, 0.134313)
+             --   B #09 L=1      F #05    (-0.126742,-0.035970)
+             --   A #04 L=1      F #06    ( 0.194938, 0.055324)
+             --   B #06 L=1      F #06    ( 0.183939, 0.052203)
+             --   A #07 L=1      F #06    ( 0.134306, 0.038116)
+             --   B #09 L=1      F #06    ( 0.126741, 0.035970)
+             --   A #05 L=1      F #07    (-0.055329, 0.194948)
+             --   B #06 L=1      F #07    (-0.183940,-0.052204)
+             --   A #08 L=1      F #07    (-0.038120, 0.134313)
+             --   B #09 L=1      F #07    (-0.126742,-0.035970)
+  HOMO-006   energy / Eh                       ...    -0.483108
+  #064       <S**2> / hbar**2                  ...     0.536848
+             <Sz> / hbar                       ...    -0.191967
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #04 L=1      F #02    (-0.000002, 0.202792)
+             --   B #05 L=1      F #02    ( 0.202802, 0.000000)
+             --   B #07 L=1      F #02    (-0.000001, 0.139754)
+             --   B #08 L=1      F #02    ( 0.139761, 0.000000)
+             --   B #04 L=1      F #03    ( 0.000002,-0.202637)
+             --   A #06 L=1      F #03    (-0.000001, 0.191203)
+             --   B #07 L=1      F #03    ( 0.000002,-0.139610)
+             --   A #09 L=1      F #03    (-0.000001, 0.131747)
+             --   B #04 L=1      F #04    (-0.000002, 0.202792)
+             --   B #05 L=1      F #04    ( 0.202802, 0.000000)
+             --   B #07 L=1      F #04    (-0.000001, 0.139754)
+             --   B #08 L=1      F #04    ( 0.139761, 0.000000)
+             --   B #05 L=1      F #05    (-0.202648, 0.000000)
+             --   A #06 L=1      F #05    ( 0.000001,-0.191204)
+             --   B #08 L=1      F #05    (-0.139618, 0.000000)
+             --   A #09 L=1      F #05    ( 0.000001,-0.131748)
+             --   B #04 L=1      F #06    ( 0.000002,-0.202637)
+             --   A #06 L=1      F #06    (-0.000001, 0.191203)
+             --   B #07 L=1      F #06    ( 0.000002,-0.139610)
+             --   A #09 L=1      F #06    (-0.000001, 0.131747)
+             --   B #05 L=1      F #07    (-0.202648,-0.000000)
+             --   A #06 L=1      F #07    ( 0.000001,-0.191204)
+             --   B #08 L=1      F #07    (-0.139618,-0.000000)
+             --   A #09 L=1      F #07    ( 0.000001,-0.131748)
+  HOMO-005   energy / Eh                       ...    -0.447610
+  #065       <S**2> / hbar**2                  ...     0.536661
+             <Sz> / hbar                       ...     0.191475
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #04 L=1      F #02    ( 0.000000, 0.212459)
+             --   A #05 L=1      F #02    ( 0.212457, 0.000000)
+             --   A #07 L=1      F #02    ( 0.000000, 0.138874)
+             --   A #08 L=1      F #02    ( 0.138872, 0.000000)
+             --   B #04 L=1      F #03    (-0.200756, 0.000000)
+             --   A #06 L=1      F #03    (-0.212638, 0.000000)
+             --   B #07 L=1      F #03    (-0.131271, 0.000000)
+             --   A #09 L=1      F #03    (-0.139086, 0.000000)
+             --   A #04 L=1      F #04    (-0.000000,-0.212459)
+             --   A #05 L=1      F #04    (-0.212456,-0.000000)
+             --   A #07 L=1      F #04    (-0.000000,-0.138874)
+             --   A #08 L=1      F #04    (-0.138872,-0.000000)
+             --   B #05 L=1      F #05    ( 0.200756,-0.000000)
+             --   A #06 L=1      F #05    ( 0.000000,-0.212641)
+             --   B #08 L=1      F #05    ( 0.131271,-0.000000)
+             --   A #09 L=1      F #05    ( 0.000000,-0.139088)
+             --   B #04 L=1      F #06    ( 0.200756,-0.000000)
+             --   A #06 L=1      F #06    ( 0.212638,-0.000000)
+             --   B #07 L=1      F #06    ( 0.131272,-0.000000)
+             --   A #09 L=1      F #06    ( 0.139086, 0.000000)
+             --   B #05 L=1      F #07    (-0.200757, 0.000000)
+             --   A #06 L=1      F #07    (-0.000000, 0.212641)
+             --   B #08 L=1      F #07    (-0.131272, 0.000000)
+             --   A #09 L=1      F #07    ( 0.000000, 0.139088)
+  HOMO-004   energy / Eh                       ...    -0.447610
+  #066       <S**2> / hbar**2                  ...     0.536661
+             <Sz> / hbar                       ...    -0.191475
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #04 L=1      F #02    ( 0.201064,-0.068646)
+             --   B #05 L=1      F #02    ( 0.068645, 0.201061)
+             --   B #07 L=1      F #02    ( 0.131426,-0.044870)
+             --   B #08 L=1      F #02    ( 0.044870, 0.131424)
+             --   A #04 L=1      F #03    ( 0.064865, 0.189989)
+             --   B #06 L=1      F #03    (-0.068704,-0.201233)
+             --   A #07 L=1      F #03    ( 0.042414, 0.124231)
+             --   B #09 L=1      F #03    (-0.044939,-0.131626)
+             --   B #04 L=1      F #04    (-0.201064, 0.068646)
+             --   B #05 L=1      F #04    (-0.068645,-0.201061)
+             --   B #07 L=1      F #04    (-0.131425, 0.044870)
+             --   B #08 L=1      F #04    (-0.044870,-0.131424)
+             --   A #05 L=1      F #05    (-0.064865,-0.189989)
+             --   B #06 L=1      F #05    (-0.201236, 0.068705)
+             --   A #08 L=1      F #05    (-0.042414,-0.124231)
+             --   B #09 L=1      F #05    (-0.131628, 0.044940)
+             --   A #04 L=1      F #06    (-0.064865,-0.189989)
+             --   B #06 L=1      F #06    ( 0.068704, 0.201233)
+             --   A #07 L=1      F #06    (-0.042414,-0.124231)
+             --   B #09 L=1      F #06    ( 0.044939, 0.131626)
+             --   A #05 L=1      F #07    ( 0.064865, 0.189989)
+             --   B #06 L=1      F #07    ( 0.201236,-0.068705)
+             --   A #08 L=1      F #07    ( 0.042414, 0.124231)
+             --   B #09 L=1      F #07    ( 0.131628,-0.044940)
+  HOMO-003   energy / Eh                       ...    -0.446327
+  #067       <S**2> / hbar**2                  ...     0.536504
+             <Sz> / hbar                       ...     0.191163
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #04 L=1      F #02    ( 0.134567,-0.041646)
+             --   B #05 L=1      F #02    ( 0.041638, 0.134543)
+             --   A #04 L=1      F #03    (-0.088742,-0.286747)
+             --   B #06 L=1      F #03    (-0.042174,-0.136275)
+             --   A #07 L=1      F #03    (-0.058202,-0.188065)
+             --   B #04 L=1      F #04    (-0.134567, 0.041646)
+             --   B #05 L=1      F #04    (-0.041638,-0.134542)
+             --   A #05 L=1      F #05    ( 0.088742, 0.286747)
+             --   B #06 L=1      F #05    (-0.136300, 0.042182)
+             --   A #08 L=1      F #05    ( 0.058202, 0.188065)
+             --   A #04 L=1      F #06    ( 0.088742, 0.286747)
+             --   B #06 L=1      F #06    ( 0.042174, 0.136275)
+             --   A #07 L=1      F #06    ( 0.058202, 0.188065)
+             --   A #05 L=1      F #07    (-0.088742,-0.286747)
+             --   B #06 L=1      F #07    ( 0.136300,-0.042182)
+             --   A #08 L=1      F #07    (-0.058202,-0.188065)
+  HOMO-002   energy / Eh                       ...    -0.446327
+  #068       <S**2> / hbar**2                  ...     0.536504
+             <Sz> / hbar                       ...    -0.191163
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #04 L=1      F #02    ( 0.000000,-0.140864)
+             --   A #05 L=1      F #02    (-0.140838, 0.000000)
+             --   B #04 L=1      F #03    (-0.300165, 0.000000)
+             --   A #06 L=1      F #03    ( 0.142652,-0.000000)
+             --   B #07 L=1      F #03    (-0.196865, 0.000000)
+             --   A #04 L=1      F #04    (-0.000000, 0.140864)
+             --   A #05 L=1      F #04    ( 0.140838,-0.000000)
+             --   B #05 L=1      F #05    ( 0.300165,-0.000000)
+             --   A #06 L=1      F #05    (-0.000000, 0.142678)
+             --   B #08 L=1      F #05    ( 0.196865,-0.000000)
+             --   B #04 L=1      F #06    ( 0.300165,-0.000000)
+             --   A #06 L=1      F #06    (-0.142652, 0.000000)
+             --   B #07 L=1      F #06    ( 0.196865,-0.000000)
+             --   B #05 L=1      F #07    (-0.300165, 0.000000)
+             --   A #06 L=1      F #07    ( 0.000000,-0.142678)
+             --   B #08 L=1      F #07    (-0.196865, 0.000000)
+  HOMO-001   energy / Eh                       ...    -0.446230
+  #069       <S**2> / hbar**2                  ...     0.749460
+             <Sz> / hbar                       ...    -0.499459
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #04 L=1      F #02    (-0.193923,-0.166886)
+             --   B #05 L=1      F #02    (-0.166897, 0.193936)
+             --   B #07 L=1      F #02    (-0.127413,-0.109649)
+             --   B #08 L=1      F #02    (-0.109656, 0.127422)
+             --   B #06 L=1      F #03    ( 0.166141,-0.193057)
+             --   B #09 L=1      F #03    ( 0.108821,-0.126451)
+             --   B #04 L=1      F #04    ( 0.193923, 0.166886)
+             --   B #05 L=1      F #04    ( 0.166897,-0.193936)
+             --   B #07 L=1      F #04    ( 0.127413, 0.109649)
+             --   B #08 L=1      F #04    ( 0.109656,-0.127421)
+             --   B #06 L=1      F #05    ( 0.193044, 0.166130)
+             --   B #09 L=1      F #05    ( 0.126443, 0.108814)
+             --   B #06 L=1      F #06    (-0.166141, 0.193057)
+             --   B #09 L=1      F #06    (-0.108821, 0.126451)
+             --   B #06 L=1      F #07    (-0.193044,-0.166129)
+             --   B #09 L=1      F #07    (-0.126443,-0.108814)
+  HOMO       energy / Eh                       ...    -0.446230
+  #070       <S**2> / hbar**2                  ...     0.749460
+             <Sz> / hbar                       ...     0.499459
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #04 L=1      F #02    (-0.000004,-0.255846)
+             --   A #05 L=1      F #02    ( 0.255863,-0.000004)
+             --   A #07 L=1      F #02    (-0.000003,-0.168098)
+             --   A #08 L=1      F #02    ( 0.168109,-0.000003)
+             --   A #06 L=1      F #03    (-0.254703, 0.000004)
+             --   A #09 L=1      F #03    (-0.166829, 0.000003)
+             --   A #04 L=1      F #04    ( 0.000004, 0.255846)
+             --   A #05 L=1      F #04    (-0.255862, 0.000004)
+             --   A #07 L=1      F #04    ( 0.000003, 0.168098)
+             --   A #08 L=1      F #04    (-0.168109, 0.000003)
+             --   A #06 L=1      F #05    ( 0.000004, 0.254686)
+             --   A #09 L=1      F #05    ( 0.000003, 0.166818)
+             --   A #06 L=1      F #06    ( 0.254703,-0.000004)
+             --   A #09 L=1      F #06    ( 0.166829,-0.000003)
+             --   A #06 L=1      F #07    (-0.000004,-0.254686)
+             --   A #09 L=1      F #07    (-0.000003,-0.166818)
+  LUMO       energy / Eh                       ...    -0.106086
+  #071       <S**2> / hbar**2                  ...     0.749987
+             <Sz> / hbar                       ...     0.499989
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #03 L=0      S #01    (-0.201395, 0.163687)
+             --   A #04 L=0      S #01    (-0.221807, 0.180277)
+             --   A #05 L=0      S #01    ( 0.820333,-0.666737)
+             --   A #06 L=0      S #01    ( 0.350591,-0.284948)
+             --   A #03 L=0      F #02    (-0.120910, 0.098272)
+             --   A #06 L=1      F #02    ( 0.204393,-0.166123)
+             --   A #09 L=1      F #02    ( 0.183047,-0.148774)
+             --   A #03 L=0      F #03    (-0.120910, 0.098271)
+             --   A #05 L=1      F #03    ( 0.204393,-0.166123)
+             --   A #08 L=1      F #03    ( 0.183047,-0.148774)
+             --   A #03 L=0      F #04    (-0.120910, 0.098272)
+             --   A #06 L=1      F #04    (-0.204393, 0.166123)
+             --   A #09 L=1      F #04    (-0.183047, 0.148774)
+             --   A #03 L=0      F #05    (-0.120910, 0.098272)
+             --   A #04 L=1      F #05    ( 0.204393,-0.166123)
+             --   A #07 L=1      F #05    ( 0.183048,-0.148775)
+             --   A #03 L=0      F #06    (-0.120910, 0.098271)
+             --   A #05 L=1      F #06    (-0.204393, 0.166123)
+             --   A #08 L=1      F #06    (-0.183047, 0.148775)
+             --   A #03 L=0      F #07    (-0.120910, 0.098271)
+             --   A #04 L=1      F #07    (-0.204393, 0.166123)
+             --   A #07 L=1      F #07    (-0.183047, 0.148774)
+  LUMO+001   energy / Eh                       ...    -0.106086
+  #072       <S**2> / hbar**2                  ...     0.749987
+             <Sz> / hbar                       ...    -0.499989
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #03 L=0      S #01    (-0.000055, 0.259525)
+             --   B #04 L=0      S #01    (-0.000061, 0.285829)
+             --   B #05 L=0      S #01    ( 0.000226,-1.057111)
+             --   B #06 L=0      S #01    ( 0.000096,-0.451785)
+             --   B #03 L=0      F #02    (-0.000033, 0.155809)
+             --   B #06 L=1      F #02    ( 0.000056,-0.263388)
+             --   B #09 L=1      F #02    ( 0.000050,-0.235881)
+             --   B #03 L=0      F #03    (-0.000033, 0.155809)
+             --   B #05 L=1      F #03    ( 0.000056,-0.263388)
+             --   B #08 L=1      F #03    ( 0.000050,-0.235882)
+             --   B #03 L=0      F #04    (-0.000033, 0.155809)
+             --   B #06 L=1      F #04    (-0.000056, 0.263388)
+             --   B #09 L=1      F #04    (-0.000050, 0.235881)
+             --   B #03 L=0      F #05    (-0.000033, 0.155809)
+             --   B #04 L=1      F #05    ( 0.000056,-0.263389)
+             --   B #07 L=1      F #05    ( 0.000050,-0.235882)
+             --   B #03 L=0      F #06    (-0.000033, 0.155809)
+             --   B #05 L=1      F #06    (-0.000056, 0.263388)
+             --   B #08 L=1      F #06    (-0.000050, 0.235882)
+             --   B #03 L=0      F #07    (-0.000033, 0.155809)
+             --   B #04 L=1      F #07    (-0.000056, 0.263388)
+             --   B #07 L=1      F #07    (-0.000050, 0.235882)
+  LUMO+002   energy / Eh                       ...     0.084648
+  #073       <S**2> / hbar**2                  ...     0.529498
+             <Sz> / hbar                       ...    -0.172043
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   B #07 L=1      S #01    ( 0.000002, 0.176439)
+             --   B #08 L=1      S #01    (-0.176433, 0.000000)
+             --   A #09 L=1      S #01    ( 0.000001, 0.173415)
+             --   B #10 L=1      S #01    (-0.000005,-0.411577)
+             --   B #11 L=1      S #01    ( 0.411562,-0.000000)
+             --   A #12 L=1      S #01    (-0.000003,-0.404478)
+             --   B #13 L=1      S #01    (-0.000008,-0.594877)
+             --   B #14 L=1      S #01    ( 0.594856,-0.000000)
+             --   A #15 L=1      S #01    (-0.000004,-0.584707)
+             --   A #03 L=0      F #02    ( 0.000002, 0.265969)
+             --   A #06 L=1      F #02    (-0.000001,-0.188112)
+             --   A #09 L=1      F #02    (-0.000001,-0.217129)
+             --   B #03 L=0      F #03    (-0.270588,-0.000000)
+             --   B #05 L=1      F #03    ( 0.191427, 0.000000)
+             --   B #08 L=1      F #03    ( 0.220951, 0.000000)
+             --   A #03 L=0      F #04    (-0.000002,-0.265969)
+             --   A #06 L=1      F #04    (-0.000001,-0.188112)
+             --   A #09 L=1      F #04    (-0.000001,-0.217129)
+             --   B #03 L=0      F #05    ( 0.000003, 0.270598)
+             --   B #04 L=1      F #05    (-0.000002,-0.191434)
+             --   B #07 L=1      F #05    (-0.000003,-0.220958)
+             --   B #03 L=0      F #06    ( 0.270588,-0.000000)
+             --   B #05 L=1      F #06    ( 0.191427,-0.000000)
+             --   B #08 L=1      F #06    ( 0.220950,-0.000000)
+             --   B #03 L=0      F #07    (-0.000004,-0.270598)
+             --   B #04 L=1      F #07    (-0.000002,-0.191434)
+             --   B #07 L=1      F #07    (-0.000003,-0.220959)
+  LUMO+003   energy / Eh                       ...     0.084648
+  #074       <S**2> / hbar**2                  ...     0.529498
+             <Sz> / hbar                       ...     0.172043
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #07 L=1      S #01    ( 0.163077,-0.067355)
+             --   A #08 L=1      S #01    (-0.067355,-0.163070)
+             --   B #09 L=1      S #01    (-0.160282, 0.066202)
+             --   A #10 L=1      S #01    (-0.380407, 0.157119)
+             --   A #11 L=1      S #01    ( 0.157118, 0.380391)
+             --   B #12 L=1      S #01    ( 0.373845,-0.154411)
+             --   A #13 L=1      S #01    (-0.549825, 0.227094)
+             --   A #14 L=1      S #01    ( 0.227093, 0.549802)
+             --   B #15 L=1      S #01    ( 0.540423,-0.223214)
+             --   B #03 L=0      F #02    (-0.245826, 0.101535)
+             --   B #06 L=1      F #02    ( 0.173865,-0.071813)
+             --   B #09 L=1      F #02    ( 0.200684,-0.082890)
+             --   A #03 L=0      F #03    (-0.103300,-0.250094)
+             --   A #05 L=1      F #03    ( 0.073079, 0.176929)
+             --   A #08 L=1      F #03    ( 0.084350, 0.204216)
+             --   B #03 L=0      F #04    ( 0.245826,-0.101535)
+             --   B #06 L=1      F #04    ( 0.173865,-0.071813)
+             --   B #09 L=1      F #04    ( 0.200684,-0.082890)
+             --   A #03 L=0      F #05    ( 0.250104,-0.103300)
+             --   A #04 L=1      F #05    (-0.176936, 0.073080)
+             --   A #07 L=1      F #05    (-0.204224, 0.084351)
+             --   A #03 L=0      F #06    ( 0.103300, 0.250094)
+             --   A #05 L=1      F #06    ( 0.073079, 0.176929)
+             --   A #08 L=1      F #06    ( 0.084350, 0.204216)
+             --   A #03 L=0      F #07    (-0.250104, 0.103300)
+             --   A #04 L=1      F #07    (-0.176936, 0.073080)
+             --   A #07 L=1      F #07    (-0.204224, 0.084351)
+  LUMO+004   energy / Eh                       ...     0.087778
+  #075       <S**2> / hbar**2                  ...     0.530394
+             <Sz> / hbar                       ...    -0.174338
+                 orb-in-atom  atom-in-mol      RE        IM
+             --   A #07 L=1      S #01    ( 0.110940,-0.054210)
+             --   A #08 L=1      S #01    (-0.054185,-0.110739)
+             --   B #09 L=1      S #01    ( 0.225585,-0.110305)
+             --   A #10 L=1      S #01    (-0.255660, 0.124926)
+             --   A #11 L=1      S #01    ( 0.124869, 0.255198)
+             --   B #12 L=1      S #01    (-0.519802, 0.254168)
+             --   A #13 L=1      S #01    (-0.378536, 0.184968)
+             --   A #14 L=1      S #01    ( 0.184884, 0.377851)
+             --   B #15 L=1      S #01    (-0.769747, 0.376384)
+             --   B #02 L=0      F #02    ( 0.121328,-0.059326)
+             --   B #03 L=0      F #02    ( 0.348746,-0.170527)
+             --   B #06 L=1      F #02    (-0.243176, 0.118906)
+             --   B #09 L=1      F #02    (-0.281783, 0.137783)
+             --   A #03 L=0      F #03    (-0.083765,-0.171193)
+             --   A #05 L=1      F #03    ( 0.058423, 0.119401)
+             --   B #06 L=1      F #03    ( 0.092446,-0.045203)
+             --   A #08 L=1      F #03    ( 0.067697, 0.138354)
+             --   B #09 L=1      F #03    ( 0.101157,-0.049463)
+             --   B #02 L=0      F #04    (-0.121328, 0.059326)
+             --   B #03 L=0      F #04    (-0.348747, 0.170527)
+             --   B #06 L=1      F #04    (-0.243176, 0.118906)
+             --   B #09 L=1      F #04    (-0.281783, 0.137784)
+             --   A #03 L=0      F #05    ( 0.171503,-0.083803)
+             --   A #04 L=1      F #05    (-0.119617, 0.058450)
+             --   B #06 L=1      F #05    ( 0.092446,-0.045203)
+             --   A #07 L=1      F #05    (-0.138604, 0.067728)
+             --   B #09 L=1      F #05    ( 0.101156,-0.049462)
+             --   A #03 L=0      F #06    ( 0.083765, 0.171193)
+             --   A #05 L=1      F #06    ( 0.058423, 0.119401)
+             --   B #06 L=1      F #06    ( 0.092446,-0.045203)
+             --   A #08 L=1      F #06    ( 0.067697, 0.138354)
+             --   B #09 L=1      F #06    ( 0.101157,-0.049463)
+             --   A #03 L=0      F #07    (-0.171503, 0.083803)
+             --   A #04 L=1      F #07    (-0.119617, 0.058450)
+             --   B #06 L=1      F #07    ( 0.092446,-0.045203)
+             --   A #07 L=1      F #07    (-0.138604, 0.067728)
+             --   B #09 L=1      F #07    ( 0.101156,-0.049462)
+  =============================================================
+ 
+  dumping canonical orbits to .molden.d
+  Orbit is like:
+  MO 1 2 3      ...       fbdm         ...       2*fbdm
+  AO1                       |                       |
+  AO2                       |                       |
+    |                       |                       |
+  ...        part1          |         part2         |
+    |    alpha real&img     |    alpha real&img     |
+    |                       |                       |
+    |                       |                       |
+  sbdm______________________|_______________________|
+    |                       |                       |
+    |                       |                       |
+    |                       |                       |
+  ...         part1         |         part2         |
+    |     beta real&img     |     beta real&img     |
+    |                       |                       |
+    |                       |                       |
+  2*sbdm____________________|_______________________|
+  Orbit is like:
+  MO 1 2 3      ...       fbdm         ...       2*fbdm
+  AO1                       |                       |
+  AO2                       |                       |
+    |                       |                       |
+  ...        part1          |         part2         |
+    |    alpha real&img     |    alpha real&img     |
+    |                       |                       |
+    |                       |                       |
+  sbdm______________________|_______________________|
+    |                       |                       |
+    |                       |                       |
+    |                       |                       |
+  ...         part1         |         part2         |
+    |     beta real&img     |     beta real&img     |
+    |                       |                       |
+    |                       |                       |
+  2*sbdm____________________|_______________________|
+  complete!
+exit module SCF
+ 
+----------<NORMAL TERMINATION>----------
+Job  CPU  time:   39 h 14 min 15 s
+Job clock time:   02 h 04 min 54 s
